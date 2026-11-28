@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "nota": "Formulario inicial (HU1): las 5 preguntas del SPEC, con los mismos ids que el perfil del backend (/api/perfil). Solo opciones cerradas, ningún dato personal. Las preguntas solo_codigo no se envían a la IA (SPEC §6: el Selector recibe nivel, intereses y objetivo).",
+  "preguntas": [
+    {
+      "id": "nivel",
+      "texto": "¿Cuánto has programado antes?",
+      "tipo": "unica",
+      "obligatoria": true,
+      "opciones": [
+        {
+          "id": "nunca",
+          "texto": "Nunca he programado"
+        },
+        {
+          "id": "algo",
+          "texto": "He programado algo"
+        },
+        {
+          "id": "otro_lenguaje",
+          "texto": "Ya programo en otro lenguaje"
+        }
+      ]
+    },
+    {
+      "id": "intereses",
+      "texto": "¿Qué te gustaría hacer con Python?",
+      "tipo": "multiple",
+      "obligatoria": true,
+      "max": 4,
+      "opciones": [
+        {
+          "id": "datos",
+          "texto": "Analizar datos"
+        },
+        {
+          "id": "web",
+          "texto": "Desarrollo web"
+        },
+        {
+          "id": "automatizar",
+          "texto": "Automatizar tareas"
+        },
+        {
+          "id": "ia",
+          "texto": "Inteligencia artificial"
+        }
+      ]
+    },
+    {
+      "id": "objetivo",
+      "texto": "¿Cuál es tu objetivo principal?",
+      "tipo": "unica",
+      "obligatoria": true,
+      "opciones": [
+        {
+          "id": "empleo",
+          "texto": "Encontrar trabajo"
+        },
+        {
+          "id": "mejorar_trabajo",
+          "texto": "Mejorar en mi trabajo actual"
+        },
+        {
+          "id": "curiosidad",
+          "texto": "Aprender por curiosidad"
+        }
+      ]
+    },
+    {
+      "id": "disponibilidad_min",
+      "texto": "¿Cuánto tiempo puedes dedicarle al día?",
+      "tipo": "unica",
+      "obligatoria": true,
+      "solo_codigo": true,
+      "opciones": [
+        {
+          "id": "15",
+          "texto": "15 minutos"
+        },
+        {
+          "id": "30",
+          "texto": "30 minutos"
+        },
+        {
+          "id": "60",
+          "texto": "1 hora"
+        }
+      ]
+    },
+    {
+      "id": "por_empresa",
+      "texto": "¿Haces el curso a través de tu empresa?",
+      "tipo": "unica",
+      "obligatoria": true,
+      "solo_codigo": true,
+      "opciones": [
+        {
+          "id": "true",
+          "texto": "Sí, me lo ofrece mi empresa"
+        },
+        {
+          "id": "false",
+          "texto": "No, por mi cuenta"
+        }
+      ]
+    }
+  ]
+}
