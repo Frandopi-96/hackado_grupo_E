@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Francisco (Paco) | Infraestructura: Docker Compose, nginx, PostgreSQL y despliegue | Responsable del repositorio: da acceso al equipo, revisa que el código y la documentación estén en orden |
 | Ricardo | Datos: modelo de datos, `catalogo.json`, telemetría y Analizador de datos | Contacto con el cliente: reúne las dudas del equipo y apunta las respuestas |
-| Gabriel | IA: agentes, instrucciones (prompts), filtro de datos personales e integración con Mistral | Bitácora: apunta en cada sesión quién hace qué, qué problemas surgen y qué se decide |
+| Gabriel | IA: agentes, instrucciones (prompts), filtro de datos personales e integración con el proveedor de IA (Scaleway) | Bitácora: apunta en cada sesión quién hace qué, qué problemas surgen y qué se decide |
 | David | Diseño y frontend: pantallas de la PWA mobile-first (HTML, Tailwind y Alpine.js) | Coherencia visual y usabilidad con una mano |
 
 El resto del trabajo (historias de usuario, pruebas, presentación y demo) lo hacemos entre todos.

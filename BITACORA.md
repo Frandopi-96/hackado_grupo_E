@@ -8,6 +8,7 @@
 ## Sesión 1 — Lunes 23/11/2026 (10:00–14:00 · Presencial)
 
 ### Cómo trabajamos
+
 - **Arranque en papel (10:00–10:35):** Sin ordenadores ni móviles, cerramos la hoja de acuerdos, repartimos roles base (Paco: repositorio; Ricardo: contacto con el cliente; Gabriel: bitácora) y preparamos las preguntas iniciales.
 - **Primera ronda con el cliente (11:10):** Planteamos nuestras dudas y anotamos las respuestas, tanto las nuestras como las del resto de equipos.
 - **Diseño en papel (11:30–12:10):** Bocetamos las pantallas móviles (login, formulario, cursos, visor de la montaña y scroll) y el diagrama de arquitectura.
@@ -16,12 +17,14 @@
 - **Presentación al cliente (13:10):** Expusimos el diseño en 5 minutos con la arquitectura en papel y respondimos a las preguntas.
 
 ### Quién hizo qué
+
 - **Ricardo:** Propuso preguntas para el cliente, dibujó el diseño inicial en papel y planteó mecánicas de gamificación.
 - **Paco:** Creó el repositorio en GitHub, dio acceso al equipo, subió las fotos de los bocetos y montó la carpeta de Google Drive.
 - **Gabriel:** Definió la tabla de agentes, la estimación de costes, `docs/decisiones.md` y la primera entrada de la bitácora.
 - **David:** Definió parte del flujo del alumno y la respuesta a los problemas de la plataforma actual de 480 Academy.
 
 ### Problemas y ajustes
+
 - **Alcance demasiado amplio al principio:** Separamos las historias de usuario en qué entra, si da tiempo y qué queda fuera para asegurar una demo completa el lunes 30.
 - **Evitar "otro chatbot más":** Reajustamos el diseño para separar los roles de IA en agentes especializados que actúen solo en momentos clave del flujo.
 
@@ -30,12 +33,14 @@
 ## Martes 24/11/2026 (Trabajo asíncrono · WhatsApp y Drive)
 
 ### Quién hizo qué
+
 - **Paco:** Pulió `SPEC.md` y `docs/decisiones.md` (apoyándose en Claude para dar coherencia al diseño), detalló la mecánica de la montaña, redactó `CONTRIBUTING.md`, unificó la arquitectura (PostgreSQL + FastAPI) y preparó el reparto de issues.
 - **Ricardo:** Sintetizó los apartados de Ideas y Costes y colaboró en las historias de usuario.
 - **David:** Revisó el paquete de diseño, propuso reorientar la HU7 hacia las tarjetas sin conexión (Modo 4G) y validó el alcance de costes.
 - **Gabriel:** Avanzó en la documentación de IA y el borrador del stack tecnológico, y actualizó la bitácora con el trabajo del lunes y del martes.
 
 ### Problemas y ajustes
+
 - **Encaje de la HU7:** David vio que la historia original quedaba descolgada; acordamos sustituirla por las tarjetas de repaso sin conexión (Modo 4G).
 - **Dudas de alcance y organización:** Aclaramos en equipo que el presupuesto cubre solo los costes de IA (no el desarrollo completo), concretamos cómo bajar cada historia de usuario a una issue de GitHub y revisamos cómo servir los vídeos de YouTube de muestra en el prototipo.
 
@@ -44,10 +49,62 @@
 ## Miércoles 25/11/2026 (Trabajo asíncrono · Cierre de documentación)
 
 ### Quién hizo qué
+
 - **Paco:** Añadió el certificado de fin de curso al `SPEC.md` y dejó comentarios de mejora para cerrar (HUs, costes y redacción).
 - **David:** Revisó y reformuló el punto 3 de `docs/decisiones.md` para centrarlo en transformar el vídeo tradicional en una experiencia interactiva, personalizada con IA y gamificada.
 - **Gabriel:** Propuso dar mayor peso estratégico a la IA en las decisiones como parte principal del proyecto.
 - Entre todos revisamos la documentación y decidimos empezar ya con el desarrollo del proyecto.
 
 ### Problemas y ajustes
+
 - **Incoherencia en `docs/decisiones.md` (punto 3):** David detectó que las alternativas redactadas inicialmente no cuadraban con nuestro formato en scroll. Lo reenfocamos en equipo para destacar la integración no intrusiva de la IA y la gamificación.
+
+---
+
+## Jueves 26/11/2026 (Trabajo asíncrono · Primer código)
+
+### Quién hizo qué
+
+- **Paco:** Montó el esqueleto con Docker Compose (PR #12) y la HU1: registro, login y formulario inicial (PR #14). Las dos están fusionadas en `main`.
+- **Gabriel:** Empezó la capa de IA en la rama `feature/agentes-ia`: los agentes, sus instrucciones en `agentes/*.md`, el filtro de datos personales, los cupos y los tests. Sacó las transcripciones de los 12 vídeos de YouTube.
+
+### Problemas y ajustes
+
+- **La API de Mistral ya no es gratuita:** pide una recarga mínima de 10 €. Probamos modelos en local como solución temporal.
+
+---
+
+## Viernes 27/11/2026 (Trabajo asíncrono · IA en la nube e integración)
+
+### Quién hizo qué
+
+- **Gabriel:**
+    - Pasó la IA a **Scaleway** (París, UE), con **DeepSeek V4 Flash** para los agentes y **Whisper** para transcribir.
+    - Añadió **spaCy** al filtro de datos personales.
+    - Unió la IA con el backend de `main`: usa la sesión y el perfil de la HU1.
+    - Pasó los 12 vídeos por el Recortador (0,18 €).
+    - Decidió que las preguntas, los tests, las tarjetas y los mini retos los escriba el creador del curso y no la IA: el Recortador solo corta y resume. Escribió un contenido de ejemplo para los 12 vídeos.
+
+### Problemas y ajustes
+
+- **Redact no funciona con Python:** usamos spaCy en su lugar.
+
+---
+
+## Sábado 28/11/2026 (Trabajo asíncrono · Revisión de la IA)
+
+### Quién hizo qué
+
+- **Gabriel:**
+    - Revisó la capa de IA.
+    - Ahora se guardan en PostgreSQL, como pide el SPEC, las dudas, los intentos y las alertas para los tutores.
+    - El Analizador dice además cada semana qué partes de los vídeos cuestan más.
+    - Probó los agentes con la IA real (0,016 €) y corrigió cuatro fallos: el filtro tapaba «Ejemplo» como si fuera un nombre, el Examinador veía un error de sintaxis que no existía, el Profesor enseñaba código de un tema aún no visto y había un bloqueo con muchas peticiones a la vez.
+    - Pidió una revisión independiente y corrigió lo que encontró: datos de menores que se escapaban del filtro (`@usuario`, «quince años»), el nombre del propio alumno, la caducidad de la caché y el informe del tutor, que se pagaba en cada recarga.
+    - Probó la aplicación completa con `docker compose up`: los 162 tests pasan dentro de Docker, con PostgreSQL.
+
+### Pendiente
+
+- Revisar el contenido de ejemplo de los 12 vídeos.
+- Pantallas de la IA en el frontend (David).
+- Confirmar el contrato de tratamiento de datos (DPA) de Scaleway.
