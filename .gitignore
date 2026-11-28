@@ -1,11 +1,35 @@
 # Variables de entorno con claves (nunca se suben)
 .env
+*.env
+!.env.example
 
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+.ruff_cache/
+
+# Datos locales de la IA (cupos, caché, registro de llamadas)
+*.sqlite
+*.sqlite3
+
+# Ficheros pesados o con derechos de terceros: se regeneran con scripts/
+datos/subtitulos/
+datos/audio/
+
+# Carpeta local con claves: nunca al repositorio
+API KEYS/
+
+# Configuración local y personal (no se sube)
+CLAUDE.local.md
+.claude/
+
+# Borradores antiguos de la IA, solo como referencia local
+datos/borradores/
+# Fichas de revisión que genera scripts/procesar_catalogo.py (se regeneran)
+datos/revision/
 
 # Editores y sistema
 .vscode/
