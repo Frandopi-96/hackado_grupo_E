@@ -10,6 +10,8 @@ from fastapi.responses import JSONResponse
 
 from . import auth, perfil
 from .db import conectar, crear_tablas
+from .ia.router import router as router_ia
+from .ia.router import router_catalogo
 
 
 @asynccontextmanager
@@ -28,6 +30,8 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(perfil.router)
+app.include_router(router_ia)
+app.include_router(router_catalogo)
 
 
 @app.get("/api/health", tags=["infraestructura"])

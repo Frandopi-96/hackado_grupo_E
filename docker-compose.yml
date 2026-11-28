@@ -27,10 +27,22 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+      # IA (Scaleway, París). Sin SCW_SECRET_KEY funciona en modo simulado, sin coste.
+      SCW_SECRET_KEY: ${SCW_SECRET_KEY:-}
+      IA_MODO: ${IA_MODO:-}
+      IA_TOKEN_TUTOR: ${IA_TOKEN_TUTOR:-}
+      CUPO_PROFESOR: ${CUPO_PROFESOR:-100}
+      CUPO_EXAMINADOR: ${CUPO_EXAMINADOR:-50}
+      IA_DIR_AGENTES: /ia/agentes
+      IA_DIR_DATOS: /ia/datos
     volumes:
       # Los tests se ejecutan dentro del contenedor (ver AGENTS.md, comandos)
       - ./tests:/app/tests:ro
+      # Instrucciones de los agentes y catálogo del curso (solo lectura)
+      - ./agentes:/ia/agentes:ro
+      - ./datos:/ia/datos:ro
+      # Scripts de la IA que trabajan con la base de datos (itinerarios, informe semanal)
+      - ./scripts:/ia/scripts:ro
     depends_on:
       db:
         condition: service_healthy
