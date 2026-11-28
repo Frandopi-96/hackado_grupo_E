@@ -1,0 +1,71 @@
+{
+  "resumen": "En este vídeo aprendes qué son las listas en Python, cómo crearlas y acceder a sus elementos mediante índices y porciones. También se explican las funciones para agregar, buscar y eliminar elementos, así como los operadores de concatenación y repetición. Al final, sabrás manejar listas con diferentes tipos de datos y aplicar las operaciones básicas en tus programas.",
+  "conceptos": [
+    "lista",
+    "índice",
+    "porción (slicing)",
+    "append",
+    "insert",
+    "extend",
+    "index",
+    "in",
+    "remove",
+    "pop"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Qué son las listas y su sintaxis",
+      "inicio_s": 0,
+      "fin_s": 275,
+      "resumen": "Las listas son estructuras de datos que almacenan varios valores en una sola variable. En Python admiten diferentes tipos de datos y pueden crecer dinámicamente; se crean con corchetes y sus elementos se numeran desde el índice 0.",
+      "id": "v07-f1"
+    },
+    {
+      "titulo": "Crear listas y acceder a elementos",
+      "inicio_s": 275,
+      "fin_s": 584,
+      "resumen": "Se crea una lista con corchetes y se accede a un elemento con su índice. Si el índice no existe, Python lanza una excepción; los índices negativos cuentan desde el final.",
+      "id": "v07-f2"
+    },
+    {
+      "titulo": "Porciones de lista con slicing",
+      "inicio_s": 584,
+      "fin_s": 794,
+      "resumen": "Las porciones permiten obtener un trozo de la lista con la sintaxis [inicio:fin], donde el inicio se incluye y el fin se excluye. Existen abreviaturas al omitir uno de los índices.",
+      "id": "v07-f3"
+    },
+    {
+      "titulo": "Agregar elementos: append, insert y extend",
+      "inicio_s": 794,
+      "fin_s": 957,
+      "resumen": "append añade al final, insert añade en una posición concreta y extend añade varios elementos al final, como si concatenara otra lista.",
+      "id": "v07-f4"
+    },
+    {
+      "titulo": "Buscar elementos y tipos de datos mixtos",
+      "inicio_s": 957,
+      "fin_s": 1205,
+      "resumen": "index devuelve la posición de un elemento (la primera si hay duplicados), in comprueba si existe y devuelve True o False. Las listas pueden mezclar textos, números y booleanos.",
+      "id": "v07-f5"
+    },
+    {
+      "titulo": "Eliminar elementos y operadores con listas",
+      "inicio_s": 1205,
+      "fin_s": 1477,
+      "resumen": "remove elimina un elemento por su valor, pop elimina el último. El operador + concatena listas y el operador * repite la lista un número de veces.",
+      "id": "v07-f6"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 6775,
+    "tokens_salida": 11127,
+    "latencia_ms": 33101,
+    "coste_usd": 0.013353,
+    "simulado": false
+  }
+}

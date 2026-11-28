@@ -1,0 +1,2225 @@
+{
+  "curso": {
+    "id": "python-intro",
+    "titulo": "Introducción a Python",
+    "descripcion": "Aprende a programar en Python desde cero: sintaxis, control de flujo, estructuras de datos, funciones y ficheros.",
+    "fuente": "Curso Python desde 0, canal Píldoras Informáticas (YouTube)",
+    "certificado": {
+      "habilidades": "escribir programas en Python con condicionales, bucles, listas, diccionarios y funciones",
+      "hashtag": "Python"
+    }
+  },
+  "recompensas": [
+    {
+      "modulo": 1,
+      "objeto": "botas",
+      "nombre": "Botas de montaña"
+    },
+    {
+      "modulo": 2,
+      "objeto": "camiseta",
+      "nombre": "Camiseta técnica"
+    },
+    {
+      "modulo": 3,
+      "objeto": "gorro",
+      "nombre": "Gorro"
+    },
+    {
+      "modulo": 4,
+      "objeto": "mochila",
+      "nombre": "Mochila",
+      "insignia": true
+    }
+  ],
+  "modulos": [
+    {
+      "id": 1,
+      "titulo": "Primeros pasos",
+      "videos": [
+        {
+          "id": "v01",
+          "titulo": "Introducción",
+          "descripcion": "Historia de Python (Guido van Rossum) y sus características: lenguaje de alto nivel, interpretado, de tipado dinámico, multiplataforma y orientado a objetos. Cómo instalar Python.",
+          "youtube_id": "9ojhJsXNWCI",
+          "url_video": "/videos/v01.mp4",
+          "duracion_s": 903,
+          "origen_transcripcion": "youtube",
+          "resumen": "En este vídeo se presenta Python: su historia, quién lo creó y por qué, sus características principales (muy alto nivel, tipado dinámico y fuerte, orientado a objetos, open source, etc.), los requisitos de instalación y los entornos de desarrollo disponibles. Es una introducción teórica sin código, ideal para quienes empiezan desde cero.",
+          "conceptos": [
+            "historia de Python",
+            "Guido van Rossum",
+            "características de Python",
+            "tipado dinámico y fuerte",
+            "lenguaje interpretado",
+            "multiplataforma",
+            "instalación de Python",
+            "IDLE",
+            "entornos de desarrollo"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Introducción e historia de Python",
+              "inicio_s": 0,
+              "fin_s": 211,
+              "resumen": "El vídeo presenta el curso y explica que Python fue creado por Guido van Rossum para resolver un problema de integración entre una interfaz y el sistema operativo Amoeba. El nombre viene de un grupo cómico, no de la serpiente.",
+              "id": "v01-f1",
+              "pregunta": {
+                "enunciado": "¿De dónde viene el nombre «Python»?",
+                "opciones": [
+                  "De la serpiente pitón",
+                  "De un grupo de humor británico",
+                  "De las siglas de un proyecto",
+                  "Del apellido de su creador"
+                ],
+                "correcta": 1,
+                "explicacion": "Guido van Rossum lo llamó así por los Monty Python. La serpiente es solo el logotipo que vino después."
+              }
+            },
+            {
+              "titulo": "Características principales de Python I",
+              "inicio_s": 211,
+              "fin_s": 469,
+              "resumen": "Python es un lenguaje de muy alto nivel, con una gramática sencilla y legible. Tiene tipado dinámico y fuerte, y está orientado a objetos, con herencia múltiple, encapsulación y polimorfismo.",
+              "id": "v01-f2",
+              "pregunta": {
+                "enunciado": "En Python, ¿qué significa que el tipado sea dinámico?",
+                "opciones": [
+                  "Que el tipo de una variable lo decide su contenido al ejecutar",
+                  "Que hay que declarar el tipo de cada variable",
+                  "Que los tipos cambian solos sin que hagas nada",
+                  "Que no existen los tipos de datos"
+                ],
+                "correcta": 0,
+                "explicacion": "No se declara el tipo: Python lo deduce del valor que guardas. Que sea fuerte significa que no mezcla tipos sin avisar."
+              }
+            },
+            {
+              "titulo": "Características principales de Python II",
+              "inicio_s": 469,
+              "fin_s": 602,
+              "resumen": "Python es open source, fácil de aprender, con una librería estándar amplia, interpretado, versátil y multiplataforma. Estas características lo hacen muy popular para enseñar programación.",
+              "id": "v01-f3",
+              "pregunta": {
+                "enunciado": "¿Qué significa que Python sea un lenguaje interpretado?",
+                "opciones": [
+                  "Que hay que compilarlo antes de ejecutarlo",
+                  "Que un intérprete lo ejecuta instrucción a instrucción",
+                  "Que solo funciona en Windows",
+                  "Que lo traduce una persona"
+                ],
+                "correcta": 1,
+                "explicacion": "El intérprete lee y ejecuta el código directamente; no hace falta generar antes un ejecutable."
+              }
+            },
+            {
+              "titulo": "Instalación de Python y requisitos",
+              "inicio_s": 602,
+              "fin_s": 776,
+              "resumen": "Para instalar Python hay que ir a python.org, descargar la última versión y ejecutar el asistente. Se recomienda marcar 'Add Python to PATH' para poder usar Python desde cualquier directorio. Los requisitos mínimos son 2 GB de RAM y 10 GB de disco.",
+              "id": "v01-f4",
+              "pregunta": {
+                "enunciado": "Al instalar Python en Windows, ¿para qué sirve marcar «Add Python to PATH»?",
+                "opciones": [
+                  "Para que el instalador vaya más rápido",
+                  "Para poder usar Python desde cualquier carpeta",
+                  "Para instalar Sublime Text",
+                  "Para actualizar Python automáticamente"
+                ],
+                "correcta": 1,
+                "explicacion": "Con Python en el PATH, el sistema encuentra el intérprete aunque no estés en su carpeta de instalación."
+              }
+            },
+            {
+              "titulo": "IDLE y entornos de desarrollo",
+              "inicio_s": 776,
+              "fin_s": 904,
+              "resumen": "Al instalar Python se incluye IDLE, un entorno de desarrollo básico que funciona como una consola. También se pueden usar otros IDEs gratuitos como Eclipse, Notepad++ o Sublime Text, que es el que usará el profesor.",
+              "id": "v01-f5",
+              "pregunta": {
+                "enunciado": "¿Qué es IDLE?",
+                "opciones": [
+                  "Un navegador web",
+                  "El entorno de desarrollo básico que viene con Python",
+                  "Una librería para hacer juegos",
+                  "Un tipo de dato"
+                ],
+                "correcta": 1,
+                "explicacion": "IDLE se instala junto con Python y permite escribir y probar código. Se puede usar otro editor, como Sublime Text."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Cuál de estas afirmaciones sobre Python es correcta?",
+              "opciones": [
+                "Es de código cerrado y de pago",
+                "Es interpretado, multiplataforma y de código abierto",
+                "Solo sirve para hacer páginas web",
+                "Hay que declarar el tipo de cada variable"
+              ],
+              "correcta": 1,
+              "explicacion": "Python es open source, se ejecuta en muchos sistemas y no necesita compilación previa."
+            },
+            {
+              "enunciado": "x = 5 y después x = 'hola'. ¿Qué ocurre en Python?",
+              "opciones": [
+                "Da error porque x era un número",
+                "x pasa a guardar un texto",
+                "x guarda los dos valores",
+                "Python ignora la segunda línea"
+              ],
+              "correcta": 1,
+              "explicacion": "Con tipado dinámico, la variable toma el tipo del valor que se le asigna en cada momento."
+            },
+            {
+              "enunciado": "¿Qué necesitas como mínimo para empezar a programar en Python en tu ordenador?",
+              "opciones": [
+                "Comprar una licencia",
+                "Instalar Python, que ya trae IDLE",
+                "Instalar obligatoriamente Sublime Text",
+                "Un ordenador con Linux"
+              ],
+              "correcta": 1,
+              "explicacion": "Con Python instalado ya tienes un intérprete y un entorno básico (IDLE) para empezar."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Tipado dinámico",
+              "explicacion": "El tipo de una variable lo marca el valor que guarda, no una declaración previa.",
+              "pregunta": "¿Hay que declarar el tipo de una variable en Python?",
+              "respuesta": "No: lo deduce del valor."
+            },
+            {
+              "concepto": "Lenguaje interpretado",
+              "explicacion": "Un intérprete ejecuta el código directamente, sin generar antes un ejecutable.",
+              "pregunta": "¿Python se compila antes de ejecutarse?",
+              "respuesta": "No, se interpreta."
+            },
+            {
+              "concepto": "IDLE",
+              "explicacion": "Entorno de desarrollo sencillo que se instala con Python para escribir y probar código.",
+              "pregunta": "¿Qué entorno trae Python al instalarlo?",
+              "respuesta": "IDLE."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Explica con tus palabras qué significa que Python sea un lenguaje interpretado y con tipado dinámico. Pon un ejemplo de código para el tipado dinámico.",
+            "criterios": [
+              "Explica que el código se ejecuta sin compilarlo antes",
+              "Explica que el tipo lo marca el valor de la variable",
+              "Incluye un ejemplo en el que una variable cambia de tipo"
+            ],
+            "solucion_referencia": "Interpretado: un intérprete ejecuta el código directamente, sin crear antes un ejecutable. Tipado dinámico: no declaras el tipo, lo marca el valor. Ejemplo: x = 5 (entero) y luego x = 'hola' (texto)."
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v02",
+          "titulo": "Sintaxis básica I",
+          "descripcion": "Primeras instrucciones en Python con el intérprete y el IDLE: print, comentarios e instrucciones que ocupan varias líneas. Instalación del editor Sublime Text.",
+          "youtube_id": "yppT6GPZMyo",
+          "url_video": "/videos/v02.mp4",
+          "duracion_s": 803,
+          "origen_transcripcion": "whisper_scaleway",
+          "resumen": "En este vídeo se dan los primeros pasos con Python: se usa el IDLE y su consola Shell para ejecutar instrucciones, se explica el concepto de instrucción, los comentarios con #, la continuación de línea con barra invertida y la indentación en bloques de código. También se instala y configura el editor Sublime Text 3 con el paquete SublimeREPL para programar en Python. Al final, el alumno sabe ejecutar código básico y preparar su entorno de desarrollo.",
+          "conceptos": [
+            "IDLE",
+            "Shell",
+            "prompt",
+            "instrucción",
+            "comentario",
+            "almohadilla",
+            "barra invertida",
+            "indentación",
+            "bloque de código",
+            "Sublime Text 3"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "IDLE, Shell y primer print",
+              "inicio_s": 0,
+              "fin_s": 225,
+              "resumen": "Se presenta el IDLE y su ventana Shell, donde aparece el prompt >>>. Se explica qué es una instrucción en Python y se ejecuta el primer print, viendo que no se usa punto y coma al final.",
+              "id": "v02-f1",
+              "pregunta": {
+                "enunciado": "En la Shell de IDLE escribes print('Hola') y pulsas Intro. ¿Qué pasa?",
+                "opciones": [
+                  "Da error porque falta el punto y coma",
+                  "Aparece Hola",
+                  "Aparece print('Hola')",
+                  "No pasa nada hasta guardar el archivo"
+                ],
+                "correcta": 1,
+                "explicacion": "En Python las instrucciones no terminan en punto y coma, y la Shell ejecuta cada línea al pulsar Intro."
+              }
+            },
+            {
+              "titulo": "Comentarios y continuación de línea",
+              "inicio_s": 225,
+              "fin_s": 458,
+              "resumen": "Se explica cómo escribir comentarios con el símbolo # y para qué sirven. También se muestra la barra invertida para dividir una instrucción en varias líneas.",
+              "id": "v02-f2",
+              "pregunta": {
+                "enunciado": "¿Qué hace Python con esta línea?  # calcula el total",
+                "opciones": [
+                  "La ejecuta como una instrucción",
+                  "La ignora: es un comentario",
+                  "Da error de sintaxis",
+                  "La imprime por pantalla"
+                ],
+                "correcta": 1,
+                "explicacion": "Todo lo que va detrás de # es un comentario: sirve para quien lee el código y Python no lo ejecuta."
+              }
+            },
+            {
+              "titulo": "Indentación y bloques de código",
+              "inicio_s": 458,
+              "fin_s": 595,
+              "resumen": "Se introduce el concepto de indentación o sangría, que agrupa líneas dentro de un bloque. IDLE autoindenta después de los dos puntos, como en un bucle for.",
+              "id": "v02-f3",
+              "pregunta": {
+                "enunciado": "¿Para qué sirve la indentación (sangría) en Python?",
+                "opciones": [
+                  "Solo para que el código quede bonito",
+                  "Para indicar qué líneas forman un bloque",
+                  "Para escribir comentarios",
+                  "Para separar instrucciones como el punto y coma"
+                ],
+                "correcta": 1,
+                "explicacion": "En Python la sangría es obligatoria: las líneas sangradas después de los dos puntos forman el bloque."
+              }
+            },
+            {
+              "titulo": "Instalar y configurar Sublime Text 3",
+              "inicio_s": 595,
+              "fin_s": 819,
+              "resumen": "Se descarga e instala Sublime Text 3 y se configura con Package Control y SublimeREPL para ejecutar Python. Se muestra que programar en Sublime es similar a IDLE, con ayudas como el coloreado y el cierre automático de paréntesis.",
+              "id": "v02-f4",
+              "pregunta": {
+                "enunciado": "¿Qué ventaja tiene usar un editor como Sublime Text frente a la Shell?",
+                "opciones": [
+                  "Ejecuta Python más rápido",
+                  "Ayuda a escribir: colorea el código y cierra paréntesis",
+                  "No necesita tener Python instalado",
+                  "Corrige los errores de lógica solo"
+                ],
+                "correcta": 1,
+                "explicacion": "El editor ayuda a escribir con coloreado y cierres automáticos, pero sigue usando el mismo Python."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Cuál de estas líneas es un comentario en Python?",
+              "opciones": [
+                "// total",
+                "# total",
+                "/* total */",
+                "-- total"
+              ],
+              "correcta": 1,
+              "explicacion": "En Python los comentarios de una línea empiezan por #."
+            },
+            {
+              "enunciado": "¿Qué ocurre si no sangras la línea que va después de 'for i in range(3):'?",
+              "opciones": [
+                "Funciona igual",
+                "Python da un error de indentación",
+                "Se ejecuta tres veces igualmente",
+                "Python la convierte en comentario"
+              ],
+              "correcta": 1,
+              "explicacion": "Después de los dos puntos Python espera un bloque sangrado; si no lo hay, da IndentationError."
+            },
+            {
+              "enunciado": "¿Para qué sirve la barra invertida \\ al final de una línea?",
+              "opciones": [
+                "Para escribir un comentario",
+                "Para continuar la instrucción en la línea siguiente",
+                "Para terminar el programa",
+                "Para dividir dos números"
+              ],
+              "correcta": 1,
+              "explicacion": "La barra invertida permite partir una instrucción larga en varias líneas."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Comentario",
+              "explicacion": "Texto que empieza por # y que Python no ejecuta. Sirve para explicar el código.",
+              "pregunta": "¿Con qué símbolo empieza un comentario?",
+              "respuesta": "Con #."
+            },
+            {
+              "concepto": "Indentación",
+              "explicacion": "Sangría obligatoria que agrupa las líneas de un bloque después de los dos puntos.",
+              "pregunta": "¿Es opcional la sangría en Python?",
+              "respuesta": "No, define los bloques."
+            },
+            {
+              "concepto": "Prompt >>>",
+              "explicacion": "Símbolo de la Shell que indica que Python espera una instrucción.",
+              "pregunta": "¿Qué significa >>> en la Shell?",
+              "respuesta": "Que espera una instrucción."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Escribe un programa de dos instrucciones que muestre tu ciudad favorita y tu comida favorita, con un comentario que explique qué hace.",
+            "criterios": [
+              "Usa print() para mostrar los textos",
+              "Incluye un comentario que empieza por #",
+              "No termina las instrucciones con punto y coma"
+            ],
+            "solucion_referencia": "# Muestra mis favoritos\nprint('Ciudad: Valencia')\nprint('Comida: paella')"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v03",
+          "titulo": "Tipos, operadores y variables",
+          "descripcion": "Tipos de datos (números, textos y booleanos), variables y operadores aritméticos, de comparación, lógicos y de asignación. Cómo saber el tipo de un dato con type().",
+          "youtube_id": "u4I9PqhqCo8",
+          "url_video": "/videos/v03.mp4",
+          "duracion_s": 1287,
+          "origen_transcripcion": "whisper",
+          "resumen": "En este vídeo se introducen los conceptos básicos de Python: los tipos de datos (numéricos, textos y booleanos), los operadores (aritméticos, de comparación, lógicos, de asignación y especiales) y las variables. Se explica cómo declarar variables, que el tipo lo define el contenido y no el contenedor, y se muestran ejemplos prácticos con la consola de Python, incluyendo las funciones type() y print() y el condicional if.",
+          "conceptos": [
+            "tipos de datos",
+            "operadores aritméticos",
+            "operadores de comparación",
+            "variables",
+            "función type()",
+            "función print()",
+            "condicional if",
+            "asignación vs comparación"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Tipos de datos en Python",
+              "inicio_s": 0,
+              "fin_s": 221,
+              "resumen": "Se presentan los tres tipos de datos fundamentales de Python: numéricos (enteros, decimales y complejos), textos y booleanos. También se menciona que los textos pueden usar comillas simples, dobles o triples.",
+              "id": "v03-f1",
+              "pregunta": {
+                "enunciado": "¿Qué tipo de dato es True?",
+                "opciones": [
+                  "Texto",
+                  "Número entero",
+                  "Booleano",
+                  "Número decimal"
+                ],
+                "correcta": 2,
+                "explicacion": "True y False son los dos valores del tipo booleano."
+              }
+            },
+            {
+              "titulo": "Operadores y definición de variable",
+              "inicio_s": 221,
+              "fin_s": 452,
+              "resumen": "Se enumeran las cinco categorías de operadores en Python: aritméticos, comparación, lógicos, asignación y especiales. Después se define qué es una variable: un espacio en memoria que almacena un valor que puede cambiar durante la ejecución del programa.",
+              "id": "v03-f2",
+              "pregunta": {
+                "enunciado": "¿Qué es una variable?",
+                "opciones": [
+                  "Un valor que nunca cambia",
+                  "Un espacio en memoria con un nombre que guarda un valor",
+                  "Un tipo de operador",
+                  "Un comentario del código"
+                ],
+                "correcta": 1,
+                "explicacion": "Una variable guarda un valor que puede cambiar mientras se ejecuta el programa."
+              }
+            },
+            {
+              "titulo": "Operadores aritméticos en la consola",
+              "inicio_s": 452,
+              "fin_s": 721,
+              "resumen": "Usando Sublime Text con Python REPL, se muestra cómo usar la consola como calculadora. Se explican los operadores módulo (%), exponente (**) y división entera (//) con ejemplos como 10 % 3, 5 ** 3 y 9 // 2.",
+              "id": "v03-f3",
+              "pregunta": {
+                "enunciado": "¿Cuánto da 10 % 3 en Python?",
+                "opciones": [
+                  "3",
+                  "1",
+                  "3.33",
+                  "30"
+                ],
+                "correcta": 1,
+                "explicacion": "% es el módulo: el resto de la división. 10 entre 3 cabe 3 veces y sobra 1."
+              }
+            },
+            {
+              "titulo": "Variables y función type()",
+              "inicio_s": 721,
+              "fin_s": 993,
+              "resumen": "Se explica cómo declarar variables con nombres válidos: letras, cifras y subrayado, sin empezar por cifra. En Python el tipo lo establece el contenido, no el contenedor, y todo es un objeto. La función type() devuelve el tipo de la variable.",
+              "id": "v03-f4",
+              "pregunta": {
+                "enunciado": "¿Cuál de estos nombres de variable NO es válido?",
+                "opciones": [
+                  "nota_final",
+                  "_total",
+                  "2nota",
+                  "nota2"
+                ],
+                "correcta": 2,
+                "explicacion": "Un nombre puede tener letras, cifras y subrayado, pero no puede empezar por una cifra."
+              }
+            },
+            {
+              "titulo": "Comparación y condicional if",
+              "inicio_s": 993,
+              "fin_s": 1286,
+              "resumen": "Se muestra el uso de operadores de comparación con un condicional if/else. Se distingue entre el operador de asignación (=) y el de comparación (==).",
+              "id": "v03-f5",
+              "pregunta": {
+                "enunciado": "¿Qué diferencia hay entre = y == ?",
+                "opciones": [
+                  "Ninguna",
+                  "= asigna un valor y == compara dos valores",
+                  "= compara y == asigna",
+                  "== solo funciona con textos"
+                ],
+                "correcta": 1,
+                "explicacion": "x = 5 guarda 5 en x; x == 5 pregunta si x vale 5 y devuelve True o False."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Qué imprime print(9 // 2)?",
+              "opciones": [
+                "4.5",
+                "4",
+                "5",
+                "1"
+              ],
+              "correcta": 1,
+              "explicacion": "// es la división entera: se queda con la parte entera del cociente."
+            },
+            {
+              "enunciado": "¿Qué imprime print(type('7'))?",
+              "opciones": [
+                "<class 'int'>",
+                "<class 'str'>",
+                "<class 'float'>",
+                "<class 'bool'>"
+              ],
+              "correcta": 1,
+              "explicacion": "'7' va entre comillas, así que es un texto (str), aunque parezca un número."
+            },
+            {
+              "enunciado": "¿Qué imprime print(2 ** 3)?",
+              "opciones": [
+                "6",
+                "8",
+                "9",
+                "23"
+              ],
+              "correcta": 1,
+              "explicacion": "** es la potencia: 2 elevado a 3 es 8."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Operador %",
+              "explicacion": "Devuelve el resto de una división. 10 % 3 da 1.",
+              "pregunta": "¿Cuánto es 7 % 2?",
+              "respuesta": "1."
+            },
+            {
+              "concepto": "type()",
+              "explicacion": "Función que devuelve el tipo de un valor o de una variable.",
+              "pregunta": "¿Qué devuelve type(3.5)?",
+              "respuesta": "<class 'float'>."
+            },
+            {
+              "concepto": "= frente a ==",
+              "explicacion": "= asigna un valor; == compara dos valores y da True o False.",
+              "pregunta": "¿Qué operador usas para comparar?",
+              "respuesta": "==."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Crea dos variables con tu edad y la de un amigo. Muestra su suma, la diferencia y si tenéis la misma edad.",
+            "criterios": [
+              "Crea dos variables con nombres válidos",
+              "Usa los operadores + y -",
+              "Usa == para comparar las edades"
+            ],
+            "solucion_referencia": "mi_edad = 20\nedad_amigo = 22\nprint(mi_edad + edad_amigo)\nprint(edad_amigo - mi_edad)\nprint(mi_edad == edad_amigo)"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Control de flujo",
+      "videos": [
+        {
+          "id": "v04",
+          "titulo": "Condicionales I",
+          "descripcion": "El flujo de ejecución de un programa y la instrucción if para tomar decisiones. Pedir datos al usuario con input. Ejemplo: calcular si una nota es aprobado o suspenso.",
+          "youtube_id": "iV-4F0jGWak",
+          "url_video": "/videos/v04.mp4",
+          "duracion_s": 1377,
+          "origen_transcripcion": "youtube",
+          "resumen": "Aprende qué es el flujo de ejecución de un programa y cómo la estructura condicional if permite tomar decisiones. Verás su sintaxis en Python, los operadores de comparación, cómo pedir datos por teclado con input, convertir textos a números con int y una introducción al ámbito de las variables.",
+          "conceptos": [
+            "flujo de ejecución",
+            "condicional if",
+            "operadores de comparación",
+            "función input",
+            "función int",
+            "ámbito de variables"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Flujo de ejecución y condicionales",
+              "inicio_s": 0,
+              "fin_s": 358,
+              "resumen": "Se explica qué es el flujo de ejecución de un programa y cómo las estructuras de control, como el condicional if, alteran el orden natural de arriba a abajo. Con un ejemplo en pseudocódigo se muestra qué ocurre cuando la condición es verdadera o falsa.",
+              "id": "v04-f1",
+              "pregunta": {
+                "enunciado": "¿Qué hace un condicional if con el flujo de ejecución?",
+                "opciones": [
+                  "Lo detiene para siempre",
+                  "Ejecuta un bloque solo si se cumple una condición",
+                  "Repite un bloque varias veces",
+                  "Ejecuta el programa de abajo arriba"
+                ],
+                "correcta": 1,
+                "explicacion": "El flujo normal va de arriba abajo; el if decide si un bloque se ejecuta o se salta."
+              }
+            },
+            {
+              "titulo": "Sintaxis del if y operadores de comparación",
+              "inicio_s": 358,
+              "fin_s": 590,
+              "resumen": "Se muestra cómo se escribe un condicional if en Python: la palabra if, la condición, dos puntos y el bloque sangrado. También se presentan los operadores de comparación: >, <, ==, >=, <=, !=.",
+              "id": "v04-f2",
+              "pregunta": {
+                "enunciado": "¿Qué operador significa «distinto de»?",
+                "opciones": [
+                  "<>",
+                  "!=",
+                  "=!",
+                  "=/="
+                ],
+                "correcta": 1,
+                "explicacion": "En Python, != comprueba si dos valores son distintos."
+              }
+            },
+            {
+              "titulo": "Sangría y ejecución del ejemplo",
+              "inicio_s": 590,
+              "fin_s": 741,
+              "resumen": "Se explica que la sangría define qué instrucciones pertenecen al bloque if y se prueba el programa con una nota de 4, que devuelve 'suspenso'.",
+              "id": "v04-f3",
+              "pregunta": {
+                "enunciado": "¿Cómo sabe Python qué instrucciones están dentro del if?",
+                "opciones": [
+                  "Porque van entre llaves",
+                  "Porque están sangradas debajo del if",
+                  "Porque terminan en punto y coma",
+                  "Porque van en la misma línea"
+                ],
+                "correcta": 1,
+                "explicacion": "Las líneas sangradas debajo de los dos puntos forman el bloque del if."
+              }
+            },
+            {
+              "titulo": "Entrada de datos con input",
+              "inicio_s": 741,
+              "fin_s": 1018,
+              "resumen": "Se introduce la función input para que el usuario escriba la nota por teclado. Se modifica el programa y se muestra cómo ejecutarlo en SublimeREPL, quedando el programa a la espera del dato.",
+              "id": "v04-f4",
+              "pregunta": {
+                "enunciado": "¿Qué hace la función input()?",
+                "opciones": [
+                  "Muestra un resultado",
+                  "Espera a que el usuario escriba algo por teclado",
+                  "Convierte un texto en número",
+                  "Termina el programa"
+                ],
+                "correcta": 1,
+                "explicacion": "input() detiene el programa hasta que el usuario escribe un dato y pulsa Intro."
+              }
+            },
+            {
+              "titulo": "Error de tipos y conversión con int",
+              "inicio_s": 1018,
+              "fin_s": 1199,
+              "resumen": "Al introducir un número con input, Python lo trata como texto y falla al compararlo con un entero. La solución es usar int() para convertir la entrada a número entero.",
+              "id": "v04-f5",
+              "pregunta": {
+                "enunciado": "nota = input() y el usuario escribe 7. ¿Por qué falla if nota > 5:?",
+                "opciones": [
+                  "Porque 7 es mayor que 5",
+                  "Porque input() devuelve un texto y se compara con un número",
+                  "Porque falta el else",
+                  "Porque > no existe en Python"
+                ],
+                "correcta": 1,
+                "explicacion": "input() siempre devuelve texto. Hay que convertirlo: nota = int(input())."
+              }
+            },
+            {
+              "titulo": "Mensaje en input y ámbito de variables",
+              "inicio_s": 1199,
+              "fin_s": 1377,
+              "resumen": "Se explica que input puede mostrar un mensaje antes de esperar el dato, y se introduce el concepto de ámbito: una variable solo es accesible dentro del bloque donde se declara.",
+              "id": "v04-f6",
+              "pregunta": {
+                "enunciado": "¿Qué es el ámbito de una variable?",
+                "opciones": [
+                  "Su valor",
+                  "La parte del programa desde la que se puede usar",
+                  "Su tipo de dato",
+                  "Su nombre"
+                ],
+                "correcta": 1,
+                "explicacion": "Una variable solo es accesible dentro del bloque en el que se declara."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Qué imprime este código?  nota = 4  if nota >= 5: print('Aprobado')",
+              "opciones": [
+                "Aprobado",
+                "Nada",
+                "Error",
+                "4"
+              ],
+              "correcta": 1,
+              "explicacion": "La condición 4 >= 5 es falsa, así que el bloque no se ejecuta y no se imprime nada."
+            },
+            {
+              "enunciado": "¿Cómo pides un número entero al usuario?",
+              "opciones": [
+                "n = input(int)",
+                "n = int(input())",
+                "n = input()",
+                "n = number(input())"
+              ],
+              "correcta": 1,
+              "explicacion": "input() devuelve texto; int() lo convierte en número entero."
+            },
+            {
+              "enunciado": "¿Qué devuelve 5 != 5?",
+              "opciones": [
+                "True",
+                "False",
+                "5",
+                "Error"
+              ],
+              "correcta": 1,
+              "explicacion": "5 es igual a 5, así que «distinto de» es falso."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "if",
+              "explicacion": "Ejecuta un bloque solo si la condición es verdadera. Lleva dos puntos y sangría.",
+              "pregunta": "¿Qué va después de la condición del if?",
+              "respuesta": "Dos puntos (:)."
+            },
+            {
+              "concepto": "input()",
+              "explicacion": "Lee lo que escribe el usuario. Siempre devuelve un texto.",
+              "pregunta": "¿Qué tipo de dato devuelve input()?",
+              "respuesta": "Un texto (str)."
+            },
+            {
+              "concepto": "int()",
+              "explicacion": "Convierte un texto con un número en un número entero.",
+              "pregunta": "¿Cómo conviertes '7' en 7?",
+              "respuesta": "int('7')."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Escribe un programa que pida al usuario su edad y, si es mayor o igual que 18, muestre «Puedes votar».",
+            "criterios": [
+              "Usa input() para pedir la edad",
+              "Convierte la edad a número con int()",
+              "Usa un if con la condición >= 18"
+            ],
+            "solucion_referencia": "edad = int(input('¿Cuántos años tienes? '))\nif edad >= 18:\n    print('Puedes votar')"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v05",
+          "titulo": "Condicionales II",
+          "descripcion": "Completar los condicionales con else y elif. Ejemplo: controlar el acceso según la edad y detectar edades incorrectas encadenando condiciones.",
+          "youtube_id": "cf7o4s9nFu8",
+          "url_video": "/videos/v05.mp4",
+          "duracion_s": 1247,
+          "origen_transcripcion": "whisper",
+          "resumen": "En este vídeo se explica cómo usar else y elif para construir condicionales con varias ramas en Python. Se parte de un programa de control de acceso por edad y se muestra por qué un else mal emparejado con varios if produce errores. Después se introduce elif como la forma correcta de encadenar condiciones y se aplica a un clasificador de notas. Al final se proponen ejercicios para practicar.",
+          "conceptos": [
+            "else",
+            "elif",
+            "if sin else",
+            "bloque if-elif-else",
+            "flujo de ejecución",
+            "condiciones encadenadas"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "El else y el control de acceso",
+              "inicio_s": 0,
+              "fin_s": 285,
+              "resumen": "Se presenta la instrucción else como 'y si no es verdad' y se empieza a construir un programa que permite o deniega el acceso según la edad.",
+              "id": "v05-f1",
+              "pregunta": {
+                "enunciado": "¿Cuándo se ejecuta el bloque else?",
+                "opciones": [
+                  "Siempre",
+                  "Cuando la condición del if es falsa",
+                  "Cuando la condición del if es verdadera",
+                  "Antes del if"
+                ],
+                "correcta": 1,
+                "explicacion": "else significa «y si no»: se ejecuta solo cuando no se cumple la condición de su if."
+              }
+            },
+            {
+              "titulo": "Probar el programa y emparejar else con if",
+              "inicio_s": 285,
+              "fin_s": 521,
+              "resumen": "Se comprueba el fallo de un if sin else, se añade el else y se explica que todo else necesita su correspondiente if.",
+              "id": "v05-f2",
+              "pregunta": {
+                "enunciado": "¿Cuál de estas afirmaciones es correcta?",
+                "opciones": [
+                  "Todo if necesita un else",
+                  "Un else necesita su if, pero un if puede ir sin else",
+                  "Un else puede ir solo",
+                  "if y else deben ir en la misma línea"
+                ],
+                "correcta": 1,
+                "explicacion": "El else es opcional, pero nunca puede aparecer sin un if delante."
+              }
+            },
+            {
+              "titulo": "Varios if y el problema del else",
+              "inicio_s": 521,
+              "fin_s": 827,
+              "resumen": "Se intenta controlar edades fuera de rango con dos if y un else, pero el else se empareja con el if más cercano y el programa falla con edades menores de edad.",
+              "id": "v05-f3",
+              "pregunta": {
+                "enunciado": "Hay dos if seguidos y luego un else. ¿Con qué if va el else?",
+                "opciones": [
+                  "Con el primero",
+                  "Con el más cercano, el segundo",
+                  "Con los dos",
+                  "Con ninguno: da error"
+                ],
+                "correcta": 1,
+                "explicacion": "El else se empareja con el if inmediatamente anterior; por eso con varios if el resultado puede sorprender."
+              }
+            },
+            {
+              "titulo": "Elif para encadenar condiciones",
+              "inicio_s": 827,
+              "fin_s": 1246,
+              "resumen": "Se introduce elif para que todas las condiciones formen un único bloque y el else solo se ejecute si ninguna se cumple. Se aplica a un clasificador de notas.",
+              "id": "v05-f4",
+              "pregunta": {
+                "enunciado": "nota = 4. ¿Qué imprime?  if nota < 5: print('Suspenso')  elif nota < 7: print('Aprobado')  else: print('Notable')",
+                "opciones": [
+                  "Suspenso",
+                  "Aprobado",
+                  "Suspenso y Aprobado",
+                  "Notable"
+                ],
+                "correcta": 0,
+                "explicacion": "Con elif, en cuanto se cumple una condición se ejecuta su bloque y se salta el resto."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Qué ventaja tiene elif frente a varios if seguidos?",
+              "opciones": [
+                "Ninguna",
+                "Forma un único bloque: solo se ejecuta la primera condición que se cumpla",
+                "Se ejecutan todas las condiciones verdaderas",
+                "Permite no usar sangría"
+              ],
+              "correcta": 1,
+              "explicacion": "Las condiciones con elif son excluyentes; con varios if se evalúan todas por separado."
+            },
+            {
+              "enunciado": "x = 8. ¿Qué imprime?  if x > 10: print('A')  elif x > 5: print('B')  else: print('C')",
+              "opciones": [
+                "A",
+                "B",
+                "C",
+                "B y C"
+              ],
+              "correcta": 1,
+              "explicacion": "8 no es mayor que 10, pero sí que 5: se imprime B y se salta el else."
+            },
+            {
+              "enunciado": "¿Cuántos else puede tener un bloque if-elif?",
+              "opciones": [
+                "Ninguno",
+                "Como mucho uno, al final",
+                "Uno por cada elif",
+                "Los que quieras"
+              ],
+              "correcta": 1,
+              "explicacion": "El else es el caso por defecto: como mucho uno y siempre al final."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "else",
+              "explicacion": "Bloque que se ejecuta cuando no se cumple la condición del if.",
+              "pregunta": "¿Es obligatorio el else?",
+              "respuesta": "No."
+            },
+            {
+              "concepto": "elif",
+              "explicacion": "«Si no, si...»: añade otra condición al mismo bloque if.",
+              "pregunta": "¿Cuántas condiciones se ejecutan en un if-elif?",
+              "respuesta": "Solo la primera que se cumple."
+            },
+            {
+              "concepto": "Emparejamiento",
+              "explicacion": "Un else va siempre con el if más cercano que tiene encima.",
+              "pregunta": "¿Con qué if va un else?",
+              "respuesta": "Con el más cercano."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Escribe un programa que pida una nota del 0 al 10 y muestre «Suspenso» (menos de 5), «Aprobado» (de 5 a 6), «Notable» (7 u 8) o «Sobresaliente» (9 o 10).",
+            "criterios": [
+              "Convierte la nota a número con int()",
+              "Usa if, elif y else en un único bloque",
+              "Las condiciones cubren los cuatro tramos sin solaparse"
+            ],
+            "solucion_referencia": "nota = int(input('Nota: '))\nif nota < 5:\n    print('Suspenso')\nelif nota < 7:\n    print('Aprobado')\nelif nota < 9:\n    print('Notable')\nelse:\n    print('Sobresaliente')"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v06",
+          "titulo": "Bucles I: for",
+          "descripcion": "Qué es un bucle y para qué sirve (bucles determinados e indeterminados). El bucle for para recorrer listas y cadenas de texto.",
+          "youtube_id": "GQGhU1526Oo",
+          "url_video": "/videos/v06.mp4",
+          "duracion_s": 1098,
+          "origen_transcripcion": "whisper",
+          "resumen": "En este vídeo se introduce el concepto de bucle en programación: qué son, para qué sirven y por qué evitan copiar y pegar código. Se explican los dos tipos de bucles, determinados e indeterminados, y el flujo de ejecución. Después se centra en el bucle for de Python, su sintaxis y su funcionamiento con listas, viendo que la variable del bucle toma cada valor del elemento recorrido.",
+          "conceptos": [
+            "bucle",
+            "bucle determinado",
+            "bucle indeterminado",
+            "bucle for",
+            "sintaxis del bucle for",
+            "variable de bucle",
+            "cuerpo del bucle",
+            "identación"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Qué son los bucles y para qué sirven",
+              "inicio_s": 0,
+              "fin_s": 315,
+              "resumen": "Se presenta la utilidad de los bucles: repetir una o varias líneas de código. Se muestra que copiar y pegar no es eficiente cuando se necesitan muchas repeticiones o un bloque grande de código.",
+              "id": "v06-f1",
+              "pregunta": {
+                "enunciado": "¿Para qué sirve un bucle?",
+                "opciones": [
+                  "Para tomar decisiones",
+                  "Para repetir código sin copiarlo",
+                  "Para guardar datos",
+                  "Para comentar el código"
+                ],
+                "correcta": 1,
+                "explicacion": "Un bucle repite un bloque las veces necesarias, en lugar de copiar y pegar las líneas."
+              }
+            },
+            {
+              "titulo": "Tipos de bucles y flujo de ejecución",
+              "inicio_s": 315,
+              "fin_s": 556,
+              "resumen": "Se distinguen los bucles determinados, que repiten un número conocido de veces, de los indeterminados, cuyo número de repeticiones depende de la ejecución. También se explica el flujo de ejecución y el bucle infinito.",
+              "id": "v06-f2",
+              "pregunta": {
+                "enunciado": "¿Qué es un bucle determinado?",
+                "opciones": [
+                  "Uno que nunca termina",
+                  "Uno que se repite un número de veces conocido de antemano",
+                  "Uno que depende de lo que escriba el usuario",
+                  "Uno sin cuerpo"
+                ],
+                "correcta": 1,
+                "explicacion": "Se sabe cuántas veces se repetirá antes de empezar; for es el ejemplo típico."
+              }
+            },
+            {
+              "titulo": "Sintaxis del bucle for",
+              "inicio_s": 556,
+              "fin_s": 735,
+              "resumen": "Se presenta la sintaxis del bucle for en Python: la palabra reservada for, una variable, la palabra in, el elemento a recorrer y dos puntos. El cuerpo del bucle debe ir identado.",
+              "id": "v06-f3",
+              "pregunta": {
+                "enunciado": "¿Cuál es la sintaxis correcta de un for?",
+                "opciones": [
+                  "for i in [1, 2, 3]:",
+                  "for (i = 0; i < 3; i++)",
+                  "for i = 1 to 3",
+                  "for [1, 2, 3] in i:"
+                ],
+                "correcta": 0,
+                "explicacion": "for, una variable, in, lo que se recorre y dos puntos. El cuerpo va sangrado."
+              }
+            },
+            {
+              "titulo": "Ejemplo: el bucle repite según la longitud",
+              "inicio_s": 735,
+              "fin_s": 916,
+              "resumen": "Con una lista de números y otra de estaciones se comprueba que el bucle for ejecuta su cuerpo tantas veces como elementos tenga el elemento recorrido, no según los valores de la lista.",
+              "id": "v06-f4",
+              "pregunta": {
+                "enunciado": "¿Cuántas veces se imprime «Hola»?  for i in [7, 100, 3]: print('Hola')",
+                "opciones": [
+                  "3",
+                  "110",
+                  "7",
+                  "1"
+                ],
+                "correcta": 0,
+                "explicacion": "El for da una vuelta por cada elemento: la lista tiene 3 elementos, da igual lo que valgan."
+              }
+            },
+            {
+              "titulo": "La variable del bucle toma cada valor",
+              "inicio_s": 916,
+              "fin_s": 1097,
+              "resumen": "Se explica el funcionamiento interno del bucle for: en cada vuelta, la variable i toma el siguiente elemento del elemento recorrido. Si se imprime i, se ven los valores de la lista. El nombre de la variable puede ser cualquiera.",
+              "id": "v06-f5",
+              "pregunta": {
+                "enunciado": "¿Qué imprime?  for estacion in ['primavera', 'verano']: print(estacion)",
+                "opciones": [
+                  "estacion dos veces",
+                  "primavera y verano",
+                  "['primavera', 'verano']",
+                  "Nada"
+                ],
+                "correcta": 1,
+                "explicacion": "En cada vuelta la variable toma el siguiente elemento de la lista."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Qué imprime?  for n in [1, 2, 3]: print(n * 2)",
+              "opciones": [
+                "1 2 3",
+                "2 4 6",
+                "6",
+                "Error"
+              ],
+              "correcta": 1,
+              "explicacion": "n vale 1, 2 y 3 en cada vuelta; se imprime el doble."
+            },
+            {
+              "enunciado": "¿Qué parte del for se repite?",
+              "opciones": [
+                "La línea del for",
+                "El cuerpo sangrado debajo",
+                "Todo el programa",
+                "Solo la primera línea del cuerpo"
+              ],
+              "correcta": 1,
+              "explicacion": "Se repiten las líneas sangradas debajo del for."
+            },
+            {
+              "enunciado": "¿Qué es un bucle infinito?",
+              "opciones": [
+                "Uno que recorre una lista muy larga",
+                "Uno cuya condición de salida nunca se cumple",
+                "Uno con muchas líneas",
+                "Uno sin variable"
+              ],
+              "correcta": 1,
+              "explicacion": "Si nunca se cumple la condición para salir, el bucle no termina."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "for",
+              "explicacion": "Bucle que da una vuelta por cada elemento de lo que recorre.",
+              "pregunta": "¿Cuántas vueltas da un for sobre una lista de 5 elementos?",
+              "respuesta": "5."
+            },
+            {
+              "concepto": "Variable del bucle",
+              "explicacion": "Toma en cada vuelta el siguiente elemento. Puede llamarse como quieras.",
+              "pregunta": "¿Tiene que llamarse i?",
+              "respuesta": "No."
+            },
+            {
+              "concepto": "Bucle determinado",
+              "explicacion": "Se sabe antes de empezar cuántas veces se repetirá.",
+              "pregunta": "¿for es determinado o indeterminado?",
+              "respuesta": "Determinado."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Tienes la lista dias = ['lunes', 'martes', 'miércoles']. Escribe un bucle que muestre «Hoy es» seguido de cada día.",
+            "criterios": [
+              "Usa un bucle for que recorre la lista dias",
+              "El print va sangrado dentro del bucle",
+              "Usa la variable del bucle para mostrar cada día"
+            ],
+            "solucion_referencia": "dias = ['lunes', 'martes', 'miércoles']\nfor dia in dias:\n    print('Hoy es', dia)"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Estructuras de datos",
+      "videos": [
+        {
+          "id": "v07",
+          "titulo": "Las listas",
+          "descripcion": "Listas: crearlas, acceder por índice (también negativo), porciones, añadir (append, insert, extend), buscar (index, in), eliminar (remove, pop), concatenar y repetir.",
+          "youtube_id": "Q8hugySbLQQ",
+          "url_video": "/videos/v07.mp4",
+          "duracion_s": 1475,
+          "origen_transcripcion": "youtube",
+          "resumen": "En este vídeo aprendes qué son las listas en Python, cómo crearlas y acceder a sus elementos mediante índices y porciones. También se explican las funciones para agregar, buscar y eliminar elementos, así como los operadores de concatenación y repetición. Al final, sabrás manejar listas con diferentes tipos de datos y aplicar las operaciones básicas en tus programas.",
+          "conceptos": [
+            "lista",
+            "índice",
+            "porción (slicing)",
+            "append",
+            "insert",
+            "extend",
+            "index",
+            "in",
+            "remove",
+            "pop"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Qué son las listas y su sintaxis",
+              "inicio_s": 0,
+              "fin_s": 275,
+              "resumen": "Las listas son estructuras de datos que almacenan varios valores en una sola variable. En Python admiten diferentes tipos de datos y pueden crecer dinámicamente; se crean con corchetes y sus elementos se numeran desde el índice 0.",
+              "id": "v07-f1",
+              "pregunta": {
+                "enunciado": "¿En qué índice está el primer elemento de una lista?",
+                "opciones": [
+                  "1",
+                  "0",
+                  "-1",
+                  "Depende de la lista"
+                ],
+                "correcta": 1,
+                "explicacion": "Los índices de las listas empiezan en 0."
+              }
+            },
+            {
+              "titulo": "Crear listas y acceder a elementos",
+              "inicio_s": 275,
+              "fin_s": 584,
+              "resumen": "Se crea una lista con corchetes y se accede a un elemento con su índice. Si el índice no existe, Python lanza una excepción; los índices negativos cuentan desde el final.",
+              "id": "v07-f2",
+              "pregunta": {
+                "enunciado": "colores = ['rojo', 'verde', 'azul']. ¿Qué es colores[-1]?",
+                "opciones": [
+                  "'rojo'",
+                  "'azul'",
+                  "Error",
+                  "'verde'"
+                ],
+                "correcta": 1,
+                "explicacion": "Los índices negativos cuentan desde el final: -1 es el último."
+              }
+            },
+            {
+              "titulo": "Porciones de lista con slicing",
+              "inicio_s": 584,
+              "fin_s": 794,
+              "resumen": "Las porciones permiten obtener un trozo de la lista con la sintaxis [inicio:fin], donde el inicio se incluye y el fin se excluye. Existen abreviaturas al omitir uno de los índices.",
+              "id": "v07-f3",
+              "pregunta": {
+                "enunciado": "nums = [10, 20, 30, 40]. ¿Qué es nums[1:3]?",
+                "opciones": [
+                  "[10, 20, 30]",
+                  "[20, 30]",
+                  "[20, 30, 40]",
+                  "[10, 20]"
+                ],
+                "correcta": 1,
+                "explicacion": "En una porción el inicio se incluye y el fin no: posiciones 1 y 2."
+              }
+            },
+            {
+              "titulo": "Agregar elementos: append, insert y extend",
+              "inicio_s": 794,
+              "fin_s": 957,
+              "resumen": "append añade al final, insert añade en una posición concreta y extend añade varios elementos al final, como si concatenara otra lista.",
+              "id": "v07-f4",
+              "pregunta": {
+                "enunciado": "¿Qué hace lista.append('x')?",
+                "opciones": [
+                  "Añade 'x' al principio",
+                  "Añade 'x' al final",
+                  "Sustituye el último elemento",
+                  "Borra 'x'"
+                ],
+                "correcta": 1,
+                "explicacion": "append añade al final; insert añade en una posición concreta."
+              }
+            },
+            {
+              "titulo": "Buscar elementos y tipos de datos mixtos",
+              "inicio_s": 957,
+              "fin_s": 1205,
+              "resumen": "index devuelve la posición de un elemento (la primera si hay duplicados), in comprueba si existe y devuelve True o False. Las listas pueden mezclar textos, números y booleanos.",
+              "id": "v07-f5",
+              "pregunta": {
+                "enunciado": "¿Qué devuelve 'pera' in ['manzana', 'pera']?",
+                "opciones": [
+                  "1",
+                  "True",
+                  "'pera'",
+                  "False"
+                ],
+                "correcta": 1,
+                "explicacion": "in comprueba si el elemento está en la lista y devuelve True o False."
+              }
+            },
+            {
+              "titulo": "Eliminar elementos y operadores con listas",
+              "inicio_s": 1205,
+              "fin_s": 1477,
+              "resumen": "remove elimina un elemento por su valor, pop elimina el último. El operador + concatena listas y el operador * repite la lista un número de veces.",
+              "id": "v07-f6",
+              "pregunta": {
+                "enunciado": "¿Qué es [1, 2] * 2?",
+                "opciones": [
+                  "[2, 4]",
+                  "[1, 2, 1, 2]",
+                  "[1, 2, 2]",
+                  "Error"
+                ],
+                "correcta": 1,
+                "explicacion": "Con listas, * repite la lista las veces indicadas."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "letras = ['a', 'b', 'c']; letras.insert(1, 'x'). ¿Cómo queda?",
+              "opciones": [
+                "['x', 'a', 'b', 'c']",
+                "['a', 'x', 'b', 'c']",
+                "['a', 'b', 'x', 'c']",
+                "['a', 'b', 'c', 'x']"
+              ],
+              "correcta": 1,
+              "explicacion": "insert(1, 'x') coloca 'x' en la posición 1 y desplaza el resto."
+            },
+            {
+              "enunciado": "¿Qué diferencia hay entre remove y pop?",
+              "opciones": [
+                "Ninguna",
+                "remove borra por valor; pop quita por posición (el último si no indicas)",
+                "remove borra el último; pop borra por valor",
+                "pop vacía la lista"
+              ],
+              "correcta": 1,
+              "explicacion": "remove('x') busca el valor; pop() quita el último elemento y lo devuelve."
+            },
+            {
+              "enunciado": "nums = [5, 6, 7]. ¿Qué es nums[:2]?",
+              "opciones": [
+                "[5, 6]",
+                "[6, 7]",
+                "[5, 6, 7]",
+                "[7]"
+              ],
+              "correcta": 0,
+              "explicacion": "Sin inicio, la porción empieza en 0 y llega hasta antes del 2."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Índice",
+              "explicacion": "Posición de un elemento en la lista. Empieza en 0; -1 es el último.",
+              "pregunta": "¿Qué índice tiene el tercer elemento?",
+              "respuesta": "2."
+            },
+            {
+              "concepto": "Porción [a:b]",
+              "explicacion": "Trozo de la lista desde a (incluido) hasta b (excluido).",
+              "pregunta": "¿Incluye [1:3] la posición 3?",
+              "respuesta": "No."
+            },
+            {
+              "concepto": "append e insert",
+              "explicacion": "append añade al final; insert(i, x) añade x en la posición i.",
+              "pregunta": "¿Cómo añades al final?",
+              "respuesta": "lista.append(x)."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Crea una lista con tres tareas pendientes, añade una cuarta al final, quita la primera y muestra la lista resultante.",
+            "criterios": [
+              "Crea la lista con corchetes",
+              "Añade un elemento con append",
+              "Quita un elemento con remove o pop",
+              "Muestra la lista con print"
+            ],
+            "solucion_referencia": "tareas = ['estudiar', 'comprar', 'limpiar']\ntareas.append('llamar')\ntareas.remove('estudiar')\nprint(tareas)"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v08",
+          "titulo": "Las tuplas",
+          "descripcion": "Tuplas: listas inmutables. En qué se diferencian de las listas, convertir entre listas y tuplas, buscar elementos, contar (count, len) y desempaquetar.",
+          "youtube_id": "Ufqh8aoR9hE",
+          "url_video": "/videos/v08.mp4",
+          "duracion_s": 1121,
+          "origen_transcripcion": "whisper",
+          "resumen": "Aprende qué son las tuplas en Python: listas inmutables que se crean con paréntesis. Se comparan con las listas, se explican sus ventajas (rapidez, menor uso de memoria), cómo convertirlas con list() y tuple(), operaciones como in, count y len, tuplas unitarias, empaquetado y desempaquetado, y por qué no se pueden modificar.",
+          "conceptos": [
+            "tupla",
+            "inmutabilidad",
+            "sintaxis con paréntesis",
+            "conversión con list() y tuple()",
+            "operador in",
+            "count() y len()",
+            "tupla unitaria",
+            "empaquetado y desempaquetado"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Qué es una tupla y sus ventajas",
+              "inicio_s": 0,
+              "fin_s": 216,
+              "resumen": "Las tuplas son listas inmutables: no se pueden añadir, eliminar ni modificar elementos. Son más rápidas y ocupan menos memoria que las listas, por lo que convienen cuando solo necesitas recorrer los datos.",
+              "id": "v08-f1",
+              "pregunta": {
+                "enunciado": "¿Qué diferencia principal hay entre una tupla y una lista?",
+                "opciones": [
+                  "La tupla no se puede modificar después de crearla",
+                  "La tupla solo guarda números",
+                  "La lista es más rápida",
+                  "Ninguna"
+                ],
+                "correcta": 0,
+                "explicacion": "Las tuplas son inmutables. A cambio, son más rápidas y ocupan menos memoria."
+              }
+            },
+            {
+              "titulo": "Sintaxis y acceso por índice",
+              "inicio_s": 216,
+              "fin_s": 446,
+              "resumen": "Las tuplas se crean con paréntesis (opcionales) y sus elementos se acceden por índice, empezando en 0, igual que en las listas.",
+              "id": "v08-f2",
+              "pregunta": {
+                "enunciado": "t = ('a', 'b', 'c'). ¿Qué es t[0]?",
+                "opciones": [
+                  "'b'",
+                  "'a'",
+                  "('a',)",
+                  "Error"
+                ],
+                "correcta": 1,
+                "explicacion": "Las tuplas se indexan igual que las listas, empezando en 0."
+              }
+            },
+            {
+              "titulo": "Convertir entre listas y tuplas",
+              "inicio_s": 446,
+              "fin_s": 664,
+              "resumen": "Con list(mitupla) se convierte una tupla en lista, y con tuple(milista) una lista en tupla. La conversión crea un nuevo objeto, no modifica el original.",
+              "id": "v08-f3",
+              "pregunta": {
+                "enunciado": "¿Cómo conviertes la tupla t en una lista?",
+                "opciones": [
+                  "list(t)",
+                  "t.list()",
+                  "tuple(t)",
+                  "[t]"
+                ],
+                "correcta": 0,
+                "explicacion": "list(t) crea una lista nueva con los elementos de t; la tupla original no cambia."
+              }
+            },
+            {
+              "titulo": "Buscar y contar en tuplas",
+              "inicio_s": 664,
+              "fin_s": 841,
+              "resumen": "El operador in comprueba si un elemento está en la tupla y devuelve True o False. count() cuenta cuántas veces aparece un elemento y len() devuelve el número total de elementos.",
+              "id": "v08-f4",
+              "pregunta": {
+                "enunciado": "t = (1, 2, 2, 3). ¿Qué devuelve t.count(2)?",
+                "opciones": [
+                  "1",
+                  "2",
+                  "4",
+                  "3"
+                ],
+                "correcta": 1,
+                "explicacion": "count cuenta cuántas veces aparece el valor: el 2 aparece dos veces."
+              }
+            },
+            {
+              "titulo": "Tuplas unitarias y desempaquetado",
+              "inicio_s": 841,
+              "fin_s": 1118,
+              "resumen": "Una tupla unitaria necesita una coma tras el único elemento. Se puede empaquetar una tupla sin paréntesis y desempaquetarla asignando sus elementos a variables separadas por comas.",
+              "id": "v08-f5",
+              "pregunta": {
+                "enunciado": "¿Cuál de estas es una tupla de un solo elemento?",
+                "opciones": [
+                  "(5)",
+                  "(5,)",
+                  "[5]",
+                  "{5}"
+                ],
+                "correcta": 1,
+                "explicacion": "Sin la coma, (5) es solo el número 5 entre paréntesis."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "t = (1, 2, 3). ¿Qué pasa con t[0] = 10?",
+              "opciones": [
+                "t pasa a ser (10, 2, 3)",
+                "Da error: las tuplas no se pueden modificar",
+                "Se añade 10 al principio",
+                "No pasa nada"
+              ],
+              "correcta": 1,
+              "explicacion": "Las tuplas son inmutables: no admiten asignar a una posición."
+            },
+            {
+              "enunciado": "nombre, edad = ('Ana', 30). ¿Cuánto vale edad?",
+              "opciones": [
+                "'Ana'",
+                "30",
+                "('Ana', 30)",
+                "Error"
+              ],
+              "correcta": 1,
+              "explicacion": "Es un desempaquetado: cada variable recibe el elemento en su misma posición."
+            },
+            {
+              "enunciado": "¿Qué devuelve len((4, 5, 6))?",
+              "opciones": [
+                "3",
+                "6",
+                "15",
+                "2"
+              ],
+              "correcta": 0,
+              "explicacion": "len devuelve el número de elementos."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Tupla",
+              "explicacion": "Secuencia inmutable: no se pueden añadir, quitar ni cambiar elementos.",
+              "pregunta": "¿Se puede cambiar un elemento de una tupla?",
+              "respuesta": "No."
+            },
+            {
+              "concepto": "Tupla unitaria",
+              "explicacion": "Necesita una coma tras el único elemento: (5,).",
+              "pregunta": "¿(5) es una tupla?",
+              "respuesta": "No, es el número 5."
+            },
+            {
+              "concepto": "Desempaquetado",
+              "explicacion": "Asigna cada elemento de una tupla a una variable: a, b = (1, 2).",
+              "pregunta": "a, b = (1, 2). ¿Cuánto vale b?",
+              "respuesta": "2."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Guarda en una tupla el nombre, la ciudad y el año de nacimiento de un personaje inventado. Desempaquétala en tres variables y muestra la ciudad.",
+            "criterios": [
+              "Crea una tupla con tres elementos",
+              "Desempaqueta la tupla en tres variables",
+              "Muestra la ciudad con print"
+            ],
+            "solucion_referencia": "personaje = ('Lía', 'Bilbao', 1990)\nnombre, ciudad, anio = personaje\nprint(ciudad)"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v09",
+          "titulo": "Los diccionarios",
+          "descripcion": "Diccionarios: pares clave-valor. Acceder, añadir, modificar y eliminar elementos; claves de distintos tipos (también tuplas); keys, values y len.",
+          "youtube_id": "2OmgHl8lp0I",
+          "url_video": "/videos/v09.mp4",
+          "duracion_s": 1271,
+          "origen_transcripcion": "whisper",
+          "resumen": "Aprende qué son los diccionarios en Python, una estructura de datos que almacena pares clave-valor. El vídeo muestra cómo crear diccionarios, acceder a sus elementos, agregar, modificar y eliminar entradas. También explica cómo usar tuplas como claves o valores, anidar diccionarios y emplear los métodos keys, values y len.",
+          "conceptos": [
+            "diccionario",
+            "clave-valor",
+            "sintaxis de llaves",
+            "acceso por clave",
+            "sobreescritura",
+            "del",
+            "tipos mixtos",
+            "tuplas como claves",
+            "tuplas como valores",
+            "diccionarios anidados"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Introducción y concepto de diccionario",
+              "inicio_s": 0,
+              "fin_s": 270,
+              "resumen": "El profesor corrige un detalle sobre las tuplas y presenta los diccionarios como estructuras que asocian claves únicas a valores. Explica que pueden almacenar cualquier tipo de dato y que el orden no importa.",
+              "id": "v09-f1",
+              "pregunta": {
+                "enunciado": "¿Qué guarda un diccionario?",
+                "opciones": [
+                  "Una lista ordenada de números",
+                  "Parejas de clave y valor",
+                  "Solo textos",
+                  "Funciones"
+                ],
+                "correcta": 1,
+                "explicacion": "Cada clave, que es única, está asociada a un valor."
+              }
+            },
+            {
+              "titulo": "Sintaxis y acceso a elementos",
+              "inicio_s": 270,
+              "fin_s": 495,
+              "resumen": "Se muestra cómo declarar un diccionario con llaves y pares 'clave: valor', usando el ejemplo de países y capitales. Para acceder a un valor se escribe el nombre del diccionario seguido de la clave entre corchetes.",
+              "id": "v09-f2",
+              "pregunta": {
+                "enunciado": "capitales = {'Francia': 'París'}. ¿Cómo obtienes 'París'?",
+                "opciones": [
+                  "capitales[0]",
+                  "capitales['Francia']",
+                  "capitales('Francia')",
+                  "capitales.París"
+                ],
+                "correcta": 1,
+                "explicacion": "Se accede por clave, entre corchetes; no por posición."
+              }
+            },
+            {
+              "titulo": "Agregar, modificar y eliminar elementos",
+              "inicio_s": 495,
+              "fin_s": 697,
+              "resumen": "Para añadir una nueva pareja se asigna un valor a una clave nueva: d['clave'] = valor. Si la clave ya existe, el valor se sobreescribe. Para eliminar una pareja se usa la instrucción del d['clave'].",
+              "id": "v09-f3",
+              "pregunta": {
+                "enunciado": "d = {'a': 1}. ¿Qué pasa con d['a'] = 5?",
+                "opciones": [
+                  "Da error: la clave ya existe",
+                  "El valor de 'a' pasa a ser 5",
+                  "Se añade otra clave 'a'",
+                  "Se borra 'a'"
+                ],
+                "correcta": 1,
+                "explicacion": "Si la clave existe, su valor se sobreescribe; si no existe, se añade."
+              }
+            },
+            {
+              "titulo": "Tipos mixtos y tuplas como claves",
+              "inicio_s": 697,
+              "fin_s": 913,
+              "resumen": "Las claves y los valores de un diccionario pueden ser de distintos tipos: números, cadenas, etc. También se puede usar una tupla para generar las claves, accediendo a sus elementos por índice y usándolos como clave en el diccionario.",
+              "id": "v09-f4",
+              "pregunta": {
+                "enunciado": "¿Cuál de estos diccionarios es válido en Python?",
+                "opciones": [
+                  "{1: 'uno', 'dos': 2}",
+                  "{[1, 2]: 'lista'}",
+                  "{: 'vacío'}",
+                  "{'a' 1}"
+                ],
+                "correcta": 0,
+                "explicacion": "Claves y valores pueden ser de tipos distintos; lo que no vale como clave es algo modificable, como una lista."
+              }
+            },
+            {
+              "titulo": "Tuplas como valores y diccionarios anidados",
+              "inicio_s": 913,
+              "fin_s": 1147,
+              "resumen": "Un diccionario puede almacenar una tupla completa como valor de una clave, por ejemplo los años de campeonatos. También es posible guardar un diccionario dentro de otro, de modo que el valor de una clave sea un sub-diccionario.",
+              "id": "v09-f5",
+              "pregunta": {
+                "enunciado": "d = {'Ana': {'edad': 30}}. ¿Cómo obtienes 30?",
+                "opciones": [
+                  "d['edad']",
+                  "d['Ana']['edad']",
+                  "d['Ana', 'edad']",
+                  "d[0][0]"
+                ],
+                "correcta": 1,
+                "explicacion": "El valor de 'Ana' es otro diccionario: se accede encadenando corchetes."
+              }
+            },
+            {
+              "titulo": "Métodos keys, values y len",
+              "inicio_s": 1147,
+              "fin_s": 1268,
+              "resumen": "Se presentan tres métodos útiles: keys() devuelve las claves del diccionario, values() devuelve los valores y len() devuelve el número de pares clave-valor.",
+              "id": "v09-f6",
+              "pregunta": {
+                "enunciado": "d = {'a': 1, 'b': 2}. ¿Qué devuelve len(d)?",
+                "opciones": [
+                  "4",
+                  "2",
+                  "3",
+                  "1"
+                ],
+                "correcta": 1,
+                "explicacion": "len cuenta las parejas clave-valor."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Cómo eliminas la clave 'x' del diccionario d?",
+              "opciones": [
+                "d.remove('x')",
+                "del d['x']",
+                "d['x'] = None",
+                "d.pop()"
+              ],
+              "correcta": 1,
+              "explicacion": "del d['x'] borra la pareja con esa clave."
+            },
+            {
+              "enunciado": "d = {'a': 1, 'b': 2}. ¿Qué devuelve d.keys()?",
+              "opciones": [
+                "Los valores 1 y 2",
+                "Las claves 'a' y 'b'",
+                "Las parejas",
+                "El número de claves"
+              ],
+              "correcta": 1,
+              "explicacion": "keys() devuelve las claves; values(), los valores."
+            },
+            {
+              "enunciado": "¿Pueden repetirse las claves de un diccionario?",
+              "opciones": [
+                "Sí",
+                "No: cada clave es única",
+                "Solo si son números",
+                "Solo si los valores son distintos"
+              ],
+              "correcta": 1,
+              "explicacion": "Asignar a una clave que ya existe sobreescribe su valor."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Diccionario",
+              "explicacion": "Guarda parejas clave: valor entre llaves. Se accede por clave.",
+              "pregunta": "¿Cómo se accede a un valor?",
+              "respuesta": "d['clave']."
+            },
+            {
+              "concepto": "Añadir o modificar",
+              "explicacion": "d['clave'] = valor añade la pareja o, si la clave existe, cambia su valor.",
+              "pregunta": "¿Qué pasa si la clave ya existe?",
+              "respuesta": "Se sobreescribe."
+            },
+            {
+              "concepto": "keys y values",
+              "explicacion": "keys() da las claves y values() los valores.",
+              "pregunta": "¿Qué método da los valores?",
+              "respuesta": "values()."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Crea un diccionario con tres productos y su precio. Cambia el precio de uno, añade un cuarto producto y muestra cuántos productos hay.",
+            "criterios": [
+              "Crea un diccionario con parejas clave: valor",
+              "Modifica un valor existente usando su clave",
+              "Añade una clave nueva",
+              "Usa len() para contar los productos"
+            ],
+            "solucion_referencia": "precios = {'pan': 1.2, 'leche': 0.9, 'huevos': 2.5}\nprecios['pan'] = 1.3\nprecios['fruta'] = 3\nprint(len(precios))"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Funciones y ficheros",
+      "videos": [
+        {
+          "id": "v10",
+          "titulo": "Funciones I",
+          "descripcion": "Qué son las funciones y para qué sirven. Definirlas con def, llamarlas y pasarles parámetros sencillos. Guardar programas en archivos .py.",
+          "youtube_id": "VY448UWAQ_0",
+          "url_video": "/videos/v10.mp4",
+          "duracion_s": 1106,
+          "origen_transcripcion": "youtube",
+          "resumen": "En este vídeo se introduce el concepto de función en Python: qué son, para qué sirven y cómo se definen. Se explica la sintaxis con def, la indentación y el return opcional, además de cómo ejecutar una función llamándola por su nombre. También se muestra cómo guardar y ejecutar un archivo .py en Sublime Text y se crea la primera función con varias llamadas.",
+          "conceptos": [
+            "función",
+            "reutilización de código",
+            "def",
+            "indentación",
+            "return",
+            "parámetros y argumentos",
+            "llamada a función",
+            "funciones predefinidas y propias",
+            "flujo de ejecución"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Qué son y para qué sirven las funciones",
+              "inicio_s": 0,
+              "fin_s": 228,
+              "resumen": "Se presenta la función como un bloque de código con una tarea concreta. Su principal ventaja es reutilizar código, y puede devolver valores o recibir parámetros; en Python, dentro de una clase también se llama método.",
+              "id": "v10-f1",
+              "pregunta": {
+                "enunciado": "¿Cuál es la principal ventaja de las funciones?",
+                "opciones": [
+                  "Hacen el programa más largo",
+                  "Permiten reutilizar código",
+                  "Sustituyen a las variables",
+                  "Evitan usar if"
+                ],
+                "correcta": 1,
+                "explicacion": "Escribes un bloque una vez y lo usas tantas veces como quieras."
+              }
+            },
+            {
+              "titulo": "Sintaxis y ejecución de funciones",
+              "inicio_s": 228,
+              "fin_s": 372,
+              "resumen": "Una función se define con la palabra reservada def, el nombre, paréntesis para parámetros, dos puntos y un cuerpo indentado. El return es opcional y sirve para devolver un valor. Para ejecutarla se escribe su nombre con paréntesis.",
+              "id": "v10-f2",
+              "pregunta": {
+                "enunciado": "¿Con qué palabra se define una función en Python?",
+                "opciones": [
+                  "function",
+                  "def",
+                  "fun",
+                  "define"
+                ],
+                "correcta": 1,
+                "explicacion": "def, el nombre, paréntesis, dos puntos y el cuerpo sangrado."
+              }
+            },
+            {
+              "titulo": "Guardar y ejecutar un archivo Python",
+              "inicio_s": 372,
+              "fin_s": 588,
+              "resumen": "Se explica cómo preparar Sublime Text con el sistema de compilación Python, guardar un archivo con extensión .py y ejecutarlo con Ctrl+B. También se distingue entre funciones predefinidas, como print, y funciones propias.",
+              "id": "v10-f3",
+              "pregunta": {
+                "enunciado": "¿Cuál de estas es una función predefinida de Python?",
+                "opciones": [
+                  "print",
+                  "mensaje",
+                  "mi_funcion",
+                  "saludar"
+                ],
+                "correcta": 0,
+                "explicacion": "print viene con Python; las demás tendrías que crearlas tú."
+              }
+            },
+            {
+              "titulo": "Repetir código sin copiarlo",
+              "inicio_s": 588,
+              "fin_s": 828,
+              "resumen": "Se muestra un programa con tres print y se plantea repetirlo cinco veces. Copiar el bloque es una solución, pero las funciones permiten escribir el código una vez y llamarlo cuando haga falta, evitando duplicar líneas.",
+              "id": "v10-f4",
+              "pregunta": {
+                "enunciado": "Quieres repetir tres print en cinco sitios del programa. ¿Qué es lo mejor?",
+                "opciones": [
+                  "Copiar las tres líneas cinco veces",
+                  "Meterlas en una función y llamarla cinco veces",
+                  "Escribirlas en una sola línea",
+                  "Usar comentarios"
+                ],
+                "correcta": 1,
+                "explicacion": "Con una función, si cambias el mensaje solo lo cambias en un sitio."
+              }
+            },
+            {
+              "titulo": "Crear y llamar una función",
+              "inicio_s": 828,
+              "fin_s": 1107,
+              "resumen": "Se crea la función mensaje con def, se explica que el cuerpo debe ir indentado y que la función no hace nada hasta que se llama. También se muestra el flujo de ejecución de arriba abajo y cómo intercalar código entre llamadas.",
+              "id": "v10-f5",
+              "pregunta": {
+                "enunciado": "Defines def mensaje(): print('Hola') y no la llamas. ¿Qué pasa al ejecutar?",
+                "opciones": [
+                  "Se imprime Hola",
+                  "No se imprime nada",
+                  "Da error",
+                  "Se imprime mensaje"
+                ],
+                "correcta": 1,
+                "explicacion": "Definir una función no la ejecuta: hay que llamarla con mensaje()."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Cómo llamas a la función saludo?",
+              "opciones": [
+                "def saludo",
+                "saludo()",
+                "call saludo",
+                "saludo:"
+              ],
+              "correcta": 1,
+              "explicacion": "Se llama escribiendo su nombre con paréntesis."
+            },
+            {
+              "enunciado": "¿Para qué sirve return?",
+              "opciones": [
+                "Para imprimir",
+                "Para devolver un valor a quien llama a la función",
+                "Para repetir la función",
+                "Para salir de Python"
+              ],
+              "correcta": 1,
+              "explicacion": "return devuelve un resultado que puedes guardar o usar."
+            },
+            {
+              "enunciado": "¿Qué es obligatorio en el cuerpo de una función?",
+              "opciones": [
+                "Un return",
+                "Que vaya sangrado",
+                "Un print",
+                "Un parámetro"
+              ],
+              "correcta": 1,
+              "explicacion": "El return y los parámetros son opcionales; la sangría no."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "def",
+              "explicacion": "Palabra para definir una función: def nombre(): y el cuerpo sangrado.",
+              "pregunta": "¿Con qué palabra se define una función?",
+              "respuesta": "def."
+            },
+            {
+              "concepto": "Llamada",
+              "explicacion": "Una función solo se ejecuta cuando se llama: nombre().",
+              "pregunta": "¿Se ejecuta una función al definirla?",
+              "respuesta": "No."
+            },
+            {
+              "concepto": "Reutilizar",
+              "explicacion": "Escribes el código una vez y lo llamas donde haga falta.",
+              "pregunta": "¿Qué evita una función?",
+              "respuesta": "Copiar y pegar código."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Crea una función llamada despedida que muestre dos líneas de texto y llámala dos veces.",
+            "criterios": [
+              "Define la función con def y paréntesis",
+              "El cuerpo de la función va sangrado",
+              "Llama a la función dos veces con despedida()"
+            ],
+            "solucion_referencia": "def despedida():\n    print('Hasta mañana')\n    print('Sigue practicando')\n\ndespedida()\ndespedida()"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v11",
+          "titulo": "Funciones II",
+          "descripcion": "Funciones con parámetros de distintos tipos y valores de retorno con return. Ejecutar programas desde el editor Sublime Text.",
+          "youtube_id": "vawEHhV_HFA",
+          "url_video": "/videos/v11.mp4",
+          "duracion_s": 994,
+          "origen_transcripcion": "whisper",
+          "resumen": "En este vídeo se explica el paso de parámetros a funciones en Python. Se muestra cómo definir funciones con parámetros, cómo pasar argumentos en la llamada y cómo la instrucción return permite devolver valores. También se aprende a guardar el resultado de una función en una variable para usarlo después.",
+          "conceptos": [
+            "parámetros",
+            "argumentos",
+            "return",
+            "asignación de resultado",
+            "reutilización de código",
+            "orden de los argumentos"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Funciones sin parámetros y su límite",
+              "inicio_s": 0,
+              "fin_s": 254,
+              "resumen": "Se crea una función suma que no recibe parámetros y siempre suma 5 y 7. Se observa que, aunque se puede llamar varias veces, no permite sumar valores distintos.",
+              "id": "v11-f1",
+              "pregunta": {
+                "enunciado": "def suma(): print(5 + 7). ¿Qué limitación tiene?",
+                "opciones": [
+                  "No se puede llamar",
+                  "Siempre suma los mismos números",
+                  "Da error",
+                  "Solo funciona una vez"
+                ],
+                "correcta": 1,
+                "explicacion": "Sin parámetros no puede recibir otros valores: siempre hace lo mismo."
+              }
+            },
+            {
+              "titulo": "Paso de parámetros y orden de asignación",
+              "inicio_s": 254,
+              "fin_s": 518,
+              "resumen": "Se define la función suma con dos parámetros y se explica que los argumentos se asignan en orden: el primero al primer parámetro, el segundo al segundo.",
+              "id": "v11-f2",
+              "pregunta": {
+                "enunciado": "def resta(a, b): print(a - b). ¿Qué imprime resta(10, 3)?",
+                "opciones": [
+                  "-7",
+                  "7",
+                  "13",
+                  "Error"
+                ],
+                "correcta": 1,
+                "explicacion": "Los argumentos se asignan en orden: a = 10 y b = 3."
+              }
+            },
+            {
+              "titulo": "Tipos de parámetros y return",
+              "inicio_s": 518,
+              "fin_s": 707,
+              "resumen": "Se explica que los parámetros pueden ser de distintos tipos y se introduce la instrucción return, que devuelve un valor desde la función, comparándola con una máquina expendedora.",
+              "id": "v11-f3",
+              "pregunta": {
+                "enunciado": "¿Qué hace return dentro de una función?",
+                "opciones": [
+                  "Imprime el valor",
+                  "Devuelve un valor a quien la llamó",
+                  "Vuelve al principio de la función",
+                  "Borra la función"
+                ],
+                "correcta": 1,
+                "explicacion": "Como una máquina expendedora: la función entrega un resultado que puedes usar."
+              }
+            },
+            {
+              "titulo": "Guardar el resultado en una variable",
+              "inicio_s": 707,
+              "fin_s": 993,
+              "resumen": "Se muestra que el valor devuelto por una función se puede asignar a una variable, lo que permite usarlo más adelante en el programa. También se menciona que Python pasa los valores por referencia.",
+              "id": "v11-f4",
+              "pregunta": {
+                "enunciado": "def doble(n): return n * 2. ¿Cuánto vale x tras x = doble(4)?",
+                "opciones": [
+                  "4",
+                  "8",
+                  "None",
+                  "doble(4)"
+                ],
+                "correcta": 1,
+                "explicacion": "El valor devuelto (8) se guarda en la variable x."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Qué diferencia hay entre parámetro y argumento?",
+              "opciones": [
+                "Ninguna",
+                "El parámetro está en la definición; el argumento es el valor que pasas al llamarla",
+                "El argumento está en la definición",
+                "El parámetro siempre es un número"
+              ],
+              "correcta": 1,
+              "explicacion": "def f(x): x es el parámetro; en f(5), 5 es el argumento."
+            },
+            {
+              "enunciado": "def f(a, b): return a / b. ¿Qué devuelve f(2, 8)?",
+              "opciones": [
+                "4.0",
+                "0.25",
+                "Error",
+                "16"
+              ],
+              "correcta": 1,
+              "explicacion": "El orden importa: a = 2 y b = 8, así que 2 / 8 = 0.25."
+            },
+            {
+              "enunciado": "def f(): print('hola'). ¿Cuánto vale r tras r = f()?",
+              "opciones": [
+                "'hola'",
+                "None",
+                "Error",
+                "True"
+              ],
+              "correcta": 1,
+              "explicacion": "La función imprime pero no tiene return, así que devuelve None."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Parámetro",
+              "explicacion": "Variable entre los paréntesis de la definición. Recibe el valor al llamar.",
+              "pregunta": "En def f(x):, ¿qué es x?",
+              "respuesta": "Un parámetro."
+            },
+            {
+              "concepto": "Orden de los argumentos",
+              "explicacion": "Se asignan en orden: el primero al primer parámetro, y así.",
+              "pregunta": "En f(1, 2), ¿qué recibe el segundo parámetro?",
+              "respuesta": "2."
+            },
+            {
+              "concepto": "return",
+              "explicacion": "Devuelve un resultado que puedes guardar en una variable.",
+              "pregunta": "¿Qué devuelve una función sin return?",
+              "respuesta": "None."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Crea una función area_rectangulo que reciba la base y la altura y devuelva el área. Guarda el resultado de llamarla con 4 y 5 en una variable y muéstralo.",
+            "criterios": [
+              "Define la función con dos parámetros",
+              "Usa return para devolver base * altura",
+              "Guarda el resultado de la llamada en una variable y lo muestra"
+            ],
+            "solucion_referencia": "def area_rectangulo(base, altura):\n    return base * altura\n\narea = area_rectangulo(4, 5)\nprint(area)"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        },
+        {
+          "id": "v12",
+          "titulo": "Archivos externos I",
+          "descripcion": "Persistencia de datos con archivos externos: fases de creación, apertura, manipulación y cierre. Escribir y leer archivos de texto con open, write, read y close.",
+          "youtube_id": "V87m9SltcI8",
+          "url_video": "/videos/v12.mp4",
+          "duracion_s": 936,
+          "origen_transcripcion": "whisper",
+          "resumen": "En este vídeo se introduce el trabajo con archivos externos de texto en Python. Se explica el concepto de persistencia de datos y las fases para manipular archivos: crear, abrir, manipular y cerrar. Se muestra cómo usar el módulo io y los métodos open, write, read, readlines y close, así como los modos de apertura 'w', 'r' y 'a'.",
+          "conceptos": [
+            "persistencia de datos",
+            "módulo io",
+            "open()",
+            "modos de apertura ('r', 'w', 'a')",
+            "write()",
+            "read()",
+            "readlines()",
+            "close()"
+          ],
+          "nivel": "basico",
+          "fragmentos": [
+            {
+              "titulo": "Persistencia de datos y fases de archivos",
+              "inicio_s": 0,
+              "fin_s": 155,
+              "resumen": "Se presenta el objetivo de trabajar con archivos externos: la persistencia de datos. También se explican las cuatro fases para manipular un archivo: crear, abrir, manipular y cerrar.",
+              "id": "v12-f1",
+              "pregunta": {
+                "enunciado": "¿Qué significa persistencia de datos?",
+                "opciones": [
+                  "Que los datos se borran al cerrar",
+                  "Que los datos se guardan y siguen ahí al cerrar el programa",
+                  "Que el programa no termina",
+                  "Que los datos se repiten"
+                ],
+                "correcta": 1,
+                "explicacion": "Guardar en un archivo permite recuperar los datos en otra ejecución."
+              }
+            },
+            {
+              "titulo": "El módulo io y creación de archivos",
+              "inicio_s": 155,
+              "fin_s": 413,
+              "resumen": "Se presenta el módulo io de la biblioteca estándar y el método open. Se crea un archivo de texto usando el modo escritura ('w'), que crea el archivo si no existe.",
+              "id": "v12-f2",
+              "pregunta": {
+                "enunciado": "¿Qué hace open('notas.txt', 'w') si el archivo no existe?",
+                "opciones": [
+                  "Da error",
+                  "Lo crea",
+                  "Lo lee",
+                  "Lo borra"
+                ],
+                "correcta": 1,
+                "explicacion": "El modo 'w' (escritura) crea el archivo si no existe."
+              }
+            },
+            {
+              "titulo": "Escribir y cerrar un archivo",
+              "inicio_s": 413,
+              "fin_s": 564,
+              "resumen": "Se escribe texto en el archivo con el método write y se cierra con close. Se muestra un ejemplo completo de creación, escritura y cierre.",
+              "id": "v12-f3",
+              "pregunta": {
+                "enunciado": "¿Por qué hay que llamar a close() al terminar?",
+                "opciones": [
+                  "Para borrar el archivo",
+                  "Para cerrar el archivo y liberarlo",
+                  "Para leerlo",
+                  "No hace falta nunca"
+                ],
+                "correcta": 1,
+                "explicacion": "Cerrar el archivo termina de guardar los cambios y lo libera."
+              }
+            },
+            {
+              "titulo": "Lectura con read y readlines",
+              "inicio_s": 564,
+              "fin_s": 839,
+              "resumen": "Se abre un archivo en modo lectura ('r') y se lee su contenido con read() y readlines(). readlines() devuelve una lista con cada línea del archivo.",
+              "id": "v12-f4",
+              "pregunta": {
+                "enunciado": "¿Qué devuelve readlines()?",
+                "opciones": [
+                  "Todo el texto en una cadena",
+                  "Una lista con cada línea del archivo",
+                  "El número de líneas",
+                  "La primera línea"
+                ],
+                "correcta": 1,
+                "explicacion": "read() devuelve todo el texto junto; readlines(), una lista de líneas."
+              }
+            },
+            {
+              "titulo": "Modo append para añadir texto",
+              "inicio_s": 839,
+              "fin_s": 935,
+              "resumen": "Se muestra el modo 'a' (append) para agregar información al final de un archivo existente sin borrar su contenido.",
+              "id": "v12-f5",
+              "pregunta": {
+                "enunciado": "Quieres añadir texto al final de un archivo sin borrar lo que tiene. ¿Qué modo usas?",
+                "opciones": [
+                  "'w'",
+                  "'a'",
+                  "'r'",
+                  "'x'"
+                ],
+                "correcta": 1,
+                "explicacion": "'a' (append) añade al final; 'w' borraría el contenido anterior."
+              }
+            }
+          ],
+          "generado": "deepseek-v4-flash-0731",
+          "revisado": false,
+          "test_previo": [
+            {
+              "enunciado": "¿Qué ocurre si abres con 'w' un archivo que ya tiene texto?",
+              "opciones": [
+                "Se añade al final",
+                "Se borra su contenido",
+                "Da error",
+                "Se abre en solo lectura"
+              ],
+              "correcta": 1,
+              "explicacion": "El modo escritura empieza el archivo de cero; para añadir se usa 'a'."
+            },
+            {
+              "enunciado": "¿Cuál es el orden correcto para trabajar con un archivo?",
+              "opciones": [
+                "Cerrar, abrir, escribir",
+                "Abrir, manipular, cerrar",
+                "Escribir, abrir, cerrar",
+                "Manipular, cerrar, abrir"
+              ],
+              "correcta": 1,
+              "explicacion": "Primero se abre (o se crea), después se lee o escribe y al final se cierra."
+            },
+            {
+              "enunciado": "¿Con qué modo abres un archivo solo para leerlo?",
+              "opciones": [
+                "'r'",
+                "'w'",
+                "'a'",
+                "'l'"
+              ],
+              "correcta": 0,
+              "explicacion": "'r' es lectura."
+            }
+          ],
+          "tarjetas": [
+            {
+              "concepto": "Modo 'w'",
+              "explicacion": "Escritura: crea el archivo o borra su contenido si ya existe.",
+              "pregunta": "¿'w' conserva el texto anterior?",
+              "respuesta": "No."
+            },
+            {
+              "concepto": "Modo 'a'",
+              "explicacion": "Añadir: escribe al final sin borrar lo que había.",
+              "pregunta": "¿Qué modo añade al final?",
+              "respuesta": "'a'."
+            },
+            {
+              "concepto": "close()",
+              "explicacion": "Cierra el archivo al terminar para guardar y liberarlo.",
+              "pregunta": "¿Qué haces al acabar con un archivo?",
+              "respuesta": "Cerrarlo con close()."
+            }
+          ],
+          "mini_reto": {
+            "enunciado": "Escribe un programa que cree el archivo diario.txt, escriba una frase, lo cierre y después lo abra en modo lectura para mostrar su contenido.",
+            "criterios": [
+              "Abre el archivo en modo 'w' y escribe con write()",
+              "Cierra el archivo con close()",
+              "Lo vuelve a abrir en modo 'r' y muestra el contenido con read()"
+            ],
+            "solucion_referencia": "f = open('diario.txt', 'w')\nf.write('Hoy he aprendido a usar archivos')\nf.close()\nf = open('diario.txt', 'r')\nprint(f.read())\nf.close()"
+          },
+          "autor_contenido": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso."
+        }
+      ]
+    }
+  ]
+}

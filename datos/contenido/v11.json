@@ -1,0 +1,114 @@
+{
+  "video_id": "v11",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v11-f1": {
+      "enunciado": "def suma(): print(5 + 7). ¿Qué limitación tiene?",
+      "opciones": [
+        "No se puede llamar",
+        "Siempre suma los mismos números",
+        "Da error",
+        "Solo funciona una vez"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin parámetros no puede recibir otros valores: siempre hace lo mismo."
+    },
+    "v11-f2": {
+      "enunciado": "def resta(a, b): print(a - b). ¿Qué imprime resta(10, 3)?",
+      "opciones": [
+        "-7",
+        "7",
+        "13",
+        "Error"
+      ],
+      "correcta": 1,
+      "explicacion": "Los argumentos se asignan en orden: a = 10 y b = 3."
+    },
+    "v11-f3": {
+      "enunciado": "¿Qué hace return dentro de una función?",
+      "opciones": [
+        "Imprime el valor",
+        "Devuelve un valor a quien la llamó",
+        "Vuelve al principio de la función",
+        "Borra la función"
+      ],
+      "correcta": 1,
+      "explicacion": "Como una máquina expendedora: la función entrega un resultado que puedes usar."
+    },
+    "v11-f4": {
+      "enunciado": "def doble(n): return n * 2. ¿Cuánto vale x tras x = doble(4)?",
+      "opciones": [
+        "4",
+        "8",
+        "None",
+        "doble(4)"
+      ],
+      "correcta": 1,
+      "explicacion": "El valor devuelto (8) se guarda en la variable x."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Qué diferencia hay entre parámetro y argumento?",
+      "opciones": [
+        "Ninguna",
+        "El parámetro está en la definición; el argumento es el valor que pasas al llamarla",
+        "El argumento está en la definición",
+        "El parámetro siempre es un número"
+      ],
+      "correcta": 1,
+      "explicacion": "def f(x): x es el parámetro; en f(5), 5 es el argumento."
+    },
+    {
+      "enunciado": "def f(a, b): return a / b. ¿Qué devuelve f(2, 8)?",
+      "opciones": [
+        "4.0",
+        "0.25",
+        "Error",
+        "16"
+      ],
+      "correcta": 1,
+      "explicacion": "El orden importa: a = 2 y b = 8, así que 2 / 8 = 0.25."
+    },
+    {
+      "enunciado": "def f(): print('hola'). ¿Cuánto vale r tras r = f()?",
+      "opciones": [
+        "'hola'",
+        "None",
+        "Error",
+        "True"
+      ],
+      "correcta": 1,
+      "explicacion": "La función imprime pero no tiene return, así que devuelve None."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "Parámetro",
+      "explicacion": "Variable entre los paréntesis de la definición. Recibe el valor al llamar.",
+      "pregunta": "En def f(x):, ¿qué es x?",
+      "respuesta": "Un parámetro."
+    },
+    {
+      "concepto": "Orden de los argumentos",
+      "explicacion": "Se asignan en orden: el primero al primer parámetro, y así.",
+      "pregunta": "En f(1, 2), ¿qué recibe el segundo parámetro?",
+      "respuesta": "2."
+    },
+    {
+      "concepto": "return",
+      "explicacion": "Devuelve un resultado que puedes guardar en una variable.",
+      "pregunta": "¿Qué devuelve una función sin return?",
+      "respuesta": "None."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Crea una función area_rectangulo que reciba la base y la altura y devuelva el área. Guarda el resultado de llamarla con 4 y 5 en una variable y muéstralo.",
+    "criterios": [
+      "Define la función con dos parámetros",
+      "Usa return para devolver base * altura",
+      "Guarda el resultado de la llamada en una variable y lo muestra"
+    ],
+    "solucion_referencia": "def area_rectangulo(base, altura):\n    return base * altura\n\narea = area_rectangulo(4, 5)\nprint(area)"
+  }
+}

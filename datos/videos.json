@@ -1,0 +1,157 @@
+{
+  "curso": {
+    "id": "python-intro",
+    "titulo": "Introducción a Python",
+    "descripcion": "Aprende a programar en Python desde cero: sintaxis, control de flujo, estructuras de datos, funciones y ficheros.",
+    "fuente": "Curso Python desde 0, canal Píldoras Informáticas (YouTube)",
+    "certificado": {
+      "habilidades": "escribir programas en Python con condicionales, bucles, listas, diccionarios y funciones",
+      "hashtag": "Python"
+    }
+  },
+  "recompensas": [
+    {
+      "modulo": 1,
+      "objeto": "botas",
+      "nombre": "Botas de montaña"
+    },
+    {
+      "modulo": 2,
+      "objeto": "camiseta",
+      "nombre": "Camiseta técnica"
+    },
+    {
+      "modulo": 3,
+      "objeto": "gorro",
+      "nombre": "Gorro"
+    },
+    {
+      "modulo": 4,
+      "objeto": "mochila",
+      "nombre": "Mochila",
+      "insignia": true
+    }
+  ],
+  "modulos": [
+    {
+      "id": 1,
+      "titulo": "Primeros pasos",
+      "videos": [
+        {
+          "id": "v01",
+          "titulo": "Introducción",
+          "youtube_id": "9ojhJsXNWCI",
+          "duracion_s": 903,
+          "transcripcion": "youtube",
+          "descripcion": "Historia de Python (Guido van Rossum) y sus características: lenguaje de alto nivel, interpretado, de tipado dinámico, multiplataforma y orientado a objetos. Cómo instalar Python."
+        },
+        {
+          "id": "v02",
+          "titulo": "Sintaxis básica I",
+          "youtube_id": "yppT6GPZMyo",
+          "duracion_s": 803,
+          "transcripcion": "audio",
+          "descripcion": "Primeras instrucciones en Python con el intérprete y el IDLE: print, comentarios e instrucciones que ocupan varias líneas. Instalación del editor Sublime Text."
+        },
+        {
+          "id": "v03",
+          "titulo": "Tipos, operadores y variables",
+          "youtube_id": "u4I9PqhqCo8",
+          "duracion_s": 1287,
+          "transcripcion": "audio",
+          "descripcion": "Tipos de datos (números, textos y booleanos), variables y operadores aritméticos, de comparación, lógicos y de asignación. Cómo saber el tipo de un dato con type()."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Control de flujo",
+      "videos": [
+        {
+          "id": "v04",
+          "titulo": "Condicionales I",
+          "youtube_id": "iV-4F0jGWak",
+          "duracion_s": 1377,
+          "transcripcion": "youtube",
+          "descripcion": "El flujo de ejecución de un programa y la instrucción if para tomar decisiones. Pedir datos al usuario con input. Ejemplo: calcular si una nota es aprobado o suspenso."
+        },
+        {
+          "id": "v05",
+          "titulo": "Condicionales II",
+          "youtube_id": "cf7o4s9nFu8",
+          "duracion_s": 1247,
+          "transcripcion": "audio",
+          "descripcion": "Completar los condicionales con else y elif. Ejemplo: controlar el acceso según la edad y detectar edades incorrectas encadenando condiciones."
+        },
+        {
+          "id": "v06",
+          "titulo": "Bucles I: for",
+          "youtube_id": "GQGhU1526Oo",
+          "duracion_s": 1098,
+          "transcripcion": "audio",
+          "descripcion": "Qué es un bucle y para qué sirve (bucles determinados e indeterminados). El bucle for para recorrer listas y cadenas de texto."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Estructuras de datos",
+      "videos": [
+        {
+          "id": "v07",
+          "titulo": "Las listas",
+          "youtube_id": "Q8hugySbLQQ",
+          "duracion_s": 1475,
+          "transcripcion": "youtube",
+          "descripcion": "Listas: crearlas, acceder por índice (también negativo), porciones, añadir (append, insert, extend), buscar (index, in), eliminar (remove, pop), concatenar y repetir."
+        },
+        {
+          "id": "v08",
+          "titulo": "Las tuplas",
+          "youtube_id": "Ufqh8aoR9hE",
+          "duracion_s": 1121,
+          "transcripcion": "audio",
+          "descripcion": "Tuplas: listas inmutables. En qué se diferencian de las listas, convertir entre listas y tuplas, buscar elementos, contar (count, len) y desempaquetar."
+        },
+        {
+          "id": "v09",
+          "titulo": "Los diccionarios",
+          "youtube_id": "2OmgHl8lp0I",
+          "duracion_s": 1271,
+          "transcripcion": "audio",
+          "descripcion": "Diccionarios: pares clave-valor. Acceder, añadir, modificar y eliminar elementos; claves de distintos tipos (también tuplas); keys, values y len."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Funciones y ficheros",
+      "videos": [
+        {
+          "id": "v10",
+          "titulo": "Funciones I",
+          "youtube_id": "VY448UWAQ_0",
+          "duracion_s": 1106,
+          "transcripcion": "youtube",
+          "descripcion": "Qué son las funciones y para qué sirven. Definirlas con def, llamarlas y pasarles parámetros sencillos. Guardar programas en archivos .py."
+        },
+        {
+          "id": "v11",
+          "titulo": "Funciones II",
+          "youtube_id": "vawEHhV_HFA",
+          "duracion_s": 994,
+          "transcripcion": "audio",
+          "descripcion": "Funciones con parámetros de distintos tipos y valores de retorno con return. Ejecutar programas desde el editor Sublime Text."
+        },
+        {
+          "id": "v12",
+          "titulo": "Archivos externos I",
+          "youtube_id": "V87m9SltcI8",
+          "duracion_s": 936,
+          "transcripcion": "audio",
+          "descripcion": "Persistencia de datos con archivos externos: fases de creación, apertura, manipulación y cierre. Escribir y leer archivos de texto con open, write, read y close."
+        }
+      ]
+    }
+  ]
+}

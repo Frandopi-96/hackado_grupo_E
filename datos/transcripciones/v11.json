@@ -1,0 +1,232 @@
+{
+  "video_id": "v11",
+  "origen": "whisper",
+  "duracion_s": 993,
+  "segmentos": [
+    {
+      "inicio": 1.6,
+      "fin": 16.9,
+      "texto": "Hola, ¿qué tal? Bienvenidos a todos a otra entrega de este curso de programación en Python en el que nos encontramos viendo el tema de las funciones. Vamos a continuar con ello y vamos a ver en este vídeo el paso de parámetros o argumentos a funciones. Así que vamos a ello."
+    },
+    {
+      "inicio": 19.1,
+      "fin": 43.4,
+      "texto": "Bien, si recordáis, en el vídeo anterior guardamos nuestro primer archivo Python con extensión py y bueno, pues aquí en mi carpeta lo tengo yo. Bueno, me lo va a abrir por defecto con el idle de Python, porque es el programa por defecto que tengo configurado en mi ordenador para que abra este tipo de archivos, pero bueno, lo puedes abrir también si estás bajo Windows, botón derecho, abrir con y eliges otra aplicación, como por ejemplo Sublime Test."
+    },
+    {
+      "inicio": 43.4,
+      "fin": 66.3,
+      "texto": "Y si abres Sublime y quieres abrir un archivo en concreto, Sublime por defecto siempre abre en pantalla lo último que hiciste, vamos a cerrarlo, bueno pues imagínate que queremos abrir ese archivo que guardamos anteriormente, es muy fácil, File, Open File, vas al directorio donde guardaste el archivo con extensión py, lo seleccionas y lo abres y ya está."
+    },
+    {
+      "inicio": 66.3,
+      "fin": 82.6,
+      "texto": "Y bueno, pues vamos a seguir trabajando con el tema de funciones viendo en este vídeo el concepto de parámetro o argumento. ¿Qué es eso de parámetro o argumento? ¿Para qué sirve? Voy a borrar las instrucciones del vídeo anterior y voy a declarar una función totalmente diferente."
+    },
+    {
+      "inicio": 82.6,
+      "fin": 106.9,
+      "texto": "Voy a declarar una función que se va a encargar de sumar dos valores. A esta función la voy a llamar, por ejemplo, suma. Y de momento lo voy a hacer como conocemos nosotros, es decir, sin parámetro ninguno. Por cierto, si queréis aumentar, que me estoy dando cuenta ahora mismo, si queréis aumentar el tamaño del texto, si pulsáis la tecla control y jugáis con la rueda del ratón, pues lo podéis aumentar."
+    },
+    {
+      "inicio": 106.9,
+      "fin": 132.0,
+      "texto": "A mí me va a venir muy bien para que lo veáis vosotros mejor. Bueno, pues declaramos la función, nombre de la función, paréntesis, dos puntos y al darle al intro, fíjate como su blind text automáticamente agrega la identación. En el vídeo anterior, si recordáis, lo que hicimos fue incluir un texto que ya teníamos dentro de una función, ahora la estamos declarando desde cero y podéis observar como la identación la hace de forma automática."
+    },
+    {
+      "inicio": 132.0,
+      "fin": 155.3,
+      "texto": "Aquí voy a declarar una variable a la cual llamo num1, voy a decir que es igual a 5, a continuación declaro otra a la cual voy a llamar num2, digo que es igual a 7 y ahora pues dentro de esta función vamos a incluir una instrucción que va a ser un print y que se va a encargar de imprimir pues número 1 más número 2 y ya está."
+    },
+    {
+      "inicio": 155.3,
+      "fin": 177.2,
+      "texto": "Es la primera función que realizamos que tiene más de una línea en su interior. Bueno, no, perdón, en el vídeo anterior la función que declaramos tenía tres líneas pero eran tres print. En este caso es un poco diferente, tiene tres instrucciones diferentes. Bien, pues a continuación pulsamos el enter, situamos el cursor al mismo nivel que la función para salir de ella"
+    },
+    {
+      "inicio": 177.2,
+      "fin": 198.7,
+      "texto": "y ahora pues ya sabéis, si queremos ejecutar esta función lo único que hay que hacer es llamarla, es decir, poner su nombre, los paréntesis, guardar cambios con control s, control b para ejecutar esta función y la función realiza su trabajo, declaración de dos variables e imprime en consola pues la suma de esas dos variables que no es ni más ni menos que 12."
+    },
+    {
+      "inicio": 199.5,
+      "fin": 218.4,
+      "texto": "Entonces, bueno, pues hasta aquí creo que no hay nada nuevo. El tema está en que en el vídeo anterior, si recordáis, dije que la principal utilidad de una función es reutilizar el código. Entonces, bueno, nosotros podríamos reutilizar el código de esa función llamando a la misma tantas veces como queramos."
+    },
+    {
+      "inicio": 218.4,
+      "fin": 239.1,
+      "texto": "Si guardamos cambios y ejecutamos con control B, pues vemos que efectivamente la función se puede ejecutar, reutilizar tantas veces como queramos. Pero cuando ocurren operaciones de este tipo, lo útil quizás no es que la función sume siempre los mismos valores, sino que en cada llamada sume unos valores diferentes."
+    },
+    {
+      "inicio": 239.3,
+      "fin": 254.5,
+      "texto": "Ahí adquiere una potencialidad mucho más grande el tema de las funciones. ¿Cómo podemos conseguir esto? ¿Cómo podemos hacer que una misma función, en este caso la función suma, sume diferentes valores en cada llamada?"
+    },
+    {
+      "inicio": 254.5,
+      "fin": 280.2,
+      "texto": "Ahora mismo en las tres llamadas está sumando los mismos, el 5 y el 7 y así lo vemos en el resultado. Bueno, pues para conseguir esto, que en cada llamada asume valores diferentes, utilizamos lo que se llaman parámetros o argumentos, que consiste en lo siguiente. En la declaración de la variable, en la definición, dentro de los paréntesis o zona de parámetros, pues ahí lo que hacemos es declarar dos parámetros o argumentos."
+    },
+    {
+      "inicio": 281.1,
+      "fin": 306.8,
+      "texto": "Y se declararían exactamente igual que declaras una variable normal y corriente, es decir, aquí podríamos decirle, por ejemplo, num1, num2. ¿Qué acabamos de hacer? Acabamos de crear o definir una función la cual va a recibir dos parámetros o dos argumentos. Una función en Python puede recibir ningún parámetro, como las que hemos hecho hasta ahora, un parámetro o varios, como es este caso."
+    },
+    {
+      "inicio": 306.8,
+      "fin": 321.6,
+      "texto": "Puede recibir dos, veinte o muchos más. Siempre que reciba más de un parámetro, estos han de ir separados por comas. Si nosotros declaramos los argumentos dentro de la zona de parámetros, ya no tiene sentido que los declaremos dentro de la función,"
+    },
+    {
+      "inicio": 321.8,
+      "fin": 348.7,
+      "texto": "con lo cual este texto lo podemos eliminar y dejamos únicamente la instrucción de print num1 más num2. Ahora bien, es muy importante que si tú tienes una función que está preparada para recibir dos parámetros o argumento, en la llamada o llamadas, obligatoriamente le tienes que pasar esos dos parámetros o argumentos. Es decir, en la primera llamada, pues estamos obligados a pasarle"
+    },
+    {
+      "inicio": 348.7,
+      "fin": 374.2,
+      "texto": "dos valores numéricos, si lo que queremos es que sume dos valores numéricos, por ejemplo, 5 y 7. Igualmente, hay que pasárselos separados por comas. En la segunda llamada y aquí es donde viene lo bueno podemos pasarle dos argumentos totalmente diferentes como por ejemplo 2 y 3 y en la última llamada pues podemos pasarle por ejemplo 35358 por poner un ejemplo ¿no?"
+    },
+    {
+      "inicio": 375.2,
+      "fin": 394.7,
+      "texto": "¿Esto cómo funciona? Bueno, pues ya sabéis que el flujo de ejecución va siempre de arriba a abajo, con lo cual el intérprete de Python, cuando ejecutemos este programa, toma nota de la declaración de la función, que ahora mismo solamente tiene una línea de código, con lo cual esto de los parámetros, además, simplifica normalmente el código, y luego cuando el flujo de ejecución llega a la primera llamada,"
+    },
+    {
+      "inicio": 394.7,
+      "fin": 412.9,
+      "texto": "se encuentra con que en la llamada estamos incluyendo dos valores, dos parámetros o dos argumentos. La manera de funcionamiento es que el primer valor, parámetro o argumento viaja y se almacena en su zona correspondiente."
+    },
+    {
+      "inicio": 413.1,
+      "fin": 438.8,
+      "texto": "Es decir, esto internamente es como si le dijéramos en la primera llamada que NUR1 es igual a 5 Y el segundo parámetro o argumento viaja y se almacena donde le corresponde. Con lo cual es como si le dijéramos que num2 es igual a 7. Una vez que el intérprete tiene esta información, pues lo único que hace es ejecutar el código que hay dentro de la función."
+    },
+    {
+      "inicio": 438.8,
+      "fin": 454.8,
+      "texto": "Si dentro de la función le estamos diciendo imprime número 1 más número 2, pues evidentemente tendrá que imprimir con esta primera llamada un 12. Es importante saber que los valores o parámetros se almacenan en el mismo orden que lo vayas escribiendo."
+    },
+    {
+      "inicio": 455.2,
+      "fin": 485.2,
+      "texto": "Esto se puede modificar en Python, en otros lenguajes no, pero por defecto el comportamiento que tiene es ese. Es decir, si nosotros le decimos 5, 7, pues como 5 es el primer valor, se almacena en el primer parámetro o argumento. No se va a almacenar el 5 en el número 2. 5 se almacena en num1. El siguiente se almacenará en el siguiente parámetro o argumento. En el caso de que esta función tuviese 20 parámetros y en la llamada le pasáramos 20 valores, pues cada uno se iría almacenando en su lugar correspondiente."
+    },
+    {
+      "inicio": 485.2,
+      "fin": 518.3,
+      "texto": "Lo mismo ocurriría con la llamada segunda, es decir, el 2 se almacena en num1, el 3 se almacena en num2 y lo mismo en la tercera llamada, el 35 se almacena en num1 y el 358 se almacena en num2 Y ahora es cuando quizás sí que vemos la utilidad de poder reutilizar las funciones y el paso de parámetros. Si guardamos cambios y ejecutamos con control B, pues vemos como efectivamente la función realiza su trabajo tres veces, tantas como le llamamos, utilizando los parámetros o argumentos."
+    },
+    {
+      "inicio": 518.3,
+      "fin": 535.3,
+      "texto": "Los argumentos o parámetros de una función pueden ser de diferente tipo, en este caso concreto nosotros pues le hemos pasado o hemos utilizado dos parámetros de tipo numérico, concretamente números enteros, pero esto se puede combinar, no tiene por qué ser así"
+    },
+    {
+      "inicio": 535.3,
+      "fin": 554.5,
+      "texto": "puedes tener una función en la cual haya, por ejemplo, cinco parámetros, dos de ellos sean números enteros, uno de ellos sea texto, otro booleano y otro a lo mejor, pues, número decimal, un float, ¿no? En ese sentido se puede combinar. Luego también hablamos en el vídeo anterior, si recordáis, de que una función podía devolver"
+    },
+    {
+      "inicio": 554.5,
+      "fin": 576.8,
+      "texto": "opcionalmente un valor. Y dijimos también que las funciones que devolvían valores eran aquellas que llevaban en su interior una instrucción return. Hasta ahora nosotros no hemos creado ninguna función, claro que también es verdad que hemos creado dos funciones nada más, no hemos creado ninguna función con la instrucción return. ¿Cómo funciona una función que devuelve un valor?"
+    },
+    {
+      "inicio": 577.3,
+      "fin": 593.7,
+      "texto": "Mira, yo encuentro similitudes entre el uso y funcionamiento de una función en un lenguaje de programación que lleva instrucción return con unas máquinas de estas de vending que se llaman, máquinas de bebidas, de chocolatinas, de patatas, etc."
+    },
+    {
+      "inicio": 593.7,
+      "fin": 612.4,
+      "texto": "¿Por qué? Pues porque una función con return devuelve un valor de la misma forma que una máquina de estas nos devuelve un artículo. Y además, si tenemos en cuenta que estas máquinas llevan un teclado para escribir el código del producto, todavía se asemeja más a una función que lleva return y además una función que recibe parámetros."
+    },
+    {
+      "inicio": 613.2,
+      "fin": 630.3,
+      "texto": "Mirad, nosotros declaramos una función, como por ejemplo la función suma y le decimos num1, num2 y luego pues podemos hacer que esta función en su interior lleve una instrucción return para que nos devuelva por ejemplo num1 más num2."
+    },
+    {
+      "inicio": 630.3,
+      "fin": 650.9,
+      "texto": "mejor aún, podemos optimizar un poco más el código, podemos declarar una variable que se llame resultado que sea igual a num1 más num2 y decirle a nuestra función que nos devuelva con la instrucción return la variable resultado y como digo pues yo encuentro bastantes semejanzas"
+    },
+    {
+      "inicio": 650.9,
+      "fin": 668.8,
+      "texto": "con el funcionamiento de una máquina de este tipo, estas máquinas pues tienen como digo un teclado para introducir un código Dependiendo del código que tú introduzcas, la máquina te devuelve un producto u otro. Por ejemplo, si introduces el código A1, pues la máquina a lo mejor te devuelve una bolsa de patatas."
+    },
+    {
+      "inicio": 668.8,
+      "fin": 687.4,
+      "texto": "Pero si introduces el código C5, pues a lo mejor te devuelve una chocolatina y así sucesivamente. Pues las funciones con parámetros y con instrucción return funcionan exactamente igual. Dependiendo de los parámetros que tú introduzcas, los parámetros vienen a ser como el teclado de la máquina,"
+    },
+    {
+      "inicio": 687.8,
+      "fin": 704.7,
+      "texto": "Esta función te va a devolver un resultado, un valor u otro, igual que una máquina, dependiendo del código, te va a devolver un producto u otro, exactamente igual. Es decir, introduces información, igual que con el teclado, y en función de esa información, la función te devolverá un valor u otro."
+    },
+    {
+      "inicio": 707.3,
+      "fin": 724.1,
+      "texto": "Trasladando esto que acabamos de ver a código, pues podemos modificar el código de nuestra función y podemos decirle lo que acabamos de ver, ¿no? Podemos declarar una variable que se llame resultado y decir que es igual a num1 más num2 y decirle a nuestra función con la instrucción return que nos devuelva la variable resultado."
+    },
+    {
+      "inicio": 725.3,
+      "fin": 764.0,
+      "texto": "Si nosotros ejecutamos este programa ahora mismo, pues no va a salir absolutamente nada y podéis pensar que no funciona, pero no es así. Es decir, guardamos cambios con control S, ejecutamos el programa con control B y fijaos como no nos devuelve absolutamente ningún valor. El programa está funcionando y realmente pues están almacenando valores en la memoria, la función está devolviendo esos valores, lo único que ocurre es que no le estamos diciendo a nuestro programa que lo visualice de ninguna forma, es decir, este resultado pues lo devuelve, lo arroja, igual que la máquina nos puede arrojar pues una lata de refrescos o una bolsa de patatas, pero tenemos que estar ahí para recogerla."
+    },
+    {
+      "inicio": 764.0,
+      "fin": 788.1,
+      "texto": "De igual forma, nuestro programa tiene que imprimir esto que nos devuelve la función en algún sitio, y aquí no hay ninguna instrucción print, deberíamos de poder visualizarlo. Entonces, esto habría que modificarlo de la siguiente forma, print suma 5, 7. Esto es lo mismo que decirle a nuestro programa, oye, imprime lo que devuelva esta función suma, porque lleva return, si le pasamos esos valores."
+    },
+    {
+      "inicio": 788.1,
+      "fin": 807.0,
+      "texto": "Si ejecutamos ahora mismo, guardamos controles y ejecutamos, vamos a ver únicamente el número 12, porque no le hemos dicho que imprima las otras dos llamadas. Pero bueno, vamos a verlo. Efectivamente así es, ¿no? Entonces faltaría por decirle aquí que imprima la segunda llamada y que imprima la tercera."
+    },
+    {
+      "inicio": 808.1,
+      "fin": 825.6,
+      "texto": "Y yo sé que los que veis esto por primera vez, pues que me imagino que seréis la mayoría, estáis pensando que esto es liarlo más y que no le veis utilidad ninguna. Y en parte tenéis razón. Tenéis razón en que es liarlo más, pero utilidad sí que tiene y mucha. Entonces, bueno, ahora si ejecutamos vemos cómo efectivamente imprime los tres resultados."
+    },
+    {
+      "inicio": 826.2,
+      "fin": 845.2,
+      "texto": "¿Por qué incluir un retorno en vez de un print? ¿Por qué hacer que una función nos devuelva un resultado? Bueno, pues fundamentalmente, entre otras muchas cosas, porque tú puedes asignar o almacenar en una variable lo que nos devuelva esta función."
+    },
+    {
+      "inicio": 845.2,
+      "fin": 868.9,
+      "texto": "Y eso, aunque de momento no lo veis porque estamos comenzando a programar, pues adquiere una potencialidad brutal. Es decir, nosotros podemos crear una variable a la cual podemos llamar, por ejemplo, almacenaResultado y decir que esto es igual a lo que devuelve la función pasándole dos valores, por ejemplo, 5 y 8."
+    },
+    {
+      "inicio": 868.9,
+      "fin": 892.0,
+      "texto": "Entonces, ahora mismo lo que tenemos nosotros en nuestro programa es, dentro de esta variable, pues un resultado que nos ha devuelto, arrojado la función suma después de pasarle esos dos parámetros. Y esto, como digo, pues de momento no le veis su utilidad, pero sí que la tiene y bastante. Ahora mismo, si nos tomamos la molestia de guardar cambios y ejecutar, ocurre lo mismo que antes."
+    },
+    {
+      "inicio": 892.0,
+      "fin": 926.5,
+      "texto": "No sale absolutamente nada porque no le hemos dicho que imprima lo que nos devuelve este programa. Quizás habría que decirle print y ahora ¿qué? Pues evidentemente la variable que hemos declarado hace un instante. Entonces guardamos, ejecutamos y ahora sí pues nos devuelve 13 que es el resultado de 5 más 8. Esto que acabamos de hacer en programas complejos nos permitiría ir utilizando a lo largo de las miles de líneas de código que puede tener un programa complejo pues lo que la función suma haya devuelto con los dos valores que le hemos pasado en algún momento."
+    },
+    {
+      "inicio": 926.5,
+      "fin": 951.9,
+      "texto": "Es decir, lo tenemos todo almacenado y empaquetado en una variable y eso nos permite utilizarlo más adelante en el código de una aplicación compleja las veces que queramos y eso tiene mucha potencialidad. Y si hay alguien con conocimientos, escuchando conocimientos más o menos avanzados de programación en otros lenguajes, escuchando este vídeo puede ser que se le ocurra la pregunta de si Python pasa los valores o parámetros por referencia o por valor."
+    },
+    {
+      "inicio": 951.9,
+      "fin": 976.3,
+      "texto": "No os preocupéis de momento con esto, si veis que alguien lo pregunta en los comentarios del vídeo, porque de momento carece de importancia, pero bueno, simplemente deciros que Python pasa siempre los valores por referencia. Y este concepto, el concepto de referencia, es un concepto en el que tenemos que ahondar en los próximos vídeos, porque para Python todos son referencias, al contrario de lo que ocurre con otros lenguajes de programación."
+    },
+    {
+      "inicio": 977.2,
+      "fin": 992.6,
+      "texto": "Bueno, pues una vez que hemos visto ligeramente, hemos comenzado a ver el paso de parámetros a funciones, vamos a dejar este vídeo en el punto en el que nos encontramos. Y os digo lo de siempre, os invito a que permanezcáis atentos a la próxima entrega. Hasta entonces, que os vaya bien."
+    }
+  ]
+}

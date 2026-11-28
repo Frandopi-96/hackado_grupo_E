@@ -1,0 +1,125 @@
+{
+  "video_id": "v10",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v10-f1": {
+      "enunciado": "¿Cuál es la principal ventaja de las funciones?",
+      "opciones": [
+        "Hacen el programa más largo",
+        "Permiten reutilizar código",
+        "Sustituyen a las variables",
+        "Evitan usar if"
+      ],
+      "correcta": 1,
+      "explicacion": "Escribes un bloque una vez y lo usas tantas veces como quieras."
+    },
+    "v10-f2": {
+      "enunciado": "¿Con qué palabra se define una función en Python?",
+      "opciones": [
+        "function",
+        "def",
+        "fun",
+        "define"
+      ],
+      "correcta": 1,
+      "explicacion": "def, el nombre, paréntesis, dos puntos y el cuerpo sangrado."
+    },
+    "v10-f3": {
+      "enunciado": "¿Cuál de estas es una función predefinida de Python?",
+      "opciones": [
+        "print",
+        "mensaje",
+        "mi_funcion",
+        "saludar"
+      ],
+      "correcta": 0,
+      "explicacion": "print viene con Python; las demás tendrías que crearlas tú."
+    },
+    "v10-f4": {
+      "enunciado": "Quieres repetir tres print en cinco sitios del programa. ¿Qué es lo mejor?",
+      "opciones": [
+        "Copiar las tres líneas cinco veces",
+        "Meterlas en una función y llamarla cinco veces",
+        "Escribirlas en una sola línea",
+        "Usar comentarios"
+      ],
+      "correcta": 1,
+      "explicacion": "Con una función, si cambias el mensaje solo lo cambias en un sitio."
+    },
+    "v10-f5": {
+      "enunciado": "Defines def mensaje(): print('Hola') y no la llamas. ¿Qué pasa al ejecutar?",
+      "opciones": [
+        "Se imprime Hola",
+        "No se imprime nada",
+        "Da error",
+        "Se imprime mensaje"
+      ],
+      "correcta": 1,
+      "explicacion": "Definir una función no la ejecuta: hay que llamarla con mensaje()."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Cómo llamas a la función saludo?",
+      "opciones": [
+        "def saludo",
+        "saludo()",
+        "call saludo",
+        "saludo:"
+      ],
+      "correcta": 1,
+      "explicacion": "Se llama escribiendo su nombre con paréntesis."
+    },
+    {
+      "enunciado": "¿Para qué sirve return?",
+      "opciones": [
+        "Para imprimir",
+        "Para devolver un valor a quien llama a la función",
+        "Para repetir la función",
+        "Para salir de Python"
+      ],
+      "correcta": 1,
+      "explicacion": "return devuelve un resultado que puedes guardar o usar."
+    },
+    {
+      "enunciado": "¿Qué es obligatorio en el cuerpo de una función?",
+      "opciones": [
+        "Un return",
+        "Que vaya sangrado",
+        "Un print",
+        "Un parámetro"
+      ],
+      "correcta": 1,
+      "explicacion": "El return y los parámetros son opcionales; la sangría no."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "def",
+      "explicacion": "Palabra para definir una función: def nombre(): y el cuerpo sangrado.",
+      "pregunta": "¿Con qué palabra se define una función?",
+      "respuesta": "def."
+    },
+    {
+      "concepto": "Llamada",
+      "explicacion": "Una función solo se ejecuta cuando se llama: nombre().",
+      "pregunta": "¿Se ejecuta una función al definirla?",
+      "respuesta": "No."
+    },
+    {
+      "concepto": "Reutilizar",
+      "explicacion": "Escribes el código una vez y lo llamas donde haga falta.",
+      "pregunta": "¿Qué evita una función?",
+      "respuesta": "Copiar y pegar código."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Crea una función llamada despedida que muestre dos líneas de texto y llámala dos veces.",
+    "criterios": [
+      "Define la función con def y paréntesis",
+      "El cuerpo de la función va sangrado",
+      "Llama a la función dos veces con despedida()"
+    ],
+    "solucion_referencia": "def despedida():\n    print('Hasta mañana')\n    print('Sigue practicando')\n\ndespedida()\ndespedida()"
+  }
+}

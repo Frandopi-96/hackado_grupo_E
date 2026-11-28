@@ -1,0 +1,67 @@
+{
+  "resumen": "Aprende qué es el flujo de ejecución de un programa y cómo la estructura condicional if permite tomar decisiones. Verás su sintaxis en Python, los operadores de comparación, cómo pedir datos por teclado con input, convertir textos a números con int y una introducción al ámbito de las variables.",
+  "conceptos": [
+    "flujo de ejecución",
+    "condicional if",
+    "operadores de comparación",
+    "función input",
+    "función int",
+    "ámbito de variables"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Flujo de ejecución y condicionales",
+      "inicio_s": 0,
+      "fin_s": 358,
+      "resumen": "Se explica qué es el flujo de ejecución de un programa y cómo las estructuras de control, como el condicional if, alteran el orden natural de arriba a abajo. Con un ejemplo en pseudocódigo se muestra qué ocurre cuando la condición es verdadera o falsa.",
+      "id": "v04-f1"
+    },
+    {
+      "titulo": "Sintaxis del if y operadores de comparación",
+      "inicio_s": 358,
+      "fin_s": 590,
+      "resumen": "Se muestra cómo se escribe un condicional if en Python: la palabra if, la condición, dos puntos y el bloque sangrado. También se presentan los operadores de comparación: >, <, ==, >=, <=, !=.",
+      "id": "v04-f2"
+    },
+    {
+      "titulo": "Sangría y ejecución del ejemplo",
+      "inicio_s": 590,
+      "fin_s": 741,
+      "resumen": "Se explica que la sangría define qué instrucciones pertenecen al bloque if y se prueba el programa con una nota de 4, que devuelve 'suspenso'.",
+      "id": "v04-f3"
+    },
+    {
+      "titulo": "Entrada de datos con input",
+      "inicio_s": 741,
+      "fin_s": 1018,
+      "resumen": "Se introduce la función input para que el usuario escriba la nota por teclado. Se modifica el programa y se muestra cómo ejecutarlo en SublimeREPL, quedando el programa a la espera del dato.",
+      "id": "v04-f4"
+    },
+    {
+      "titulo": "Error de tipos y conversión con int",
+      "inicio_s": 1018,
+      "fin_s": 1199,
+      "resumen": "Al introducir un número con input, Python lo trata como texto y falla al compararlo con un entero. La solución es usar int() para convertir la entrada a número entero.",
+      "id": "v04-f5"
+    },
+    {
+      "titulo": "Mensaje en input y ámbito de variables",
+      "inicio_s": 1199,
+      "fin_s": 1377,
+      "resumen": "Se explica que input puede mostrar un mensaje antes de esperar el dato, y se introduce el concepto de ámbito: una variable solo es accesible dentro del bloque donde se declara.",
+      "id": "v04-f6"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 2,
+    "tokens_entrada": 12960,
+    "tokens_salida": 25592,
+    "latencia_ms": 81501,
+    "coste_usd": 0.029506,
+    "simulado": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "resumen": "Aprende qué son las tuplas en Python: listas inmutables que se crean con paréntesis. Se comparan con las listas, se explican sus ventajas (rapidez, menor uso de memoria), cómo convertirlas con list() y tuple(), operaciones como in, count y len, tuplas unitarias, empaquetado y desempaquetado, y por qué no se pueden modificar.",
+  "conceptos": [
+    "tupla",
+    "inmutabilidad",
+    "sintaxis con paréntesis",
+    "conversión con list() y tuple()",
+    "operador in",
+    "count() y len()",
+    "tupla unitaria",
+    "empaquetado y desempaquetado"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Qué es una tupla y sus ventajas",
+      "inicio_s": 0,
+      "fin_s": 216,
+      "resumen": "Las tuplas son listas inmutables: no se pueden añadir, eliminar ni modificar elementos. Son más rápidas y ocupan menos memoria que las listas, por lo que convienen cuando solo necesitas recorrer los datos.",
+      "id": "v08-f1"
+    },
+    {
+      "titulo": "Sintaxis y acceso por índice",
+      "inicio_s": 216,
+      "fin_s": 446,
+      "resumen": "Las tuplas se crean con paréntesis (opcionales) y sus elementos se acceden por índice, empezando en 0, igual que en las listas.",
+      "id": "v08-f2"
+    },
+    {
+      "titulo": "Convertir entre listas y tuplas",
+      "inicio_s": 446,
+      "fin_s": 664,
+      "resumen": "Con list(mitupla) se convierte una tupla en lista, y con tuple(milista) una lista en tupla. La conversión crea un nuevo objeto, no modifica el original.",
+      "id": "v08-f3"
+    },
+    {
+      "titulo": "Buscar y contar en tuplas",
+      "inicio_s": 664,
+      "fin_s": 841,
+      "resumen": "El operador in comprueba si un elemento está en la tupla y devuelve True o False. count() cuenta cuántas veces aparece un elemento y len() devuelve el número total de elementos.",
+      "id": "v08-f4"
+    },
+    {
+      "titulo": "Tuplas unitarias y desempaquetado",
+      "inicio_s": 841,
+      "fin_s": 1118,
+      "resumen": "Una tupla unitaria necesita una coma tras el único elemento. Se puede empaquetar una tupla sin paréntesis y desempaquetarla asignando sus elementos a variables separadas por comas.",
+      "id": "v08-f5"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 5866,
+    "tokens_salida": 9945,
+    "latencia_ms": 28919,
+    "coste_usd": 0.011848,
+    "simulado": false
+  }
+}

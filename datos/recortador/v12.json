@@ -1,0 +1,62 @@
+{
+  "resumen": "En este vídeo se introduce el trabajo con archivos externos de texto en Python. Se explica el concepto de persistencia de datos y las fases para manipular archivos: crear, abrir, manipular y cerrar. Se muestra cómo usar el módulo io y los métodos open, write, read, readlines y close, así como los modos de apertura 'w', 'r' y 'a'.",
+  "conceptos": [
+    "persistencia de datos",
+    "módulo io",
+    "open()",
+    "modos de apertura ('r', 'w', 'a')",
+    "write()",
+    "read()",
+    "readlines()",
+    "close()"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Persistencia de datos y fases de archivos",
+      "inicio_s": 0,
+      "fin_s": 155,
+      "resumen": "Se presenta el objetivo de trabajar con archivos externos: la persistencia de datos. También se explican las cuatro fases para manipular un archivo: crear, abrir, manipular y cerrar.",
+      "id": "v12-f1"
+    },
+    {
+      "titulo": "El módulo io y creación de archivos",
+      "inicio_s": 155,
+      "fin_s": 413,
+      "resumen": "Se presenta el módulo io de la biblioteca estándar y el método open. Se crea un archivo de texto usando el modo escritura ('w'), que crea el archivo si no existe.",
+      "id": "v12-f2"
+    },
+    {
+      "titulo": "Escribir y cerrar un archivo",
+      "inicio_s": 413,
+      "fin_s": 564,
+      "resumen": "Se escribe texto en el archivo con el método write y se cierra con close. Se muestra un ejemplo completo de creación, escritura y cierre.",
+      "id": "v12-f3"
+    },
+    {
+      "titulo": "Lectura con read y readlines",
+      "inicio_s": 564,
+      "fin_s": 839,
+      "resumen": "Se abre un archivo en modo lectura ('r') y se lee su contenido con read() y readlines(). readlines() devuelve una lista con cada línea del archivo.",
+      "id": "v12-f4"
+    },
+    {
+      "titulo": "Modo append para añadir texto",
+      "inicio_s": 839,
+      "fin_s": 935,
+      "resumen": "Se muestra el modo 'a' (append) para agregar información al final de un archivo existente sin borrar su contenido.",
+      "id": "v12-f5"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 4901,
+    "tokens_salida": 12925,
+    "latencia_ms": 39385,
+    "coste_usd": 0.013769,
+    "simulado": false
+  }
+}

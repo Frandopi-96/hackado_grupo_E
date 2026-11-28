@@ -1,0 +1,53 @@
+{
+  "resumen": "En este vídeo se explica cómo usar else y elif para construir condicionales con varias ramas en Python. Se parte de un programa de control de acceso por edad y se muestra por qué un else mal emparejado con varios if produce errores. Después se introduce elif como la forma correcta de encadenar condiciones y se aplica a un clasificador de notas. Al final se proponen ejercicios para practicar.",
+  "conceptos": [
+    "else",
+    "elif",
+    "if sin else",
+    "bloque if-elif-else",
+    "flujo de ejecución",
+    "condiciones encadenadas"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "El else y el control de acceso",
+      "inicio_s": 0,
+      "fin_s": 285,
+      "resumen": "Se presenta la instrucción else como 'y si no es verdad' y se empieza a construir un programa que permite o deniega el acceso según la edad.",
+      "id": "v05-f1"
+    },
+    {
+      "titulo": "Probar el programa y emparejar else con if",
+      "inicio_s": 285,
+      "fin_s": 521,
+      "resumen": "Se comprueba el fallo de un if sin else, se añade el else y se explica que todo else necesita su correspondiente if.",
+      "id": "v05-f2"
+    },
+    {
+      "titulo": "Varios if y el problema del else",
+      "inicio_s": 521,
+      "fin_s": 827,
+      "resumen": "Se intenta controlar edades fuera de rango con dos if y un else, pero el else se empareja con el if más cercano y el programa falla con edades menores de edad.",
+      "id": "v05-f3"
+    },
+    {
+      "titulo": "Elif para encadenar condiciones",
+      "inicio_s": 827,
+      "fin_s": 1246,
+      "resumen": "Se introduce elif para que todas las condiciones formen un único bloque y el else solo se ejecute si ninguna se cumple. Se aplica a un clasificador de notas.",
+      "id": "v05-f4"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 6305,
+    "tokens_salida": 11898,
+    "latencia_ms": 37503,
+    "coste_usd": 0.013846,
+    "simulado": false
+  }
+}

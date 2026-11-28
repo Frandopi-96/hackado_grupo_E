@@ -1,0 +1,125 @@
+{
+  "video_id": "v03",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v03-f1": {
+      "enunciado": "¿Qué tipo de dato es True?",
+      "opciones": [
+        "Texto",
+        "Número entero",
+        "Booleano",
+        "Número decimal"
+      ],
+      "correcta": 2,
+      "explicacion": "True y False son los dos valores del tipo booleano."
+    },
+    "v03-f2": {
+      "enunciado": "¿Qué es una variable?",
+      "opciones": [
+        "Un valor que nunca cambia",
+        "Un espacio en memoria con un nombre que guarda un valor",
+        "Un tipo de operador",
+        "Un comentario del código"
+      ],
+      "correcta": 1,
+      "explicacion": "Una variable guarda un valor que puede cambiar mientras se ejecuta el programa."
+    },
+    "v03-f3": {
+      "enunciado": "¿Cuánto da 10 % 3 en Python?",
+      "opciones": [
+        "3",
+        "1",
+        "3.33",
+        "30"
+      ],
+      "correcta": 1,
+      "explicacion": "% es el módulo: el resto de la división. 10 entre 3 cabe 3 veces y sobra 1."
+    },
+    "v03-f4": {
+      "enunciado": "¿Cuál de estos nombres de variable NO es válido?",
+      "opciones": [
+        "nota_final",
+        "_total",
+        "2nota",
+        "nota2"
+      ],
+      "correcta": 2,
+      "explicacion": "Un nombre puede tener letras, cifras y subrayado, pero no puede empezar por una cifra."
+    },
+    "v03-f5": {
+      "enunciado": "¿Qué diferencia hay entre = y == ?",
+      "opciones": [
+        "Ninguna",
+        "= asigna un valor y == compara dos valores",
+        "= compara y == asigna",
+        "== solo funciona con textos"
+      ],
+      "correcta": 1,
+      "explicacion": "x = 5 guarda 5 en x; x == 5 pregunta si x vale 5 y devuelve True o False."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Qué imprime print(9 // 2)?",
+      "opciones": [
+        "4.5",
+        "4",
+        "5",
+        "1"
+      ],
+      "correcta": 1,
+      "explicacion": "// es la división entera: se queda con la parte entera del cociente."
+    },
+    {
+      "enunciado": "¿Qué imprime print(type('7'))?",
+      "opciones": [
+        "<class 'int'>",
+        "<class 'str'>",
+        "<class 'float'>",
+        "<class 'bool'>"
+      ],
+      "correcta": 1,
+      "explicacion": "'7' va entre comillas, así que es un texto (str), aunque parezca un número."
+    },
+    {
+      "enunciado": "¿Qué imprime print(2 ** 3)?",
+      "opciones": [
+        "6",
+        "8",
+        "9",
+        "23"
+      ],
+      "correcta": 1,
+      "explicacion": "** es la potencia: 2 elevado a 3 es 8."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "Operador %",
+      "explicacion": "Devuelve el resto de una división. 10 % 3 da 1.",
+      "pregunta": "¿Cuánto es 7 % 2?",
+      "respuesta": "1."
+    },
+    {
+      "concepto": "type()",
+      "explicacion": "Función que devuelve el tipo de un valor o de una variable.",
+      "pregunta": "¿Qué devuelve type(3.5)?",
+      "respuesta": "<class 'float'>."
+    },
+    {
+      "concepto": "= frente a ==",
+      "explicacion": "= asigna un valor; == compara dos valores y da True o False.",
+      "pregunta": "¿Qué operador usas para comparar?",
+      "respuesta": "==."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Crea dos variables con tu edad y la de un amigo. Muestra su suma, la diferencia y si tenéis la misma edad.",
+    "criterios": [
+      "Crea dos variables con nombres válidos",
+      "Usa los operadores + y -",
+      "Usa == para comparar las edades"
+    ],
+    "solucion_referencia": "mi_edad = 20\nedad_amigo = 22\nprint(mi_edad + edad_amigo)\nprint(edad_amigo - mi_edad)\nprint(mi_edad == edad_amigo)"
+  }
+}

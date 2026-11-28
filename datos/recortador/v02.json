@@ -1,0 +1,57 @@
+{
+  "resumen": "En este vídeo se dan los primeros pasos con Python: se usa el IDLE y su consola Shell para ejecutar instrucciones, se explica el concepto de instrucción, los comentarios con #, la continuación de línea con barra invertida y la indentación en bloques de código. También se instala y configura el editor Sublime Text 3 con el paquete SublimeREPL para programar en Python. Al final, el alumno sabe ejecutar código básico y preparar su entorno de desarrollo.",
+  "conceptos": [
+    "IDLE",
+    "Shell",
+    "prompt",
+    "instrucción",
+    "comentario",
+    "almohadilla",
+    "barra invertida",
+    "indentación",
+    "bloque de código",
+    "Sublime Text 3"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "IDLE, Shell y primer print",
+      "inicio_s": 0,
+      "fin_s": 225,
+      "resumen": "Se presenta el IDLE y su ventana Shell, donde aparece el prompt >>>. Se explica qué es una instrucción en Python y se ejecuta el primer print, viendo que no se usa punto y coma al final.",
+      "id": "v02-f1"
+    },
+    {
+      "titulo": "Comentarios y continuación de línea",
+      "inicio_s": 225,
+      "fin_s": 458,
+      "resumen": "Se explica cómo escribir comentarios con el símbolo # y para qué sirven. También se muestra la barra invertida para dividir una instrucción en varias líneas.",
+      "id": "v02-f2"
+    },
+    {
+      "titulo": "Indentación y bloques de código",
+      "inicio_s": 458,
+      "fin_s": 595,
+      "resumen": "Se introduce el concepto de indentación o sangría, que agrupa líneas dentro de un bloque. IDLE autoindenta después de los dos puntos, como en un bucle for.",
+      "id": "v02-f3"
+    },
+    {
+      "titulo": "Instalar y configurar Sublime Text 3",
+      "inicio_s": 595,
+      "fin_s": 819,
+      "resumen": "Se descarga e instala Sublime Text 3 y se configura con Package Control y SublimeREPL para ejecutar Python. Se muestra que programar en Sublime es similar a IDLE, con ayudas como el coloreado y el cierre automático de paréntesis.",
+      "id": "v02-f4"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 4551,
+    "tokens_salida": 13589,
+    "latencia_ms": 46842,
+    "coste_usd": 0.014595,
+    "simulado": false
+  }
+}

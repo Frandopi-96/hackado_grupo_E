@@ -1,0 +1,317 @@
+{
+  "video_id": "v09",
+  "origen": "whisper",
+  "duracion_s": 1268,
+  "segmentos": [
+    {
+      "inicio": 1.3,
+      "fin": 22.7,
+      "texto": "Hola, ¿qué tal? Bienvenidos a todos a otra entrega de este curso de programación en Python en el que nos encontramos viendo cuestiones de sintaxis básica del lenguaje. Hemos visto en los vídeos anteriores las listas y las tuplas, dos estructuras de datos muy importantes y en este vídeo pues vamos a abordar otra estructura de datos más, igual de importante, que es el diccionario."
+    },
+    {
+      "inicio": 23.5,
+      "fin": 42.4,
+      "texto": "Antes de comenzar con los diccionarios, sí que me gustaría hacer una puntualización o una corrección de algo que os comenté de las tuplas. Si recordáis, en el vídeo anterior, cuando estuve hablando de las características que tenían las tuplas, una de ellas es que no permiten las búsquedas utilizando el método index."
+    },
+    {
+      "inicio": 43.2,
+      "fin": 60.1,
+      "texto": "Bueno, pues muchos de vosotros en los comentarios, bueno, muchos tampoco, algunos de vosotros en los comentarios de los vídeos anteriores me habéis hecho notar que eso no es cierto en las últimas versiones de Python. Y es verdad, ¿no? Es decir, desde la versión 2.6 o 2.7, no recuerdo exactamente,"
+    },
+    {
+      "inicio": 60.1,
+      "fin": 76.3,
+      "texto": "pero vamos, en las últimas versiones de Python sí que se permite el uso del método index para hacer búsquedas. ¿Y cómo se hace? Pues exactamente igual que lo haríamos en una lista. Es decir, si os vais al vídeo donde hablábamos de las listas y veis cómo aplicábamos allí el método index,"
+    },
+    {
+      "inicio": 76.6,
+      "fin": 92.5,
+      "texto": "bueno, pues con la tupla sería exactamente igual. Dicho esto, pues vamos a comenzar ya a hablar de los diccionarios y a ver sus características. Por cierto, ya que he hablado de los comentarios que me hacéis llegar a través de YouTube, en los vídeos que vamos haciendo,"
+    },
+    {
+      "inicio": 93.6,
+      "fin": 124.5,
+      "texto": "muchos de vosotros me hacéis llegar las ansias que tenéis ya por comenzar a crear aplicaciones en Python. Bueno, pues no os preocupéis que llegaremos a ese punto. Lo que ocurre es que a la hora de aprender cualquier lenguaje de programación, los comienzos son muy duros, Porque hay que aprender las herramientas básicas para después poder crear esas aplicaciones, algoritmos, operadores, estructura de datos, en definitiva lo que es la sintaxis. Y aprender la sintaxis de un lenguaje de programación no suele ser divertido. Lo divertido suele ser crear aplicaciones, pero hay que seguir un proceso."
+    },
+    {
+      "inicio": 124.5,
+      "fin": 149.1,
+      "texto": "Y también, pues algunos de vosotros muchas veces me decís que no os basta con que saque uno o dos vídeos de Python a la semana y que necesitáis que vaya más rápido. Pues lo siento muchísimo, pero hay una cosa que no se puede estirar y es el tiempo. Se puede optimizar, pero no estirar. El tiempo es el que es y yo no tengo mucho. Así que os vais a tener que conformar con la frecuencia que voy teniendo ahora mismo."
+    },
+    {
+      "inicio": 149.1,
+      "fin": 164.5,
+      "texto": "Dicho todo esto, ¿qué podemos decir de los diccionarios en Python? Bueno, pues los diccionarios son unas estructuras de dato parecidas a las listas y a las tuplas que hemos visto en vídeos anteriores, pero con una característica especial diferenciadora, que los diferencia de estas, ¿no?"
+    },
+    {
+      "inicio": 164.5,
+      "fin": 191.3,
+      "texto": "Y es que a la hora de almacenar los datos dentro de un diccionario se hacen con una asociación de tipo clave valor. Aquellos que no tenéis conocimientos en otros lenguajes de programación, esto que acabo de decir os deja exactamente igual, pero los que sí tenéis conocimientos en otros lenguajes como por ejemplo PHP o Java, en cuanto yo menciono el término clave valor, vosotros sabéis exactamente a qué me estoy refiriendo."
+    },
+    {
+      "inicio": 191.3,
+      "fin": 217.0,
+      "texto": "Por ejemplo, haciendo una similitud con PHP, es lo mismo, o algo muy parecido, un diccionario a una raya asociativo en PHP. Son estructuras gemelas, por decirlo de alguna forma, o muy parecidas al menos, ¿no? Y si hablamos de Java, pues un diccionario sería algo muy parecido a lo que en Java es una Hashtable, ¿no? Es decir, almacenar datos con una asociación o con un formato de clave valor."
+    },
+    {
+      "inicio": 217.0,
+      "fin": 246.8,
+      "texto": "Para aquellos que no tenéis conocimientos, esto significa que a cada valor que nosotros almacenamos en un diccionario se le asigna una clave única. El tipo de dato o el tipo de valor que puede almacenar un diccionario en su interior, pues es cualquiera, es decir, nos permite almacenar enteros cadenas de texto decimales, pero incluso en un diccionario, como veremos ahora después, podemos almacenar listas, podemos almacenar tuplas e incluso podemos almacenar otro diccionario, es decir, un diccionario dentro de otro diccionario."
+    },
+    {
+      "inicio": 246.8,
+      "fin": 270.4,
+      "texto": "Esto sería como rizar el rizo, pero por poder se puede hacer. Y también una característica que hay que mencionar es que el orden con el que se almacenan los valores o los datos dentro de un diccionario da exactamente igual. Ya que, bueno, pues a cada valor se le asigna una clave única, pues qué más da que ese valor lo hayamos almacenado en primer lugar, por en medio o en último lugar. Da exactamente igual."
+    },
+    {
+      "inicio": 270.4,
+      "fin": 288.8,
+      "texto": "Bien, pues vamos a ver cómo se traduce todo esto a código Vamos a ver cuál es la sintaxis en Python de un diccionario Una vez que hemos abierto nuestro sublime test Lo primero que voy a hacer va a ser crear un nuevo archivo Y guardarlo con el nombre, por ejemplo, de práctica"
+    },
+    {
+      "inicio": 288.8,
+      "fin": 305.4,
+      "texto": "Diccionario.pi Y ahora, bueno, pues vámonos a ello Sintaxis de un diccionario Un nombre que le quieres dar al diccionario, puede ser el que tú quieras, siguiendo las reglas que hemos mencionado para variables, listas y tuplas."
+    },
+    {
+      "inicio": 305.4,
+      "fin": 320.0,
+      "texto": "Pues yo voy a llamar a este, por ejemplo, mi diccionario. Igual, y abrimos llave. Si las listas iban entre paréntesis, las tuplas entre corcetes, esto va entre llaves. Y ahora, pues dentro de las llaves, tenemos que comenzar con la estructura de clave valor."
+    },
+    {
+      "inicio": 320.7,
+      "fin": 335.6,
+      "texto": "La clave que le vas a asignar a cada valor puede ser cualquier tipo. Puede ser un texto, puede ser un valor numérico, puede ser incluso, como veremos después, una tupla. Yo en este caso, en este primer diccionario, mis claves van a ser de tipo texto, luego entonces tendrán que ir entre comilladas."
+    },
+    {
+      "inicio": 335.9,
+      "fin": 361.2,
+      "texto": "Imaginaos que queremos crear un diccionario que almacene países y capitales. Pues es un ejemplo clásico para utilizar un diccionario, ya que a cada país, clave, le podemos asignar un valor, que sería la capital. Y sería, por ejemplo, de la siguiente forma. Alemania, dos puntos, y el valor, como también va a ser de tipo texto, también tendrá que ir entrecomillado, y en este caso, pues, sería Berlín."
+    },
+    {
+      "inicio": 361.4,
+      "fin": 376.4,
+      "texto": "Pero claro, bien entrecomillado, ¿no? Y aquí tenemos la primera pareja clave valor de este diccionario. Coma, siguiente pareja, pues, otro país, Francia, y otra capital, París."
+    },
+    {
+      "inicio": 382.1,
+      "fin": 398.3,
+      "texto": "Siguiente pareja, pues, vamos a poner algún país más, ¿no? Reino Unido, dos puntos, Londres. Otra más, voy a poner la mía, que no falte. España, dos puntos, Madrid."
+    },
+    {
+      "inicio": 399.1,
+      "fin": 424.5,
+      "texto": "Y lo vamos a dejar aquí. Bueno, pues, esta es la sintaxis de un diccionario. Acabamos de crear nuestro primer diccionario. Una vez que hemos creado el diccionario, ¿cómo acceder a un elemento concreto de ese diccionario? Bueno, pues tenemos que preguntarle por la clave. Accediendo a la clave obtendremos el valor, que es de lo que se trata. En este caso en concreto, si yo quiero ver, por ejemplo, cuál es la capital de Francia, pues lo que haría sería lo siguiente."
+    },
+    {
+      "inicio": 424.5,
+      "fin": 442.2,
+      "texto": "Vamos a poner un print para que lo imprima y aquí pues sería nombre del diccionario, corchete y la clave. Y en este caso la clave pues es Francia. Guardamos cambios, ejecutamos, control S, control B y aquí pues tengo un error de sintaxis."
+    },
+    {
+      "inicio": 442.2,
+      "fin": 460.6,
+      "texto": "Error de sintaxis porque aquí me he equivocado y he puesto una coma, ¿no? Esto es otra pareja más, es decir, Francia, dos puntos París. Bueno, pues perdonadme, guardo, ejecuto y aquí podemos ver ya como efectivamente me está devolviendo cuál es el valor asignado a esta clave, ¿no? A Francia."
+    },
+    {
+      "inicio": 460.6,
+      "fin": 478.1,
+      "texto": "Si le preguntamos por otro, pues por ejemplo España, guardo ejecuto, pues me da automáticamente su capital y así con el resto. Si lo que queremos es imprimir o acceder a un diccionario entero, pues lo que tenemos que hacer simplemente es poner el nombre del diccionario."
+    },
+    {
+      "inicio": 478.1,
+      "fin": 495.0,
+      "texto": "Es decir, print mi diccionario. Guardamos, ejecutamos y aquí podéis observar cómo me imprime todo el diccionario. Y así de sencillo es. No tiene mayor misterio. Y a partir de aquí se pueden hacer muchísimas operaciones con un diccionario."
+    },
+    {
+      "inicio": 495.0,
+      "fin": 515.6,
+      "texto": "Por ejemplo, ¿cómo agregar más elementos a un diccionario ya construido? Bueno, pues por ejemplo, me voy a situar antes de imprimirlo, después de haberlo declarado y vamos a agregar un elemento más. Sería muy sencillo, lo que hay que hacer para agregar un elemento es poner el nombre del diccionario, a continuación la clave que le vamos a asignar a este nuevo valor,"
+    },
+    {
+      "inicio": 515.6,
+      "fin": 535.7,
+      "texto": "pues, por ejemplo, como estamos trabajando con países y capitales, pues voy a crear una clave que va a corresponder a Italia y aquí signo igual, y en este caso entre comillas, porque es un texto, el valor que va a tener, ¿no? Entonces, no os asustéis por lo que voy a poner, porque voy a poner Lisboa, y ya sé que la capital de Italia, pues no es Lisboa,"
+    },
+    {
+      "inicio": 536.2,
+      "fin": 552.0,
+      "texto": "pero he cometido este error a propósito. De momento, si nosotros guardamos y ejecutamos, pues lo que imprime ahora, al leer la instrucción de imprimir el diccionario, pues es un diccionario con un elemento más. Si os dais cuenta, pues tenemos ahí el nuevo elemento añadido, Italia, Lisboa."
+    },
+    {
+      "inicio": 552.5,
+      "fin": 572.1,
+      "texto": "Pero este nuevo elemento que hemos añadido de esta forma tan sencilla, pues es erróneo. ¿Cómo podemos modificar un valor que hemos asignado a una clave si este es erróneo? O si no es erróneo, simplemente lo queremos modificar por el motivo que sea. En definitiva, ¿cómo puedo decirle a nuestro diccionario que el valor para la clave Italia no es Lisboa, sino Roma?"
+    },
+    {
+      "inicio": 572.3,
+      "fin": 597.1,
+      "texto": "Bueno, pues lo haríamos de la siguiente forma. Mira, en esta ocasión voy a hacer que imprima el diccionario dos veces, antes de corregirlo y después, ¿no? Entonces me sitúo a continuación del print y ahora pues para asignar un valor nuevo a una clave lo único que hay que hacer es sobreescribirla, es decir, mi diccionario, nuevamente la clave Italia, es decir, exactamente la misma clave y el nuevo valor que le damos a esta clave, que en este caso será Roma."
+    },
+    {
+      "inicio": 597.1,
+      "fin": 613.5,
+      "texto": "Y ahora pues vamos a hacer que nos imprima el nuevo diccionario. Bien, en los diccionarios de Python cuando hacemos esto, es decir, cuando nosotros asignamos varios valores a una misma clave, esos valores se van sobreescribiendo."
+    },
+    {
+      "inicio": 613.7,
+      "fin": 633.6,
+      "texto": "Lo que no va a ocurrir nunca es que dentro de un diccionario haya dos claves iguales. Eso no puede ocurrir. Lo que hace es sobreescribir. Si nosotros guardamos y ejecutamos, cuando llega el primer print todavía no hemos hecho la nueva asignación, no hemos corregido eso, con lo cual imprime el diccionario con el valor erróneo."
+    },
+    {
+      "inicio": 634.1,
+      "fin": 664.0,
+      "texto": "A continuación el flujo de ejecución del programa leería la siguiente línea, estamos asignando un nuevo valor a la clave y después imprimimos nuevamente el diccionario. Y ahí ya, como podéis ver en la segunda impresión, sí que tenemos el valor corregido. ¿Cómo eliminamos elementos? Hemos visto cómo agregar, hemos visto cómo corregir o cómo reasignar, ¿no? Vamos a ver ahora cómo eliminar un elemento. Imagina que queremos eliminar de nuestro diccionario Reino Unido Londres. ¿Cómo haríamos eso?"
+    },
+    {
+      "inicio": 664.0,
+      "fin": 697.5,
+      "texto": "Bueno, pues me voy a situar a continuación de la impresión anterior y lo único que hay que hacer es utilizar el método del. Del, a continuación, nombre del diccionario y a continuación la clave cuyo valor quieres eliminar. En este caso se eliminaría la pareja, clave valor, ¿no? Entonces lo único que hay que hacer es escribir Reino Unido y ahora, bueno, pues vamos a imprimir el diccionario otra vez para ver cómo ha quedado, guardo, ejecuto y bueno, pues aquí lo tenemos."
+    },
+    {
+      "inicio": 697.5,
+      "fin": 717.0,
+      "texto": "Si os dais cuenta, la última impresión que hemos hecho del diccionario no trae ya, pues, el elemento Reino Unido Londres. Visto, yo creo que es sencillo, ¿no? Agregar, modificar, eliminar. Visto todo esto, pues vamos a ver cómo sería un diccionario en el cual, pues, hay una mezcla en cuanto a tipos."
+    },
+    {
+      "inicio": 717.1,
+      "fin": 738.6,
+      "texto": "Porque si os dais cuenta, este diccionario que hemos creado, pues, todos son strings, tanto las claves como los valores. Pero esto se puede alternar, no tiene por qué ser así, ¿no? De tal forma que yo puedo crear un diccionario en el cual, pues, el primer elemento sean, pues, dos strings, pero a continuación yo puedo crear una clave numérica, por ejemplo, 23, dos puntos, con un valor que puede ser un string, ¿no?"
+    },
+    {
+      "inicio": 738.6,
+      "fin": 755.9,
+      "texto": "Como por ejemplo Jordan, el mejor jugador de baloncesto de todos los tiempos, ¿no? Y luego al revés también, yo puedo crear una clave que va a ser de tipo texto, mosqueteros, y a continuación dos puntos y el valor que le quiero dar a esa clave, que sería un valor numérico."
+    },
+    {
+      "inicio": 755.9,
+      "fin": 776.5,
+      "texto": "Y todas las combinaciones en este sentido que se os puedan ocurrir. Si yo le digo ahora esto que lo imprima, es decir, que imprima el diccionario, guardo, ejecuto, bueno, pues aquí podéis ver ese diccionario. Otra cosa que se puede hacer es utilizar una tupla para asignar las claves a cada uno de los valores"
+    },
+    {
+      "inicio": 776.5,
+      "fin": 791.6,
+      "texto": "Es algo que comenté en el vídeo de las tuplas y vamos a ver ahora cómo sería Yo puedo por ejemplo hacer lo siguiente, vamos a borrar todo esto y declaro una tupla Me creo una tupla, la cual voy a llamar por ejemplo mi tupla, por llamarlo de alguna forma"
+    },
+    {
+      "inicio": 791.6,
+      "fin": 820.4,
+      "texto": "Igual, abrimos corchete y aquí pues una serie de valores de texto, ¿no? España, Francia, Reino Unido, Alemania. Por las comillas, me faltan unas comillas aquí en Francia y bueno, pues ya tenemos aquí una tupla."
+    },
+    {
+      "inicio": 820.4,
+      "fin": 836.1,
+      "texto": "Ahora declaro un diccionario Mi diccionario, exactamente igual, ¿no? Y aquí, pues, si queremos que este diccionario tome a la tupla Para asignar las claves a cada uno de los valores Lo único que hay que hacer, pues es lo siguiente Mi tupla de cero"
+    },
+    {
+      "inicio": 836.1,
+      "fin": 869.9,
+      "texto": "Si os acordáis en el vídeo anterior explicamos cómo acceder a los elementos de una tupla, ¿no? Dos puntos, Madrid Y así con el resto de elementos, ¿no? Es decir, mi tupla de uno Bueno, pues en este caso dos puntos sería París. Mi tupla de uno, dos, perdón. Dos puntos, Londres. Y mi tupla de tres para terminar. Pues en este caso Berlín."
+    },
+    {
+      "inicio": 869.9,
+      "fin": 888.4,
+      "texto": "Bueno pues si le decimos que imprima este diccionario pues es algo muy parecido a lo que hemos hecho antes pero en este caso utilizando la tupla guardo ejecuto y aquí podéis ver como tengo pues el diccionario con su clave valor, clave valor."
+    },
+    {
+      "inicio": 888.4,
+      "fin": 913.3,
+      "texto": "Y en el caso de que quieras acceder a un elemento en concreto, pues aquí hay varias posibilidades, puedes decirle print mi diccionario, imagínate que quiero acceder al valor de Francia, pues podemos decirle mi diccionario de mi tupla 1 o también puedo decirle mi diccionario de Francia, en este caso lo va a coger exactamente igual, guardo ejecuto y fíjate como me da el valor asignado a esa clave."
+    },
+    {
+      "inicio": 913.3,
+      "fin": 928.8,
+      "texto": "¿Cómo haríamos para que un diccionario almacene una tupla? Ya no se trata de utilizar una tupla para asignar las claves a los valores, que es lo que acabamos de hacer, sino de que un diccionario almacene en su interior, junto con otros valores, una tupla entera de valores."
+    },
+    {
+      "inicio": 928.8,
+      "fin": 961.5,
+      "texto": "¿Cómo sería eso? Bueno, pues fácil, declaramos el diccionario, mi diccionario, igual, abrimos llave y aquí pues podemos escribir una serie de valores, por ejemplo 23, Jordan, por ejemplo aquí nombre, Michael, por ejemplo aquí equipo, Chicago y ahora pues por ejemplo aquí creo una clave de tipo string"
+    },
+    {
+      "inicio": 961.5,
+      "fin": 977.8,
+      "texto": "que va a ser anillos. Imagínate que yo quiero asignar a esta clave anillos no un único valor, sino un grupo de valores, que van a ser los años en los que este personaje ganó anillos de la NBA, el campeonato de la NBA, por ejemplo."
+    },
+    {
+      "inicio": 977.8,
+      "fin": 1008.3,
+      "texto": "Hay varios años, lo ganó en el 91, en el 92, etc. Bueno, pues sería el momento ideal para crear una tupla. Y lo podemos hacer de la siguiente forma. Anillos, dos puntos, abriríamos corchete y aquí pondríamos 1991,1990,1992,1993,1996,97,98."
+    },
+    {
+      "inicio": 1008.3,
+      "fin": 1026.2,
+      "texto": "Soy un gran aficionado al baloncesto y por eso lo sé de memoria. Guardo cambios, actualizo y como no lo imprima, pues mal vamos. Entonces aquí vamos a decirle por ejemplo print de mi diccionario enterito, guardo, actualizo y aquí tenemos el diccionario entero."
+    },
+    {
+      "inicio": 1026.2,
+      "fin": 1043.3,
+      "texto": "Pero en el caso de que quisiéramos acceder a alguno de los valores, por ejemplo, si yo quiero saber cuál es el equipo en el que jugó Jordan, pues tengo que acceder a esta pareja de clave valor, evidentemente. Luego entonces sería mi diccionario de equipo. Guardo actualizo y me lo dice enseguida, ¿no?"
+    },
+    {
+      "inicio": 1043.3,
+      "fin": 1059.1,
+      "texto": "Y en el caso de que yo quiera acceder a los anillos que ha ganado este jugador, pues en ese caso le diría mi diccionario de anillos, que es la clave a la cual hemos asignado una tupla. Entonces guardo, actualizo y enseguida me va a devolver esa tupla de valores."
+    },
+    {
+      "inicio": 1059.1,
+      "fin": 1079.2,
+      "texto": "Y ya pues rizando el rizo lo que podemos hacer es guardar un diccionario dentro de otro diccionario. Podemos convertir, pues por ejemplo, este dato de los anillos que ha ganado en un diccionario y eso sería por ejemplo de la siguiente forma. anillos, dos puntos, aquí abriríamos una llave, porque se trata de un diccionario dentro de otro"
+    },
+    {
+      "inicio": 1079.2,
+      "fin": 1095.2,
+      "texto": "diccionario, y aquí pues podríamos poner, por ejemplo, temporadas, entre comillas, es un valor de texto, temporadas, cerraríamos las comillas, dos puntos y esta tupla. Después de la tupla cerraríamos"
+    },
+    {
+      "inicio": 1095.2,
+      "fin": 1112.2,
+      "texto": "aquí el diccionario y cerraríamos el diccionario principal, espero no haberme equivocado, ¿no? Esta sería la llave del diccionario principal, que se cierra al final del todo, y luego dentro tenemos un sub-dicionario, por llamarlo de alguna forma, ¿no? Cuya llave de apertura es la que estoy señalando ahora en pantalla y la de cierre es esta."
+    },
+    {
+      "inicio": 1112.9,
+      "fin": 1130.2,
+      "texto": "Y aquí pues tenemos una tupla, ¿no? Guardada. Pues esto es quizás lo más complejo, lo más enrevesado que se puede llegar a hacer. Guardamos cambios, actualizamos, y al decirle que me dé los anillos, pues me da el diccionario entero. ¿no? Temporadas, tal, tal, tal, tal. Y si le decimos que nos imprima el diccionario entero,"
+    },
+    {
+      "inicio": 1130.4,
+      "fin": 1147.0,
+      "texto": "pues guardamos cambios, actualizamos y aquí tenemos el diccionario entero. Esto último que hemos hecho es un diccionario dentro de otro diccionario y el diccionario interno a su vez tiene dentro una tupla. Tampoco habría por qué haberlo complicado tanto, ¿no? Pero bueno, para que veáis todo lo que"
+    },
+    {
+      "inicio": 1147.0,
+      "fin": 1164.7,
+      "texto": "se puede llegar a hacer. Y para terminar este vídeo, pues unos cuantos métodos interesantes que se pueden utilizar con un diccionario y que seguramente en el futuro a la hora de programar los necesitaremos, pues es el método keys que nos devuelve las claves de un diccionario, el método values que nos devuelve los valores y el método length que nos devuelve la longitud."
+    },
+    {
+      "inicio": 1164.9,
+      "fin": 1184.0,
+      "texto": "Por ejemplo, si yo le digo aquí a esto que tenemos ahora mismo print mi diccionario punto keys, guardamos, ejecutamos, bueno pues fíjate como aquí el primer print que se"
+    },
+    {
+      "inicio": 1184.0,
+      "fin": 1205.9,
+      "texto": "encuentra es el del método keys, me dice did keys 23, nombre, equipo y anillos. Es decir, me está dando todas las claves que pertenecen a este diccionario. Si después de esta instrucción le decimos que imprima los valores, es decir, print mi diccionario punto values, guardo, ejecuto, o es el primer print,"
+    },
+    {
+      "inicio": 1205.9,
+      "fin": 1221.7,
+      "texto": "imprime las claves. El segundo print me imprime los valores de las claves. DitValues, Jordan, Michael, Chicago y el diccionario, que sería el valor de la clave anillos. Y luego tenemos la última instrucción que es el diccionario que imprime el diccionario entero."
+    },
+    {
+      "inicio": 1222.1,
+      "fin": 1247.6,
+      "texto": "Último método, pues la longitud del diccionario. Si le decimos por ejemplo print len de mi diccionario, guardo, ejecuto, Pues fíjate como me dice que este diccionario tiene 4 valores. Y es así, ¿no? Porque 23 Jordan sería un valor, una pareja clave valor, 2, nombre Michael, 3, equipo Chicago, 4, anillos y su diccionario."
+    },
+    {
+      "inicio": 1248.8,
+      "fin": 1266.3,
+      "texto": "Bueno, pues yo creo que con esto seguramente me deje en el tintero algún método más que pueda tener el diccionario, pero yo creo que con esto tenemos las herramientas necesarias para poder trabajar con ellos. Así que vamos a dejar este vídeo en el punto en el que nos encontramos Y os digo lo de siempre Os invito a que permanezcáis atentos a la próxima entrega"
+    },
+    {
+      "inicio": 1266.3,
+      "fin": 1268.1,
+      "texto": "Hasta entonces, que os vaya bien"
+    }
+  ]
+}
