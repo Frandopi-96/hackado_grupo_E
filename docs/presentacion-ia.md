@@ -11,7 +11,7 @@ Contenido para las diapositivas de IA de la presentación final (entregable 3). 
 **Método:**
 
 - Las instrucciones de cada agente están en `agentes/*.md`, y el backend las lee de ahí: lo que documentamos es exactamente lo que ejecuta el modelo.
-- 144 tests automáticos de la IA, sin coste (modo simulado), y 162 en Docker junto al resto del backend, con PostgreSQL.
+- 145 tests automáticos de la IA, sin coste (modo simulado), y 163 en Docker junto al resto del backend, con PostgreSQL.
 - Una evaluación con la IA real que comprueba los criterios de aceptación de las historias de usuario, más casos difíciles: datos personales, manipulación y preguntas fuera de tema.
 - Cada cambio de prompt o de modelo se vuelve a evaluar y se compara (`evals/comparativa.md`).
 
@@ -26,8 +26,8 @@ El Analizador hace tres llamadas (fichas por lote, resumen del grupo y contenido
 | Una vez por vídeo | Transcriptor | Whisper large-v3 |
 | Una vez por vídeo | Recortador: dónde se pausa el vídeo y el resumen de cada fragmento (las preguntas, las tarjetas y los retos los escribe el creador del curso) | DeepSeek V4 Flash (razona) |
 | Al registrarse | Selector de itinerario | DeepSeek V4 Flash (sin razonar, 1,3 s) |
-| «Tengo una duda» | Profesor sobre el fragmento que estás viendo | DeepSeek V4 Flash (sin razonar, 1,1 s) |
-| Mini reto | Examinador por criterios | DeepSeek V4 Flash (razona poco, 2,4 s) |
+| «Tengo una duda» | Profesor sobre el fragmento que estás viendo | DeepSeek V4 Flash (sin razonar, 0,9 s) |
+| Mini reto | Examinador por criterios | DeepSeek V4 Flash (razona poco, 2,0 s) |
 | Cada semana | Analizador: fichas para los 6 tutores y qué partes del curso cuestan más | DeepSeek V4 Flash (razona) |
 
 **La IA redacta y valora; el código decide y calcula.** La nota la calcula el código a partir de los criterios, así que «ponme un 10» no sirve de nada. Las alertas rojas salen de reglas fijas y el reparto por días es aritmética. Todas las salidas de la IA se validan y siempre hay un plan B sin IA.
@@ -47,7 +47,7 @@ El Analizador hace tres llamadas (fichas por lote, resumen del grupo y contenido
 **Proveedor europeo:**
 
 - **Scaleway (París):** DeepSeek V4 Flash, un modelo abierto que ejecuta Scaleway. Los textos no salen de la UE ni llegan a DeepSeek.
-- **Por qué DeepSeek V4 Flash:** 26/26 en nuestra evaluación, la misma nota que V4.1 Flash por un tercio menos, y todas las respuestas al alumno por debajo de 4 s. El modelo de cada agente se cambia con una variable.
+- **Por qué DeepSeek V4 Flash:** 28/28 en nuestra evaluación con la IA real. En la comparación empató con V4.1 Flash, que cuesta un 50 % más, y todas las respuestas al alumno llegan por debajo de 3 s. El modelo de cada agente se cambia con una variable.
 
 **Coste:** se mide con los tokens reales de cada llamada.
 

@@ -15,7 +15,7 @@ plazo_s: 8              # segundos, reintentos incluidos
 | **Entrada** | De las 5 preguntas del formulario, solo **nivel, intereses y objetivo**, en texto (SPEC §6). La disponibilidad y si viene por su empresa se quedan en el código. Además, **solo los vídeos de su curso**, cada uno con su resumen. |
 | **Salida** | JSON: un mensaje de bienvenida, un motivo por módulo y la lista de vídeos opcionales con su motivo. Todo lo demás es recomendado. |
 | **Datos personales** | Ninguno. El formulario solo admite opciones cerradas de `datos/formulario.json` (el código rechaza cualquier otra cosa): ni texto libre, ni nombre, ni ID, ni edad. |
-| **Coste** | ~1.820 tokens de entrada y ~280 de salida (medido): unos 0,001 € por alumno y curso (las respuestas iguales salen de la caché). |
+| **Coste** | ~2.190 tokens de entrada y ~290 de salida (medido): unos 0,0011 € por perfil (las respuestas iguales salen de la caché). |
 
 ## Pensado para escalar
 

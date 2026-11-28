@@ -438,3 +438,12 @@ def test_el_informe_del_tutor_no_se_paga_dos_veces_el_mismo_dia(api_con_sesion, 
     for url in ("/api/ia/tutor/informe", "/api/ia/tutor/informe", "/api/ia/tutor/informe?regenerar=true"):
         assert api_con_sesion.get(url, headers=TUTOR).status_code == 200
     assert len(llamadas) == 2
+
+
+async def test_el_plan_b_del_examinador_tiene_la_misma_forma(monkeypatch):
+    """Visto en la evaluación real: con el plan B faltaban nota y aprobado y el cliente fallaba."""
+    async def falla(*a, **k):
+        raise cliente.ErrorIA("sin respuesta")
+    monkeypatch.setattr(cliente, "completar_json", falla)
+    r = await examinador.corregir(examinador.PeticionExaminador(alumno_id="pb", video_id="v01", respuesta="Se ejecuta línea a línea."))
+    assert r["ok"] is False and r["nota"] is None and r["aprobado"] is False and r["criterios"] == []

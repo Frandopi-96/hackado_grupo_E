@@ -15,7 +15,7 @@ plazo_s: 180            # segundos, reintentos incluidos
 | **Entrada** | Lote de hasta 8 alumnos con alias temporales (A1, A2…) y **toda su actividad de aprendizaje de la semana**: perfil inicial (nivel y objetivo), progreso, actividad (días, sesiones, minutos, saltos, tests previos), resultados (aciertos y fallos por concepto, mini retos con los criterios no cumplidos, tarjetas 4G), **todas sus dudas** (hasta 30, con concepto, tipo, vídeo y lo que respondió el Profesor) y la alerta ya calculada. |
 | **Salida** | JSON con una ficha por alias, conceptos problemáticos y un resumen del grupo. |
 | **Datos personales** | Ninguno. Ni nombre, ni email, ni edad, ni siquiera el UUID: cada informe usa alias nuevos y la tabla alias → alumno solo existe en el backend durante la petición. Todo texto libre (dudas y respuestas del Profesor) pasa por el filtro local, y las fechas se convierten en «hace N días». Ver todo lo enviado: campo `enviado_ia` de la respuesta. |
-| **Coste** | En la evaluación, un lote de 3 alumnos usó ~1.880 tokens de entrada y ~2.900 de salida, razonamiento incluido (medido): unos 0,003 € por lote, ≈ 0,001 € por alumno y semana. |
+| **Coste** | En la evaluación, un lote de 3 alumnos usó ~1.880 tokens de entrada y ~2.400 de salida, razonamiento incluido (medido): unos 0,0027 € por lote, ≈ 0,0009 € por alumno y semana. |
 
 ## Quién decide qué
 

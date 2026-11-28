@@ -11,7 +11,7 @@ Tiene que llenar la caché de la aplicación, así que se ejecuta dentro de Dock
     docker compose exec -e IA_MODO=simulado backend python /ia/scripts/precalcular_itinerarios.py  # gratis
     docker compose exec backend python /ia/scripts/precalcular_itinerarios.py --tope-eur 0.20
 
-Coste estimado con DeepSeek V4 Flash: ~0,001 € por perfil (≈ 0,14 € los 135). Los perfiles
+Coste estimado con DeepSeek V4 Flash: ~0,0011 € por perfil (≈ 0,15 € los 135). Los perfiles
 ya en caché no se vuelven a pagar.
 """
 

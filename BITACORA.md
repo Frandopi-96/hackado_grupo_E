@@ -101,7 +101,8 @@
     - El Analizador dice además cada semana qué partes de los vídeos cuestan más.
     - Probó los agentes con la IA real (0,016 €) y corrigió cuatro fallos: el filtro tapaba «Ejemplo» como si fuera un nombre, el Examinador veía un error de sintaxis que no existía, el Profesor enseñaba código de un tema aún no visto y había un bloqueo con muchas peticiones a la vez.
     - Pidió una revisión independiente y corrigió lo que encontró: datos de menores que se escapaban del filtro (`@usuario`, «quince años»), el nombre del propio alumno, la caducidad de la caché y el informe del tutor, que se pagaba en cada recarga.
-    - Probó la aplicación completa con `docker compose up`: los 162 tests pasan dentro de Docker, con PostgreSQL.
+    - Repitió la evaluación con la IA real tras los cambios: 28/28. La primera pasada destapó que el plan B del Examinador devolvía una respuesta incompleta y que el Profesor aún escribía código de un tema no visto; los dos están corregidos. Gasto: 0,035 €.
+    - Probó la aplicación completa con `docker compose up`: los 163 tests pasan dentro de Docker, con PostgreSQL.
 
 ### Pendiente
 

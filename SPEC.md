@@ -186,7 +186,7 @@ El catálogo se carga a mano mediante `catalogo.json`, sin panel de administraci
 
 ## 9\. Coste
 
-Precios de pago por uso de Scaleway (región París), en euros, consultados el 27 de noviembre de 2026: DeepSeek V4 Flash cuesta 0,40 € por millón de tokens de entrada (0,08 € si están en caché) y 0,80 € por millón de salida; Whisper large-v3, 0,003 € por minuto de audio. Los tokens por llamada son los medidos con la IA real: los agentes del alumno en la evaluación (`evals/resultados-deepseek-v4-flash-0731.md`) y el Recortador al procesar los 12 vídeos del prototipo.
+Precios de pago por uso de Scaleway (región París), en euros, consultados el 27 de noviembre de 2026: DeepSeek V4 Flash cuesta 0,40 € por millón de tokens de entrada (0,08 € si están en caché) y 0,80 € por millón de salida; Whisper large-v3, 0,003 € por minuto de audio. Los tokens por llamada son los medidos con la IA real en la evaluación del 28/11 (`evals/resultados-deepseek-v4-flash-0731.md`, 28/28 superadas) y, para el Recortador, al procesar los 12 vídeos del prototipo. Es la única fuente de estas cifras: los demás documentos remiten aquí.
 
 ### Coste único (procesar el catálogo)
 
@@ -194,17 +194,17 @@ Precios de pago por uso de Scaleway (región París), en euros, consultados el 2
 | :---- | :---- | :---- |
 | Transcriptor (Whisper large-v3, 0,003 €/min) | 280 vídeos sin transcripción (70 % de 400\) × 15 min \= 4.200 min | 12,60 € |
 | Recortador (DeepSeek V4 Flash, razonamiento alto) | 400 vídeos × menos de 0,015 € (con preguntas y tarjetas costó 0,015 € por vídeo en el prototipo; solo con cortes y resúmenes la salida es más corta, pendiente de medir) | < 6 € |
-| Itinerarios precalculados (Selector) | 135 perfiles × ~0,001 €, por versión del curso | ≈ 0,14 € |
+| Itinerarios precalculados (Selector) | 135 perfiles × ~0,0011 €, por versión del curso | ≈ 0,15 € |
 | **Total** |  | **< 18,75 €, una sola vez** |
 
 ### Coste mensual por alumno (peor caso: todos agotan su cupo)
 
 | Agente | Modelo | Uso al mes | Tokens por llamada (entrada / salida) | Por alumno | 1.200 alumnos |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| Selector de cursos | DeepSeek V4 Flash | Precalculado (coste único). En vivo solo de respaldo | 1.820 / 280 | 0 € | 0 € |
-| Profesor particular | DeepSeek V4 Flash | 100 dudas | 2.350 / 150 | 0,106 € | 127 € |
-| Examinador | DeepSeek V4 Flash | 50 mini retos | 1.460 / 630 | 0,054 € | 65 € |
-| Analizador de datos | DeepSeek V4 Flash | 4 informes (1 por semana), en lotes de varios alumnos, + 1 resumen del grupo y 1 análisis del contenido por informe | ≈ 630 / 970 por alumno | 0,0041 € | 4,93 € |
+| Selector de cursos | DeepSeek V4 Flash | Precalculado (coste único). En vivo solo de respaldo | 2.190 / 290 | 0 € | 0 € |
+| Profesor particular | DeepSeek V4 Flash | 100 dudas | 2.550 / 145 | 0,114 € | 136 € |
+| Examinador | DeepSeek V4 Flash | 50 mini retos | 1.220 / 565 | 0,047 € | 56 € |
+| Analizador de datos | DeepSeek V4 Flash | 4 informes (1 por semana), en lotes de varios alumnos, + 1 resumen del grupo y 1 análisis del contenido por informe | ≈ 630 / 800 por alumno | 0,0036 € | 4,30 € |
 | **Total** |  |  |  | **≈ 0,16 €** | **≈ 197 €/mes** |
 
 Con un uso típico (30 dudas y 15 mini retos al mes), el coste baja a unos **0,05 € por alumno y mes**. Con DeepSeek V4.1 Flash, que sacó la misma nota en la evaluación, serían 0,25 € y 294 €/mes: por eso usamos V4 Flash (`docs/decisiones.md`, punto 2).

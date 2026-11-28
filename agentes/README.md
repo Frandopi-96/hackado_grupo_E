@@ -22,7 +22,7 @@ Un único proveedor, **Scaleway Generative APIs** (París, UE), y un único mode
 | (vacío) | Scaleway con DeepSeek V4 Flash y Whisper large-v3 | **Por defecto.** Servidores en la UE, coste medido por token. Si no hay clave, se usa `simulado`. |
 | `simulado` | Respuestas de relleno marcadas `[SIMULADO]` | Tests y desarrollo del frontend sin gastar. |
 
-Por qué Scaleway y DeepSeek V4 Flash: ver `docs/decisiones.md`, punto 2. En la evaluación con la IA real saca 26/26, igual que DeepSeek V4.1 Flash, y cuesta un tercio menos ([comparativa](../evals/comparativa.md)). El modelo de un agente se puede cambiar sin tocar código con `MODELO_<AGENTE>` (p. ej. `MODELO_PROFESOR=deepseek-v4.1-flash-1017`).
+Por qué Scaleway y DeepSeek V4 Flash: ver `docs/decisiones.md`, punto 2. En la evaluación con la IA real saca 28/28; en la comparación empató con DeepSeek V4.1 Flash, que cuesta un 50 % más ([comparativa](../evals/comparativa.md)). El modelo de un agente se puede cambiar sin tocar código con `MODELO_<AGENTE>` (p. ej. `MODELO_PROFESOR=deepseek-v4.1-flash-1017`).
 
 ## Qué resuelve cada agente
 

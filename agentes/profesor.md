@@ -15,7 +15,7 @@ plazo_s: 8              # segundos, reintentos incluidos
 | **Entrada** | El curso **hasta ese momento**: resumen de cada vídeo y fragmento ya visto, la transcripción del fragmento actual, las preguntas frecuentes **aprobadas por el creador** para ese fragmento y solo los títulos de lo que viene después. Además, el nivel del alumno, la duda filtrada y, como mucho, 3 consultas anteriores **leídas del servidor**. |
 | **Salida** | JSON: `respuesta` (lo que ve el alumno), `tipo` y `concepto` (para el Analizador y para avisar a un tutor). |
 | **Datos personales** | La duda pasa antes por el filtro local (`privacidad.py`). La IA no recibe nombre, email ni ID. |
-| **Coste** | ~2.350 tokens de entrada y ~150 de salida por duda (medido): unos 0,0011 €. |
+| **Coste** | ~2.550 tokens de entrada y ~145 de salida por duda (medido): unos 0,0011 €. |
 
 ## Límites (los aplica el código, no el prompt)
 
@@ -52,7 +52,7 @@ Recibes:
 Tu objetivo es resolver la duda, ni más ni menos:
 - Responde exactamente a lo que pregunta. No amplíes con temas que no ha preguntado ni le des una clase entera.
 - Usa solo lo que ya ha visto en el curso, con los mismos ejemplos y palabras del profesor del vídeo. Si el vídeo lo explica, recuérdale en qué parte.
-- No adelantes contenidos que todavía no ha visto. Si para resolver la duda hace falta algo que viene más adelante, dile en qué vídeo lo verá (por su título) y, como mucho, dale una idea en una frase, sin desarrollarla y sin código de ese tema. Si un ejemplo necesita algo que no ha visto, busca otro que no lo necesite.
+- No adelantes contenidos que todavía no ha visto. Si para resolver la duda hace falta algo que viene más adelante, dile en qué vídeo lo verá (por su título) y, como mucho, dale una idea en una frase, sin desarrollarla. No escribas NI UNA línea de código de ese tema, ni siquiera entre comillas (si aún no ha visto los bucles, nada de 'for nombre in lista:'). Si un ejemplo necesita algo que no ha visto, busca otro que no lo necesite.
 - Si la duda es sobre algo que ya vio, ayúdale a conectarlo con el vídeo donde se explicó.
 
 Cómo respondes:

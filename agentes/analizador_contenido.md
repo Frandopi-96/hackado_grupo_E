@@ -16,7 +16,7 @@ plazo_s: 240           # segundos, reintentos incluidos
 | **Entrada** | Solo datos **agregados por fragmento**, calculados por el código: cuántos responden, porcentaje de fallo, número de dudas y sus conceptos, hasta 5 dudas de ejemplo (ya filtradas) y saltos. Para los mini retos, el porcentaje de alumnos que no cumple cada criterio. Solo van los 10 fragmentos con más señales y que superan un mínimo de datos. |
 | **Salida** | JSON validado (`SalidaContenido` en `backend/app/ia/agentes/analizador.py`): diagnóstico y acción para el creador por fragmento, borradores de FAQ, criterios confusos y un resumen. |
 | **Datos personales** | Ninguno: ni alias, ni ids, ni nada por alumno. Solo números agregados y dudas de ejemplo que ya pasaron el filtro. |
-| **Coste** | Estimado (pendiente de medir): ~6.000 tokens de entrada y ~2.500 de salida por curso y semana, unos 0,005 €. Si no hay datos suficientes, no se llama a la IA. |
+| **Coste** | En la evaluación, con pocos datos, ~1.200 tokens de entrada y ~3.700 de salida (medido): unos 0,0035 € por curso y semana. Con más fragmentos la entrada crece, hasta unos 0,005 €. Si no hay datos suficientes, no se llama a la IA. |
 
 ## Las FAQ son borradores: decide el creador
 

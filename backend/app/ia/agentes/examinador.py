@@ -132,7 +132,7 @@ async def corregir(p: PeticionExaminador) -> dict:
 
     usados = almacen.reservar_cupo(p.alumno_id, "examinador", limite)
     if usados is None:
-        return {"ok": False, "motivo": "sin_cupo",
+        return {"ok": False, "motivo": "sin_cupo", "nota": None, "aprobado": False, "criterios": [],
                 "feedback": f"Has hecho tus {limite} mini retos de este mes. ¡Vuelve el mes que viene!",
                 "cupo": {"usados": limite, "limite": limite, "restantes": 0}}
 
@@ -159,7 +159,7 @@ async def corregir(p: PeticionExaminador) -> dict:
     except cliente.ErrorIA as e:
         almacen.devolver_cupo(p.alumno_id, "examinador")
         log.warning("examinador: la IA ha fallado, se usa el plan B: %s", e)
-        return {"ok": False, "motivo": "ia_no_disponible",
+        return {"ok": False, "motivo": "ia_no_disponible", "nota": None, "aprobado": False, "criterios": [],
                 "feedback": "No he podido corregir tu respuesta ahora. Inténtalo en un momento: "
                             "este intento no cuenta.",
                 "error_sintaxis": sintaxis}

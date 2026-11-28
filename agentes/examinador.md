@@ -11,11 +11,11 @@ plazo_s: 9              # segundos, reintentos incluidos
 |---|---|
 | **Qué hace** | Corrige la respuesta abierta del alumno a un mini reto, criterio por criterio, y le da feedback para mejorar. |
 | **Cuándo se ejecuta** | Cuando el alumno envía su respuesta a un mini reto (al final de un vídeo). |
-| **Modelo** | DeepSeek V4 Flash (`deepseek-v4-flash-0731`) en Scaleway, temperatura 0 y **razonamiento bajo**. Tiene que leer código y explicaciones de principiantes y juzgar con criterio: el razonamiento le deja comprobar el código antes de valorar, y en modo bajo corrige en unos 3 s (medido). Con temperatura 0, la misma respuesta recibe la misma corrección. |
+| **Modelo** | DeepSeek V4 Flash (`deepseek-v4-flash-0731`) en Scaleway, temperatura 0 y **razonamiento bajo**. Tiene que leer código y explicaciones de principiantes y juzgar con criterio: el razonamiento le deja comprobar el código antes de valorar, y en modo bajo corrige en unos 2 s (medido). Con temperatura 0, la misma respuesta recibe la misma corrección. |
 | **Entrada** | Resumen y conceptos del vídeo, enunciado, criterios y solución de referencia del mini reto (todo del catálogo) y la respuesta filtrada del alumno. |
 | **Salida** | JSON con `cumplido` por criterio, la **evidencia** (cita literal de la respuesta) de cada criterio cumplido, un comentario en los que no se cumplen, un feedback general y una pista. |
 | **Datos personales** | La respuesta pasa por el filtro local. La IA no recibe nombre, email ni ID. |
-| **Coste** | ~1.460 tokens de entrada y ~630 de salida, razonamiento incluido (medido): unos 0,0011 € por corrección. |
+| **Coste** | ~1.220 tokens de entrada y ~565 de salida, razonamiento incluido (medido): unos 0,0009 € por corrección. |
 
 ## La IA no pone la nota
 
