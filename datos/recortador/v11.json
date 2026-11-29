@@ -1,0 +1,53 @@
+{
+  "resumen": "En este vídeo se explica el paso de parámetros a funciones en Python. Se muestra cómo definir funciones con parámetros, cómo pasar argumentos en la llamada y cómo la instrucción return permite devolver valores. También se aprende a guardar el resultado de una función en una variable para usarlo después.",
+  "conceptos": [
+    "parámetros",
+    "argumentos",
+    "return",
+    "asignación de resultado",
+    "reutilización de código",
+    "orden de los argumentos"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Funciones sin parámetros y su límite",
+      "inicio_s": 0,
+      "fin_s": 254,
+      "resumen": "Se crea una función suma que no recibe parámetros y siempre suma 5 y 7. Se observa que, aunque se puede llamar varias veces, no permite sumar valores distintos.",
+      "id": "v11-f1"
+    },
+    {
+      "titulo": "Paso de parámetros y orden de asignación",
+      "inicio_s": 254,
+      "fin_s": 518,
+      "resumen": "Se define la función suma con dos parámetros y se explica que los argumentos se asignan en orden: el primero al primer parámetro, el segundo al segundo.",
+      "id": "v11-f2"
+    },
+    {
+      "titulo": "Tipos de parámetros y return",
+      "inicio_s": 518,
+      "fin_s": 707,
+      "resumen": "Se explica que los parámetros pueden ser de distintos tipos y se introduce la instrucción return, que devuelve un valor desde la función, comparándola con una máquina expendedora.",
+      "id": "v11-f3"
+    },
+    {
+      "titulo": "Guardar el resultado en una variable",
+      "inicio_s": 707,
+      "fin_s": 993,
+      "resumen": "Se muestra que el valor devuelto por una función se puede asignar a una variable, lo que permite usarlo más adelante en el programa. También se menciona que Python pasa los valores por referencia.",
+      "id": "v11-f4"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 5358,
+    "tokens_salida": 10872,
+    "latencia_ms": 35465,
+    "coste_usd": 0.01209,
+    "simulado": false
+  }
+}

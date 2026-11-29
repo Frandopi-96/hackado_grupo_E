@@ -1,0 +1,307 @@
+{
+  "video_id": "v06",
+  "origen": "whisper",
+  "duracion_s": 1097,
+  "segmentos": [
+    {
+      "inicio": 1.7,
+      "fin": 18.3,
+      "texto": "Hola, ¿qué tal? Bienvenidos a todos a otra entrega de este curso de programación en Python en el que nos encontramos viendo las estructuras de control de flujo. Vimos en vídeos anteriores los condicionales y nos toca abordar en este vídeo y los siguientes el otro tipo de estructuras de control de flujo, que son los bucles."
+    },
+    {
+      "inicio": 19.1,
+      "fin": 36.5,
+      "texto": "Antes de continuar, deciros que el sonido de este vídeo puede que sea diferente a los anteriores porque no estoy en mi ordenador habitual y no cuento con mi micrófono habitual, pero espero que no sea inconveniente para seguir el vídeo. Bien, ¿qué son los bucles? ¿Qué tipos tenemos? ¿Para qué sirven los bucles a la hora de programar?"
+    },
+    {
+      "inicio": 37.0,
+      "fin": 55.5,
+      "texto": "Los que ya tengáis experiencia en programación, esto lo sabéis de sobra, ¿para qué sirve un bucle? Pero aquellos que estáis comenzando a programar y lo estáis haciendo con este curso, seguramente el concepto de bucle sea novedoso para vosotros. Bien, la utilidad del bucle es repetir una o varias líneas de código varias veces."
+    },
+    {
+      "inicio": 56.5,
+      "fin": 76.0,
+      "texto": "Descubriréis, según vayáis cogiendo experiencia a la hora de programar, que surge muchas veces la necesidad de repetir código. Por ejemplo, imaginaos este programa que acabo de pintar en pantalla, en pseudocódigo. Como podéis observar, este programa comienza con tres líneas de código y después nos encontramos con una línea que es un print,"
+    },
+    {
+      "inicio": 76.0,
+      "fin": 92.8,
+      "texto": "que se encargará de imprimir un texto, en este caso ejemplo de mensaje. Y después de esta línea del print, seguimos con nuestro programa con tres líneas más. Imaginemos que en este programa nos vemos en la necesidad de que esta línea de print se ejecute tres veces."
+    },
+    {
+      "inicio": 93.2,
+      "fin": 119.9,
+      "texto": "Es decir, en vez de imprimir el mensaje una vez, necesitamos que lo imprima tres veces. ¿Cómo lo haríamos nosotros? ¿Qué alternativa tenemos si no sabemos lo que es un bucle ni para qué sirve? Bueno, pues si queremos que esa línea se repita tres veces, la única alternativa que nos queda es copiar y pegar esa línea de print dos veces más en nuestro programa para que el flujo de ejecución cuando llegue a estas líneas, pues nada, las lea tres veces y las ejecute tres veces."
+    },
+    {
+      "inicio": 120.3,
+      "fin": 135.6,
+      "texto": "El programa funcionaría, habríamos conseguido nuestro propósito. Sin embargo, esto no es eficiente, ni recomendable, ni elegante, ni nada de nada. ¿Por qué? Bueno, pues porque muchas veces te vas a encontrar con la necesidad de que una línea no se repita tres veces,"
+    },
+    {
+      "inicio": 135.7,
+      "fin": 151.5,
+      "texto": "como este ejemplo, que es muy sencillo, sino que se repita a lo mejor tres mil veces. O a lo mejor no tantas, ¿no? Trescientas veces. De cualquier forma, imagínate lo que sería copiar y pegar una línea de código trescientas veces, quinientas veces, mil veces. Eso no es eficiente."
+    },
+    {
+      "inicio": 152.2,
+      "fin": 178.2,
+      "texto": "No es eficiente porque al final te vas a encontrar con un programa con muchísimas líneas de código. Y además te va a llevar mucho trabajo el hacerlo. Pero es que además descubrirás, según vayas cogiendo experiencia a la hora de programar, que muchas veces te ves en la necesidad no de repetir una única línea de código, como este ejemplo que os he puesto, sino que surge la necesidad de repetir varias veces un bloque de tu programa que a lo mejor tiene 40 líneas de código."
+    },
+    {
+      "inicio": 178.2,
+      "fin": 193.6,
+      "texto": "Es decir, necesitas que 40 líneas de tu código se repitan 7 veces, 9 veces, 49 veces. Imagínate lo que supondría copiar y pegar esas 40 líneas de código 49 veces, por ejemplo. Bueno, es una locura, no puede ser."
+    },
+    {
+      "inicio": 194.1,
+      "fin": 210.7,
+      "texto": "Esto es lo que evitan los bucles. Luego además tenemos un problema adicional, y es que habrá ocasiones en las que no sepas cuántas veces exactamente vas a necesitar que se repita una línea de código. Vas a saber que necesitarás que se repita"
+    },
+    {
+      "inicio": 210.7,
+      "fin": 226.5,
+      "texto": "Pero no sabrás cuántas veces No sabrás si necesitas que sean 3 veces O necesitas que sean 30 veces o 90 A lo mejor os cuesta imaginarnos un escenario así Pero os voy a poner un ejemplo muy sencillo Que incluso si no habéis visto nunca lo que es un bucle"
+    },
+    {
+      "inicio": 226.5,
+      "fin": 242.3,
+      "texto": "Lo entenderéis Imaginaos un programa El cual tiene que mostrarme una ventana de emergente Para que yo me logue Es decir, para que meta un usuario y una contraseña Si acertamos, pues el programa hará lo que sea A lo mejor nos lleva a una zona de usuarios"
+    },
+    {
+      "inicio": 242.3,
+      "fin": 259.2,
+      "texto": "Que es de ámbito privado O a lo mejor nos da acceso a otra cosa Bien, imaginaos que dentro de nuestro programa Hay un bloque de líneas de código Pueden ser, por ejemplo, a lo mejor 10 líneas de código Que se encargan de construir Esa ventana emergente y de mostrarla"
+    },
+    {
+      "inicio": 259.2,
+      "fin": 274.7,
+      "texto": "Es decir, cuando el flujo de ejecución Llega a esas 20 líneas Al leerlas, construye la ventana y nos muestra esa ventana emergente. La pregunta que surge es ¿cuántas veces necesitamos que esas 20 líneas que se encargan de esta tarea se repitan?"
+    },
+    {
+      "inicio": 275.4,
+      "fin": 291.1,
+      "texto": "Pues no lo sabemos. Si el usuario acierta con su login, con su usuario y su contraseña a la primera, vamos a necesitar que nuestro programa pinte, dibuje esa ventana una vez. Con lo cual, con que ejecute esas líneas de código una vez sería suficiente."
+    },
+    {
+      "inicio": 291.1,
+      "fin": 314.2,
+      "texto": "Pero si la persona que está intentando loguearse no se acuerda de la contraseña o la escribe mal, no sabemos cuántas veces va a tener que mostrarnos esta ventana a nuestro programa. Si acierta a la quinta, va a tener que repetirlo 5 veces. Si acierta a la 20, pues va a tener que repetirlo 20 veces, pero no sabemos cuántas veces va a necesitar repetir esas líneas de código."
+    },
+    {
+      "inicio": 315.0,
+      "fin": 331.9,
+      "texto": "Entonces, bueno, pues a no ser que contemos con los bucles, no podemos construir un programa que haga este tipo de operaciones. Este ejemplo que os acabo de comentar de la ventana de login nos lleva al siguiente concepto y es los tipos de bucles que tenemos en Python."
+    },
+    {
+      "inicio": 332.4,
+      "fin": 350.0,
+      "texto": "La mayoría de lenguajes de programación cuentan con los bucles. Hay lenguajes que no tienen esta estructura de bucle, ¿no? Pero aquellos lenguajes que cuentan con el bucle como estructura de control de flujo, tienen dos tipos de bucles, los determinados y los indeterminados."
+    },
+    {
+      "inicio": 350.5,
+      "fin": 369.8,
+      "texto": "Y es lo que acabamos de explicar. Un bucle determinado será aquel que repite una serie de líneas de código un número determinado de veces. ¿Esto qué quiere decir? Quiere decir que sin necesidad de ejecutar el programa, solo leyendo el código, sabemos a priori cuántas veces se va a ejecutar el código del bucle."
+    },
+    {
+      "inicio": 370.2,
+      "fin": 390.7,
+      "texto": "Sabemos sin ejecutar el programa si repetirá las líneas 7 veces, 17, 90 o 107. Lo sabemos. Sabemos exactamente el número que va a repetir. Los bucles indeterminados son aquellos que, sin ejecutar el programa, solo leyendo el código de programación, no sabemos cuántas veces repetirá el código de su interior."
+    },
+    {
+      "inicio": 390.9,
+      "fin": 409.9,
+      "texto": "El ejemplo que os he puesto de la ventana de login sería un ejemplo claro de bucle indeterminado. Solamente podemos saber cuántas veces va a repetir el código cuando el programa esté en ejecución y comience a funcionar. Si nosotros vemos el programa en ejecución y estamos viendo al usuario que falla una vez y otra y otra y otra, sabemos cuántas veces lo va a repetir."
+    },
+    {
+      "inicio": 409.9,
+      "fin": 425.7,
+      "texto": "cada vez que falle lo va a repetir. Luego entonces este tipo de bucles indeterminados repetirán el código dependiendo de las circunstancias durante la ejecución del programa. Puede ser que aquellos que estáis comenzando a programar esto os cueste un poquito entenderlo pero no os preocupéis que"
+    },
+    {
+      "inicio": 425.7,
+      "fin": 441.4,
+      "texto": "con ejemplos prácticos como siempre se termina de entender. Vimos en vídeos anteriores el funcionamiento del flujo de ejecución de un programa cuando se encontraba con un condicional si recordáis. Vamos a ver ahora en un pequeño esquema cómo funciona el flujo de ejecución de un"
+    },
+    {
+      "inicio": 441.4,
+      "fin": 464.6,
+      "texto": "programa cuando se encuentra con un bucle. Imaginaos un programa pues prácticamente idéntico al que os he pintado antes. Un programa que tiene tres instrucciones nada más comenzar y luego se encuentra con lo que sería el bucle y a continuación del bucle tenemos tres instrucciones más. El bucle consta de dos partes, la declaración del bucle y el cuerpo del bucle. El cuerpo del"
+    },
+    {
+      "inicio": 464.6,
+      "fin": 482.4,
+      "texto": "bucle son las líneas de código que se encuentran dentro del bucle y son las líneas que va a repetir x veces. ¿Cómo funciona el flujo de ejecución? Bueno pues el programa comienza y bueno pues el flujo va bajando y va leyendo instrucciones. Cuando el flujo de ejecución llega a donde hemos"
+    },
+    {
+      "inicio": 482.4,
+      "fin": 501.7,
+      "texto": "declarado el bucle leerá la declaración del bucle y después de leer la declaración del bucle comenzará a repetir el código de su interior. Si es un bucle determinado, pues repetirá las líneas de código que se encuentren dentro del bucle, es decir, las líneas del cuerpo del bucle, un número determinado"
+    },
+    {
+      "inicio": 501.7,
+      "fin": 523.3,
+      "texto": "de veces. Podrán ser 5, 7, 9, 19, las que sean. Un número concreto. Si es un bucle indeterminado, pues pueden ocurrir muchas cosas. Puede ser que repita el código tres veces, 30, 3000, que no llegue a ejecutar el bucle nunca, eso también puede ocurrir con los bucles indeterminados, o que ocurra"
+    },
+    {
+      "inicio": 523.3,
+      "fin": 540.6,
+      "texto": "lo que se llama en programación un bucle infinito, es decir, que el flujo de ejecución se meta dentro del bucle y no salga jamás de aquí, con lo cual las instrucciones que hay a continuación no las leería nunca, eso es lo que se llama un bucle infinito. Imaginaos que en nuestro caso pues nos"
+    },
+    {
+      "inicio": 540.6,
+      "fin": 556.6,
+      "texto": "encontramos con un bucle determinado, imaginaos que ha leído ya 49 veces el código del interior y a la vez 50 tiene que salir? Bueno, pues el flujo de ejecución saldría y continuaría con las instrucciones que están después del bucle. Queda claro que cuando el flujo de ejecución llega al"
+    },
+    {
+      "inicio": 556.6,
+      "fin": 576.3,
+      "texto": "bucle, está aquí dentro repitiendo la línea o líneas que puede haber en su interior un número x de veces. Vamos a comenzar en este vídeo a ver los bucles determinados en Python, es decir, aquellos que sabemos cuántas veces van a repetir el código que hay en su interior. El bucle"
+    },
+    {
+      "inicio": 576.3,
+      "fin": 593.6,
+      "texto": "determinado en Python es el bucle for. ¿Cuál es la sintaxis de este bucle? ¿Cómo se construye este bucle? Bueno, pues es sencillo, más sencillo que en otros lenguajes de programación. Aquellos que vengáis de otros lenguajes seguramente os choque esta sintaxis porque yo por lo menos la encuentro"
+    },
+    {
+      "inicio": 593.6,
+      "fin": 608.9,
+      "texto": "diferente a cualquier otro lenguaje, a Visual Basic, Javascript, Java, me da igual, es diferente a casi todos. Se parece a un bucle for each de otros lenguajes pero no llega a ser exactamente igual. La sintaxis es la que veis en pantalla. Palabra reservada for, a continuación una"
+    },
+    {
+      "inicio": 608.9,
+      "fin": 628.2,
+      "texto": "variable, palabra reservada in y a continuación un elemento a recorrer. Después hay dos puntos y dentro estaría el cuerpo del bucle, es decir, las líneas que va a repetir x veces. ¿Qué es esto de elemento a recorrer? Elemento a recorrer puede ser una lista, puede ser una"
+    },
+    {
+      "inicio": 628.2,
+      "fin": 646.8,
+      "texto": "tupla, puede ser una cadena de texto y pueden ser más elementos, como un rango, ya veremos más adelante qué es esto de un rango, etc. Repito que con un ejemplo práctico que haremos ahora después lo entenderéis. Y luego también observar que al igual que ocurre con los condicionales, el cuerpo del bucle, es decir, el código que se encuentra dentro del bucle,"
+    },
+    {
+      "inicio": 647.2,
+      "fin": 665.1,
+      "texto": "tiene una identación. Esta identación marca qué líneas pertenecen al bucle, qué líneas son las que se encuentran en el interior del bucle. Si no hacemos esta identación, esta pequeña sangría, estas líneas de código no pertenecerían al bucle. Y luego, pues también"
+    },
+    {
+      "inicio": 665.1,
+      "fin": 682.6,
+      "texto": "deciros, como he estado comentando, que un bucle puede tener en su interior una línea de código o varias. Si tenemos varias líneas de código, todas estarían identadas. Esto querría decir que estas cuatro líneas de código, por ejemplo, las va a repetir un número determinado de veces. Bueno,"
+    },
+    {
+      "inicio": 682.7,
+      "fin": 702.0,
+      "texto": "pues esta sería la sintaxis, pero como siempre yo creo que lo mejor es verlo con un ejemplo práctico, así que vamos a ello. Como siempre abrimos nuestro editor, en nuestro caso sublime, text, vamos a file, dentro de file save as y vamos a guardar pues este archivo con el nombre de práctica, perdón,"
+    },
+    {
+      "inicio": 703.1,
+      "fin": 718.7,
+      "texto": "voy a guardar con el nombre de práctica for.py. Bueno, acabamos de ver la sintaxis. Hemos visto que la sintaxis era palabra reservada for, a continuación una variable. La variable puede llamarse como quieras."
+    },
+    {
+      "inicio": 718.8,
+      "fin": 735.3,
+      "texto": "Lo único que ocurre es que por convención, a la hora de programar, las variables que forman parte de un bucle for suelen tener el nombre de i. Luego está el concepto de bucle anidado, que veremos más adelante. Cuando hay bucles anidados se utiliza la i y después suele utilizarse la j. Pero ya os digo que es por convención."
+    },
+    {
+      "inicio": 735.3,
+      "fin": 755.2,
+      "texto": "Tú en vez de esta i puedes utilizar una variable tan larga como quieras, el nombre de variable que quieras, siempre que respetes las reglas a la hora de nombrar una variable. A continuación, palabra reservada IN y un elemento a recorrer. Os he comentado anteriormente que el elemento a recorrer puede ser una lista, una tupla, un texto, un rango."
+    },
+    {
+      "inicio": 755.6,
+      "fin": 771.0,
+      "texto": "Bueno, vamos a hacerlo con una lista. Luego entonces abrimos corchete y vamos a poner aquí una lista de tres números sencillos. A continuación iban los dos puntos y ahora a continuación iría lo que se llama el cuerpo del bucle."
+    },
+    {
+      "inicio": 771.0,
+      "fin": 790.1,
+      "texto": "Y yo lo que quiero es que este bucle imprima varias veces un mensaje. Por ejemplo, la palabra hola. Bien, la primera línea es lo que sería la declaración del bucle y la segunda línea sería lo que es el cuerpo del bucle. El cuerpo del bucle es lo que nuestro programa va a repetir un número determinado de veces."
+    },
+    {
+      "inicio": 790.3,
+      "fin": 809.6,
+      "texto": "Determinado porque es un bucle for, un bucle determinado. Eso quiere decir que sin necesidad de ejecutar el programa, yo tengo que saber ya cuántas veces va a repetir esa línea de print hola. Y las veces que lo va a hacer van a ser tres. ¿Por qué lo sé? ¿Lo sé porque los números de la lista van hasta el 3? No."
+    },
+    {
+      "inicio": 810.0,
+      "fin": 827.5,
+      "texto": "Lo sé porque el elemento a recorrer, que es la lista, está formada por tres valores, tres elementos. Es por eso. De tal forma que si nosotros guardamos cambios, control S y ejecutamos en consola, Como podéis observar, imprime tres veces el mensaje hola."
+    },
+    {
+      "inicio": 827.8,
+      "fin": 846.5,
+      "texto": "Bueno, pues estamos viendo en acción nuestro primer bucle for. Yo solamente he escrito print hola una vez, sin embargo, nuestro programa ejecuta esa línea tres veces. Los que vengáis de otros lenguajes de programación, no os dejéis confundir por los elementos de la lista."
+    },
+    {
+      "inicio": 846.7,
+      "fin": 866.8,
+      "texto": "Son tres números enteros, uno, dos y tres. Lo digo porque en otros lenguajes de programación el bucle for tiene una cosa que se llama variable contador, que es la que determina cuántas veces se va a ejecutar el bucle de su interior. Y puede que os confunda porque esto se parece, los elementos de la lista 1, 2 y 3 se parece a lo que sería una variable contador."
+    },
+    {
+      "inicio": 867.3,
+      "fin": 893.1,
+      "texto": "Pero fijaos lo que voy a hacer a continuación. Esta otra lista que voy a escribir funcionaría exactamente igual. Es decir, en vez de tener tres números enteros, pues va a tener tres palabras. Por ejemplo, o cuatro. Primavera, verano, otoño, invierno."
+    },
+    {
+      "inicio": 894.2,
+      "fin": 915.8,
+      "texto": "La pregunta que surge es ¿cuántas veces va a ejecutar este bucle for el código que hay en su interior? La línea de print hola. Bueno, pues la respuesta es cuatro. ¿Por qué? Porque son cuatro los elementos que tiene esta lista en su interior. De tal forma que si guardo cambios y ejecuto el programa, como podéis observar, efectivamente ejecuta el print cuatro veces."
+    },
+    {
+      "inicio": 916.3,
+      "fin": 937.5,
+      "texto": "Así es como funciona un bucle for en Python. El funcionamiento interno que tiene el bucle, el uso que le da a la variable i sería el siguiente. Cuando el flujo de ejecución llega por primera vez a este bucle for, lo que está haciendo internamente es decir que i es igual a primavera en este caso."
+    },
+    {
+      "inicio": 937.6,
+      "fin": 953.8,
+      "texto": "porque es el primer elemento que se encuentra. Una vez que el programa sabe que i es igual a primavera, ejecuta la línea que hay en su interior. Vuelve otra vez a la declaración del bucle y la segunda vuelta de bucle que lee la declaración,"
+    },
+    {
+      "inicio": 954.0,
+      "fin": 976.9,
+      "texto": "i sería igual a verano. Sabiendo esto, vuelve a ejecutar el código que hay en su interior, print hola. La tercera vez, pues i sería igual a otoño, la cuarta vez, i igual a invierno. Y cuando llega un momento en el que ya no puede asignar a la variable i más valores, porque ya no hay más, en ese momento se saldría del bucle."
+    },
+    {
+      "inicio": 977.6,
+      "fin": 995.3,
+      "texto": "Eso quiere decir que si nosotros en vez de print hola le decimos print i, que es el nombre que le hemos dado a la variable, ¿qué es lo que hará en este caso? Bueno, pues en este caso no va a imprimir hola, evidentemente. Va a imprimir lo que valga i a cada vuelta de bucle."
+    },
+    {
+      "inicio": 995.3,
+      "fin": 1010.9,
+      "texto": "La primera vez que entre en el bucle, os he dicho que la i es igual a primavera, pues debe de imprimir primavera. La segunda vez que entre en el bucle, i es igual a verano, pues debe de imprimir verano. Y así sucesivamente. Si guardamos cambios y ejecutamos, vemos como efectivamente es así."
+    },
+    {
+      "inicio": 1011.1,
+      "fin": 1026.1,
+      "texto": "Primavera, verano, otoño, invierno. Está repitiendo cuatro veces el código del interior. El funcionamiento es exacto igual que antes en ese sentido. Sin embargo, lo que imprime, el mensaje es diferente. Ya no imprime hola, sino que imprime los valores que se van almacenando en la variable del bucle."
+    },
+    {
+      "inicio": 1026.4,
+      "fin": 1041.5,
+      "texto": "También os he dicho antes que da igual que llaméis a esta variable i como que lo llaméis, por ejemplo, estaciones del año. Es un nombre muy largo este. Además, no es recomendable utilizar caracteres latinos en el nombre de las variables. Pero bueno, voy a saltarme las reglas por primera vez."
+    },
+    {
+      "inicio": 1041.6,
+      "fin": 1055.7,
+      "texto": "Estaciones año. Si yo hago esto, el funcionamiento del bucle es exactamente igual. Da igual que la variable se llame i o que se llame como quieras. Guardo cambios, ejecuto con control al B y vemos cómo efectivamente el programa funciona exactamente igual."
+    },
+    {
+      "inicio": 1057.9,
+      "fin": 1076.1,
+      "texto": "Bien, pues así es como funciona un bucle for en Python. Todavía nos queda mucho por hablar de los bucles for, la cosa se puede complicar. Se pueden utilizar instrucciones muy útiles dentro de lo que sería el cuerpo del bucle for. Y por supuesto se puede combinar lo que es un for con otra estructura de control de flujo,"
+    },
+    {
+      "inicio": 1076.1,
+      "fin": 1092.7,
+      "texto": "como por ejemplo un condicional de los que ya hemos visto. o existe la posibilidad de anidar bucles, es decir, un bucle for dentro de otro bucle for. Pero todas estas cosas las veremos más adelante. De momento lo vamos a dejar en el punto en el que nos encontramos y os digo lo de siempre,"
+    },
+    {
+      "inicio": 1092.9,
+      "fin": 1097.3,
+      "texto": "os invito a que permanezcáis atentos a la próxima entrega. Hasta entonces, que os vaya bien."
+    }
+  ]
+}

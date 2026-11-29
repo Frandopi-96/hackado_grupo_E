@@ -25,6 +25,10 @@ class LoginIn(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class BorrarCuentaIn(BaseModel):
+    password: str = Field(min_length=1, max_length=128)
+
+
 class AlumnoOut(BaseModel):
     id: UUID
     nombre: str
@@ -75,12 +79,22 @@ class InscripcionOut(BaseModel):
     curso_id: str
 
 
+class VideoItinerario(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    titulo: str
+    tipo: Literal["recomendado", "opcional"]
+    motivo: str = Field(default="", max_length=200)
+
+
 class ModuloItinerario(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: int = Field(gt=0)
     tipo: Literal["recomendado", "opcional"]
     motivo: str = Field(min_length=1, max_length=200)
+    videos: list[VideoItinerario] = Field(default_factory=list)
 
     @field_validator("motivo")
     @classmethod

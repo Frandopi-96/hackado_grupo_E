@@ -25,7 +25,7 @@ No inventes requisitos ni funcionalidades. Si encuentras contradicciones entre d
 - Backend: Python, FastAPI y Pydantic.
 - Base de datos: PostgreSQL.
 - Contenido educativo: `catalogo.json`.
-- Inteligencia artificial: Mistral AI, mediante el backend.
+- Inteligencia artificial: Scaleway Generative APIs (París, UE) con DeepSeek V4 Flash y Whisper, mediante el backend. Filtro de privacidad local con spaCy.
 - Infraestructura: Docker Compose y nginx.
 
 Respeta el stack acordado. No introduzcas frameworks, servicios o dependencias importantes sin justificarlo y obtener aprobación.
@@ -36,11 +36,11 @@ Mantén la separación de responsabilidades:
 
 - `frontend/`: interfaz, navegación e interacciones del alumno.
 - `backend/`: API REST, autenticación y lógica de negocio.
-- `agentes/`: agentes educativos e integración con Mistral.
+- `agentes/`: instrucciones de los agentes educativos (el código está en `backend/app/ia/`).
 - `tests/`: pruebas automatizadas.
 - `docs/`: especificaciones y decisiones.
 
-El frontend se comunica con el backend mediante la API. No debe acceder directamente a PostgreSQL ni a Mistral AI.
+El frontend se comunica con el backend mediante la API. No debe acceder directamente a PostgreSQL ni a la IA.
 
 Consulta los contratos de la API antes de utilizarlos. No inventes endpoints ni estructuras de respuesta.
 
@@ -48,13 +48,15 @@ Estas rutas representan la organización prevista. Comprueba la estructura real 
 
 ## 4. Comandos del proyecto
 
-Los comandos definitivos se documentarán cuando esté configurado el repositorio.
-
-- Instalación de dependencias: PENDIENTE.
-- Arranque: previsto mediante Docker Compose.
-- Tests: PENDIENTE.
-- Linter y análisis estático: PENDIENTE.
-- Verificación completa: PENDIENTE.
+- Configuración: `cp .env.example .env` y rellenar los valores (la IA necesita `SCW_SECRET_KEY`; sin ella funciona en modo simulado).
+- Arranque: `docker compose up -d --build`. Abrir http://localhost:8080 (API documentada en `/api/docs`).
+- Tests (todos, con PostgreSQL): `docker compose exec backend python -m pytest tests -q -p no:cacheprovider`.
+- Solo la IA, en local y sin Docker: `cd backend && uv sync && uv run pytest` (tests de `tests/ia`, modo simulado, sin PostgreSQL).
+- Linter de la IA: `cd backend && uv run ruff check --config pyproject.toml app/ia ../tests/ia ../scripts`.
+- Verificación de la IA (linter, secretos y tests): `uv run --project backend python scripts/verificar.py`.
+- Evaluación de los agentes con IA real: `cd backend && uv run python ../scripts/evaluar_agentes.py`. Necesita `SCW_SECRET_KEY`. Cuesta unos 0,02 €.
+- Al añadir o cambiar un agente de IA: su prompt en `agentes/<agente>.md`, salida validada con Pydantic, plan B sin IA, texto del alumno por el filtro de privacidad, tests en `tests/ia/` y un caso en `scripts/evaluar_agentes.py`.
+- Las dependencias se fijan en `backend/requirements.txt` (Docker) y, con las mismas versiones, en `backend/pyproject.toml` (uv); un test lo comprueba.
 
 No inventes comandos ni afirmes que una comprobación se ha ejecutado si no es cierto.
 
@@ -89,7 +91,7 @@ No consideres terminada una tarea sin verificarla. Si no puedes ejecutar una pru
 
 - No incluyas API keys, contraseñas ni secretos en el repositorio.
 - No envíes datos personales identificables a servicios de IA.
-- Toda comunicación con Mistral debe pasar por el backend y sus filtros de privacidad.
+- Toda comunicación con la IA debe pasar por el backend y sus filtros de privacidad.
 - No realices llamadas externas de pago ni acciones destructivas sin aprobación.
 - No elimines archivos ni modifiques componentes ajenos a la tarea sin autorización.
 - No cambies el stack ni la arquitectura por iniciativa propia.

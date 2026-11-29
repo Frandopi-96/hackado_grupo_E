@@ -7,9 +7,9 @@ from fastapi.testclient import TestClient
 
 from app.db import conectar
 from app.catalogo import cursos_catalogo
+from app.ia import catalogo as catalogo_ia
 from app.hu2 import obtener_selector
 from app.main import app
-from app.selector_hu2 import SelectorLocal
 
 
 PERFIL = {
@@ -71,14 +71,14 @@ def registrar(client, perfil=PERFIL):
 
 
 def inscribir(client):
-    return client.post("/api/cursos/python/inscripciones")
+    return client.post("/api/cursos/python-intro/inscripciones")
 
 
 def test_hu2_requiere_sesion_y_perfil(entorno):
     client, selector = entorno
     assert client.get("/api/cursos").status_code == 401
     assert inscribir(client).status_code == 401
-    assert client.get("/api/cursos/python/itinerario").status_code == 401
+    assert client.get("/api/cursos/python-intro/itinerario").status_code == 401
     email = f"test-hu2-{uuid.uuid4().hex[:12]}@ejemplo.com"
     client.post("/api/auth/registro", json={
         "nombre": "Alumno", "apellidos": "Prueba", "email": email,
@@ -93,7 +93,7 @@ def test_catalogo_e_inscripcion_persisten_por_alumno(entorno):
     email = registrar(client)
     cursos = client.get("/api/cursos").json()
     assert cursos["inscritos"] == []
-    assert [c["id"] for c in cursos["disponibles"]] == ["python"]
+    assert [c["id"] for c in cursos["disponibles"]] == ["python-intro"]
     assert inscribir(client).status_code == 201
     assert inscribir(client).status_code == 200
     cursos = client.get("/api/cursos").json()
@@ -105,15 +105,15 @@ def test_catalogo_e_inscripcion_persisten_por_alumno(entorno):
     assert client.post("/api/auth/login", json={
         "email": email, "password": "contrasena-segura-1",
     }).status_code == 200
-    assert client.get("/api/cursos").json()["inscritos"][0]["id"] == "python"
+    assert client.get("/api/cursos").json()["inscritos"][0]["id"] == "python-intro"
 
 
 def test_itinerario_personalizado_se_valida_y_reutiliza(entorno):
     client, selector = entorno
     registrar(client)
     inscribir(client)
-    primera = client.get("/api/cursos/python/itinerario")
-    segunda = client.get("/api/cursos/python/itinerario")
+    primera = client.get("/api/cursos/python-intro/itinerario")
+    segunda = client.get("/api/cursos/python-intro/itinerario")
     assert primera.status_code == segunda.status_code == 200
     assert primera.json() == segunda.json()
     assert len(selector.llamadas) == 1
@@ -128,7 +128,7 @@ def test_itinerario_personalizado_se_valida_y_reutiliza(entorno):
 def test_sin_inscripcion_no_se_genera_itinerario(entorno):
     client, selector = entorno
     registrar(client)
-    assert client.get("/api/cursos/python/itinerario").status_code == 409
+    assert client.get("/api/cursos/python-intro/itinerario").status_code == 409
     assert selector.llamadas == []
 
 
@@ -136,12 +136,12 @@ def test_perfiles_y_alumnos_quedan_aislados(entorno):
     client, selector = entorno
     registrar(client)
     inscribir(client)
-    principiante = client.get("/api/cursos/python/itinerario").json()
+    principiante = client.get("/api/cursos/python-intro/itinerario").json()
     client.cookies.clear()
     registrar(client, {**PERFIL, "nivel": "otro_lenguaje"})
     assert client.get("/api/cursos").json()["inscritos"] == []
     inscribir(client)
-    avanzado = client.get("/api/cursos/python/itinerario").json()
+    avanzado = client.get("/api/cursos/python-intro/itinerario").json()
     assert principiante != avanzado
     assert len(selector.llamadas) == 2
 
@@ -150,9 +150,9 @@ def test_cambiar_perfil_invalida_el_itinerario(entorno):
     client, selector = entorno
     registrar(client)
     inscribir(client)
-    client.get("/api/cursos/python/itinerario")
+    client.get("/api/cursos/python-intro/itinerario")
     assert client.post("/api/perfil", json={**PERFIL, "nivel": "otro_lenguaje"}).status_code == 200
-    nuevo = client.get("/api/cursos/python/itinerario")
+    nuevo = client.get("/api/cursos/python-intro/itinerario")
     assert nuevo.status_code == 200
     assert len(selector.llamadas) == 2
     assert nuevo.json()["sesiones"][0]["modulos"][0]["tipo"] == "opcional"
@@ -165,9 +165,9 @@ def test_respuesta_del_selector_fuera_del_catalogo_no_se_guarda(entorno):
     selector.respuesta = {"sesiones": [{"dia": 1, "modulos": [
         {"id": 999, "tipo": "recomendado", "motivo": "Inventado"},
     ]}]}
-    assert client.get("/api/cursos/python/itinerario").status_code == 502
+    assert client.get("/api/cursos/python-intro/itinerario").status_code == 502
     selector.respuesta = None
-    assert client.get("/api/cursos/python/itinerario").status_code == 200
+    assert client.get("/api/cursos/python-intro/itinerario").status_code == 200
     assert len(selector.llamadas) == 2
 
 
@@ -178,16 +178,39 @@ def test_error_del_planificador_no_expone_detalles(entorno):
     def fallo(perfil, curso):
         raise RuntimeError("detalle interno privado")
     selector.generar = fallo
-    respuesta = client.get("/api/cursos/python/itinerario")
+    respuesta = client.get("/api/cursos/python-intro/itinerario")
     assert respuesta.status_code == 503
     assert "detalle interno privado" not in respuesta.text
 
 
-def test_planificador_local_reutiliza_las_tres_variantes_de_la_demo():
+def test_el_catalogo_de_hu2_es_el_del_proyecto():
+    """Un solo catálogo: el de datos/catalogo.json que usan la IA y el test previo (HU4)."""
     curso = cursos_catalogo()[0]
-    mapa = {"id": curso.id, "modulos": [modulo.model_dump() for modulo in curso.modulos]}
-    planes = [SelectorLocal().generar({"nivel": nivel}, mapa)
-              for nivel in ("nunca", "algo", "otro_lenguaje")]
-    assert len({str(plan) for plan in planes}) == 3
-    for plan in planes:
-        assert {modulo["id"] for sesion in plan["sesiones"] for modulo in sesion["modulos"]} == {1, 2, 3, 4}
+    real = catalogo_ia.cursos()[0]
+    assert curso.id == real["id"]
+    assert [m.id for m in curso.modulos] == [m["id"] for m in real["modulos"]]
+
+
+@pytest.fixture
+def con_selector_ia(monkeypatch):
+    """El Selector de IA de verdad, en modo simulado: sin red ni coste."""
+    monkeypatch.setenv("IA_MODO", "simulado")
+    with TestClient(app) as client:
+        yield client
+
+
+@pytest.mark.parametrize("nivel", ["nunca", "algo", "otro_lenguaje"])
+def test_el_itinerario_sale_del_selector_de_ia(con_selector_ia, nivel):
+    client = con_selector_ia
+    registrar(client, {**PERFIL, "nivel": nivel})
+    inscribir(client)
+    r = client.get("/api/cursos/python-intro/itinerario")
+    assert r.status_code == 200
+    sesiones = r.json()["sesiones"]
+    assert [s["dia"] for s in sesiones] == list(range(1, len(sesiones) + 1))
+    modulos = [m for s in sesiones for m in s["modulos"]]
+    assert sorted(m["id"] for m in modulos) == [m.id for m in cursos_catalogo()[0].modulos]
+    videos = [v for m in modulos for v in m["videos"]]
+    assert [v["id"] for v in videos] == [v["id"] for v in catalogo_ia.videos("python-intro")]
+    if nivel == "nunca":
+        assert all(v["tipo"] == "recomendado" for v in videos)

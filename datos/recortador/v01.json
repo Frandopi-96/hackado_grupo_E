@@ -1,0 +1,63 @@
+{
+  "resumen": "En este vídeo se presenta Python: su historia, quién lo creó y por qué, sus características principales (muy alto nivel, tipado dinámico y fuerte, orientado a objetos, open source, etc.), los requisitos de instalación y los entornos de desarrollo disponibles. Es una introducción teórica sin código, ideal para quienes empiezan desde cero.",
+  "conceptos": [
+    "historia de Python",
+    "Guido van Rossum",
+    "características de Python",
+    "tipado dinámico y fuerte",
+    "lenguaje interpretado",
+    "multiplataforma",
+    "instalación de Python",
+    "IDLE",
+    "entornos de desarrollo"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Introducción e historia de Python",
+      "inicio_s": 0,
+      "fin_s": 211,
+      "resumen": "El vídeo presenta el curso y explica que Python fue creado por Guido van Rossum para resolver un problema de integración entre una interfaz y el sistema operativo Amoeba. El nombre viene de un grupo cómico, no de la serpiente.",
+      "id": "v01-f1"
+    },
+    {
+      "titulo": "Características principales de Python I",
+      "inicio_s": 211,
+      "fin_s": 469,
+      "resumen": "Python es un lenguaje de muy alto nivel, con una gramática sencilla y legible. Tiene tipado dinámico y fuerte, y está orientado a objetos, con herencia múltiple, encapsulación y polimorfismo.",
+      "id": "v01-f2"
+    },
+    {
+      "titulo": "Características principales de Python II",
+      "inicio_s": 469,
+      "fin_s": 602,
+      "resumen": "Python es open source, fácil de aprender, con una librería estándar amplia, interpretado, versátil y multiplataforma. Estas características lo hacen muy popular para enseñar programación.",
+      "id": "v01-f3"
+    },
+    {
+      "titulo": "Instalación de Python y requisitos",
+      "inicio_s": 602,
+      "fin_s": 776,
+      "resumen": "Para instalar Python hay que ir a python.org, descargar la última versión y ejecutar el asistente. Se recomienda marcar 'Add Python to PATH' para poder usar Python desde cualquier directorio. Los requisitos mínimos son 2 GB de RAM y 10 GB de disco.",
+      "id": "v01-f4"
+    },
+    {
+      "titulo": "IDLE y entornos de desarrollo",
+      "inicio_s": 776,
+      "fin_s": 904,
+      "resumen": "Al instalar Python se incluye IDLE, un entorno de desarrollo básico que funciona como una consola. También se pueden usar otros IDEs gratuitos como Eclipse, Notepad++ o Sublime Text, que es el que usará el profesor.",
+      "id": "v01-f5"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 4890,
+    "tokens_salida": 12145,
+    "latencia_ms": 39881,
+    "coste_usd": 0.013423,
+    "simulado": false
+  }
+}

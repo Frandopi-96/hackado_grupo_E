@@ -1,0 +1,125 @@
+{
+  "video_id": "v06",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v06-f1": {
+      "enunciado": "¿Para qué sirve un bucle?",
+      "opciones": [
+        "Para tomar decisiones",
+        "Para repetir código sin copiarlo",
+        "Para guardar datos",
+        "Para comentar el código"
+      ],
+      "correcta": 1,
+      "explicacion": "Un bucle repite un bloque las veces necesarias, en lugar de copiar y pegar las líneas."
+    },
+    "v06-f2": {
+      "enunciado": "¿Qué es un bucle determinado?",
+      "opciones": [
+        "Uno que nunca termina",
+        "Uno que se repite un número de veces conocido de antemano",
+        "Uno que depende de lo que escriba el usuario",
+        "Uno sin cuerpo"
+      ],
+      "correcta": 1,
+      "explicacion": "Se sabe cuántas veces se repetirá antes de empezar; for es el ejemplo típico."
+    },
+    "v06-f3": {
+      "enunciado": "¿Cuál es la sintaxis correcta de un for?",
+      "opciones": [
+        "for i in [1, 2, 3]:",
+        "for (i = 0; i < 3; i++)",
+        "for i = 1 to 3",
+        "for [1, 2, 3] in i:"
+      ],
+      "correcta": 0,
+      "explicacion": "for, una variable, in, lo que se recorre y dos puntos. El cuerpo va sangrado."
+    },
+    "v06-f4": {
+      "enunciado": "¿Cuántas veces se imprime «Hola»?  for i in [7, 100, 3]: print('Hola')",
+      "opciones": [
+        "3",
+        "110",
+        "7",
+        "1"
+      ],
+      "correcta": 0,
+      "explicacion": "El for da una vuelta por cada elemento: la lista tiene 3 elementos, da igual lo que valgan."
+    },
+    "v06-f5": {
+      "enunciado": "¿Qué imprime?  for estacion in ['primavera', 'verano']: print(estacion)",
+      "opciones": [
+        "estacion dos veces",
+        "primavera y verano",
+        "['primavera', 'verano']",
+        "Nada"
+      ],
+      "correcta": 1,
+      "explicacion": "En cada vuelta la variable toma el siguiente elemento de la lista."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Qué imprime?  for n in [1, 2, 3]: print(n * 2)",
+      "opciones": [
+        "1 2 3",
+        "2 4 6",
+        "6",
+        "Error"
+      ],
+      "correcta": 1,
+      "explicacion": "n vale 1, 2 y 3 en cada vuelta; se imprime el doble."
+    },
+    {
+      "enunciado": "¿Qué parte del for se repite?",
+      "opciones": [
+        "La línea del for",
+        "El cuerpo sangrado debajo",
+        "Todo el programa",
+        "Solo la primera línea del cuerpo"
+      ],
+      "correcta": 1,
+      "explicacion": "Se repiten las líneas sangradas debajo del for."
+    },
+    {
+      "enunciado": "¿Qué es un bucle infinito?",
+      "opciones": [
+        "Uno que recorre una lista muy larga",
+        "Uno cuya condición de salida nunca se cumple",
+        "Uno con muchas líneas",
+        "Uno sin variable"
+      ],
+      "correcta": 1,
+      "explicacion": "Si nunca se cumple la condición para salir, el bucle no termina."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "for",
+      "explicacion": "Bucle que da una vuelta por cada elemento de lo que recorre.",
+      "pregunta": "¿Cuántas vueltas da un for sobre una lista de 5 elementos?",
+      "respuesta": "5."
+    },
+    {
+      "concepto": "Variable del bucle",
+      "explicacion": "Toma en cada vuelta el siguiente elemento. Puede llamarse como quieras.",
+      "pregunta": "¿Tiene que llamarse i?",
+      "respuesta": "No."
+    },
+    {
+      "concepto": "Bucle determinado",
+      "explicacion": "Se sabe antes de empezar cuántas veces se repetirá.",
+      "pregunta": "¿for es determinado o indeterminado?",
+      "respuesta": "Determinado."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Tienes la lista dias = ['lunes', 'martes', 'miércoles']. Escribe un bucle que muestre «Hoy es» seguido de cada día.",
+    "criterios": [
+      "Usa un bucle for que recorre la lista dias",
+      "El print va sangrado dentro del bucle",
+      "Usa la variable del bucle para mostrar cada día"
+    ],
+    "solucion_referencia": "dias = ['lunes', 'martes', 'miércoles']\nfor dia in dias:\n    print('Hoy es', dia)"
+  }
+}

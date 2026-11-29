@@ -1,0 +1,114 @@
+{
+  "video_id": "v02",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v02-f1": {
+      "enunciado": "En la Shell de IDLE escribes print('Hola') y pulsas Intro. ¿Qué pasa?",
+      "opciones": [
+        "Da error porque falta el punto y coma",
+        "Aparece Hola",
+        "Aparece print('Hola')",
+        "No pasa nada hasta guardar el archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "En Python las instrucciones no terminan en punto y coma, y la Shell ejecuta cada línea al pulsar Intro."
+    },
+    "v02-f2": {
+      "enunciado": "¿Qué hace Python con esta línea?  # calcula el total",
+      "opciones": [
+        "La ejecuta como una instrucción",
+        "La ignora: es un comentario",
+        "Da error de sintaxis",
+        "La imprime por pantalla"
+      ],
+      "correcta": 1,
+      "explicacion": "Todo lo que va detrás de # es un comentario: sirve para quien lee el código y Python no lo ejecuta."
+    },
+    "v02-f3": {
+      "enunciado": "¿Para qué sirve la indentación (sangría) en Python?",
+      "opciones": [
+        "Solo para que el código quede bonito",
+        "Para indicar qué líneas forman un bloque",
+        "Para escribir comentarios",
+        "Para separar instrucciones como el punto y coma"
+      ],
+      "correcta": 1,
+      "explicacion": "En Python la sangría es obligatoria: las líneas sangradas después de los dos puntos forman el bloque."
+    },
+    "v02-f4": {
+      "enunciado": "¿Qué ventaja tiene usar un editor como Sublime Text frente a la Shell?",
+      "opciones": [
+        "Ejecuta Python más rápido",
+        "Ayuda a escribir: colorea el código y cierra paréntesis",
+        "No necesita tener Python instalado",
+        "Corrige los errores de lógica solo"
+      ],
+      "correcta": 1,
+      "explicacion": "El editor ayuda a escribir con coloreado y cierres automáticos, pero sigue usando el mismo Python."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Cuál de estas líneas es un comentario en Python?",
+      "opciones": [
+        "// total",
+        "# total",
+        "/* total */",
+        "-- total"
+      ],
+      "correcta": 1,
+      "explicacion": "En Python los comentarios de una línea empiezan por #."
+    },
+    {
+      "enunciado": "¿Qué ocurre si no sangras la línea que va después de 'for i in range(3):'?",
+      "opciones": [
+        "Funciona igual",
+        "Python da un error de indentación",
+        "Se ejecuta tres veces igualmente",
+        "Python la convierte en comentario"
+      ],
+      "correcta": 1,
+      "explicacion": "Después de los dos puntos Python espera un bloque sangrado; si no lo hay, da IndentationError."
+    },
+    {
+      "enunciado": "¿Para qué sirve la barra invertida \\ al final de una línea?",
+      "opciones": [
+        "Para escribir un comentario",
+        "Para continuar la instrucción en la línea siguiente",
+        "Para terminar el programa",
+        "Para dividir dos números"
+      ],
+      "correcta": 1,
+      "explicacion": "La barra invertida permite partir una instrucción larga en varias líneas."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "Comentario",
+      "explicacion": "Texto que empieza por # y que Python no ejecuta. Sirve para explicar el código.",
+      "pregunta": "¿Con qué símbolo empieza un comentario?",
+      "respuesta": "Con #."
+    },
+    {
+      "concepto": "Indentación",
+      "explicacion": "Sangría obligatoria que agrupa las líneas de un bloque después de los dos puntos.",
+      "pregunta": "¿Es opcional la sangría en Python?",
+      "respuesta": "No, define los bloques."
+    },
+    {
+      "concepto": "Prompt >>>",
+      "explicacion": "Símbolo de la Shell que indica que Python espera una instrucción.",
+      "pregunta": "¿Qué significa >>> en la Shell?",
+      "respuesta": "Que espera una instrucción."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Escribe un programa de dos instrucciones que muestre tu ciudad favorita y tu comida favorita, con un comentario que explique qué hace.",
+    "criterios": [
+      "Usa print() para mostrar los textos",
+      "Incluye un comentario que empieza por #",
+      "No termina las instrucciones con punto y coma"
+    ],
+    "solucion_referencia": "# Muestra mis favoritos\nprint('Ciudad: Valencia')\nprint('Comida: paella')"
+  }
+}

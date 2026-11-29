@@ -55,7 +55,7 @@ Al entrar a un módulo en un formato “diapositivas” vas *scrolleando* por la
 
 ### Resumen
 
-Aplicación web progresiva (PWA) servida desde un servidor cloud con tres contenedores Docker (nginx, backend FastAPI y PostgreSQL), conectada a un único proveedor de IA externo: Mistral AI en la UE.
+Aplicación web progresiva (PWA) servida desde un servidor cloud con tres contenedores Docker (nginx, backend FastAPI y PostgreSQL), conectada a un único proveedor de IA externo: Scaleway Generative APIs, con servidores en París (UE).
 
 ### Piezas
 
@@ -65,9 +65,9 @@ Aplicación web progresiva (PWA) servida desde un servidor cloud con tres conten
 | Servidor web | nginx (contenedor) | Sirve los ficheros de la PWA y redirige las peticiones `/api` al backend. Gestiona HTTPS. |
 | Backend | Python \+ FastAPI (contenedor) | Lógica de la aplicación: login, itinerarios, tests, progreso y puntos. Es la única pieza que habla con la IA: aplica el filtro de datos personales, controla el cupo de cada alumno y guarda la API key. |
 | Base de datos | PostgreSQL (contenedor) | Guarda alumnos, perfiles, itinerarios, intentos, consultas y telemetría. Los datos personales nunca salen de aquí. |
-| Catálogo | `catalogo.json` | Curso, módulos, vídeos, fragmentos, preguntas, resúmenes y tarjetas. Se carga a mano, sin panel de administración. |
-| Proceso offline | Script Python | Se ejecuta una vez por vídeo: Transcriptor (Voxtral) y Recortador (Mistral Small 4). Genera el contenido de `catalogo.json`. |
-| Proveedor de IA | Mistral AI (región UE) | Ejecuta los agentes: Selector de cursos, Profesor particular, Examinador y Analizador de datos. |
+| Catálogo | `catalogo.json` | Curso, módulos, vídeos, fragmentos, preguntas, resúmenes y tarjetas. Las preguntas, los tests previos, las tarjetas y los mini retos los escribe a mano el creador del curso (`datos/contenido/`); los cortes y los resúmenes salen del Recortador. Se carga a mano, sin panel de administración. |
+| Proceso offline | Script Python | Se ejecuta una vez por vídeo: Transcriptor (Whisper large-v3) y Recortador (DeepSeek V4 Flash). Genera los fragmentos y los resúmenes de `catalogo.json`. |
+| Proveedor de IA | Scaleway Generative APIs (París, UE) | Ejecuta los agentes con DeepSeek V4 Flash, un modelo abierto que Scaleway aloja en sus propios servidores: Selector de cursos, Profesor particular, Examinador y Analizador de datos. |
 | Vídeos | Reproductor de vídeo HTML5 en la PWA. Los vídeos se sirven como ficheros desde nuestro servidor (nginx); en producción, desde el almacenamiento de 480 Academy. | Reproduce los vídeos del catálogo dentro de la propia plataforma y los pausa en los puntos que marca el Recortador para mostrar las preguntas. |
 
 ### Recorrido de los datos del alumno
@@ -75,10 +75,10 @@ Aplicación web progresiva (PWA) servida desde un servidor cloud con tres conten
 1. El alumno usa la PWA en su móvil, que se comunica con el servidor por HTTPS.  
 2. nginx pasa la petición al backend FastAPI.  
 3. El backend guarda los datos del alumno en PostgreSQL.  
-4. Cuando hace falta la IA, el backend quita los datos personales, sustituye la identidad por un ID aleatorio y llama a Mistral.  
-5. La respuesta de Mistral vuelve al backend, que la guarda y la envía al móvil.
+4. Cuando hace falta la IA, el backend quita los datos personales, sustituye la identidad por un ID aleatorio y llama a la IA (Scaleway).  
+5. La respuesta de la IA vuelve al backend, que la guarda y la envía al móvil.
 
-El móvil nunca llama directamente a la IA, y Mistral nunca recibe nombres, emails ni datos identificables.
+El móvil nunca llama directamente a la IA, y la IA nunca recibe nombres, emails ni datos identificables.
 
 ### Pensado para integrarse después
 
@@ -93,7 +93,7 @@ El backend expone una API REST documentada automáticamente por FastAPI (OpenAPI
 | Alumno | ID aleatorio (UUID), nombre, apellidos, email, contraseña cifrada, menor de edad (sí/no) | No, nunca |
 | Perfil | Nivel, intereses, objetivo, disponibilidad y si hace el curso por su empresa (sí/no). Respuestas del formulario inicial | Sí, sin ID ni alias |
 | Catálogo | Curso, módulos, vídeos, fragmentos y transcripciones (`catalogo.json`) | Sí, no es dato personal |
-| Itinerario | Lista ordenada de módulos y fragmentos recomendados para cada alumno | No, lo genera la IA y se guarda en local |
+| Itinerario | Lista ordenada de módulos y fragmentos recomendados para cada alumno | No, lo genera la IA y se guarda en nuestra base de datos |
 | Intento | Respuestas a preguntas, tests y mini retos, con nota y fecha | Sí, solo el texto de la respuesta, filtrado |
 | Consulta | Dudas enviadas al Profesor particular y sus respuestas | Sí, solo el texto de la duda, filtrado |
 | Telemetría | Eventos de vídeo: play, pausa, salto, fragmento completado | Sí, agregada y con el ID aleatorio |
@@ -118,14 +118,15 @@ Qué datos salen hacia cada agente
 
 - **Pseudonimización:** la IA solo ve un ID aleatorio. La relación entre ese ID y el alumno real solo existe en nuestra base de datos.
 
-- **Filtro de datos personales:** antes de enviar cualquier texto escrito por el alumno (dudas, retos), el backend lo pasa por un filtro en dos pasos, que se ejecuta en nuestro servidor:
+- **Filtro de datos personales:** antes de enviar cualquier texto escrito por el alumno (dudas, retos), el backend lo pasa por un filtro en tres pasos, que se ejecuta en nuestro servidor, sin red:
 
-  1. Expresiones regulares para emails, teléfonos y DNI/NIE.  
-  2. Un pequeño modelo de IA, Redact, filtra los datos sensibles.
+  1. Expresiones regulares para formatos fijos: emails, teléfonos, DNI/NIE, IBAN, tarjetas, perfiles de redes sociales y matrículas.  
+  2. Reglas de contexto («me llamo…», «soy de…», «vivo en la calle…», «tengo 15 años», «estudio en el instituto…») y un diccionario de nombres propios frecuentes.  
+  3. Un pequeño modelo de IA en local, spaCy `es_core_news_md` (unos 40 MB), que detecta los nombres de personas y lugares que las reglas no conocen.
 
-  Lo detectado se sustituye por `[DATO]` antes de llamar a Mistral. Ningún filtro automático es perfecto, por eso se combina con las demás medidas: la IA nunca recibe el nombre ni el email del alumno y solo ve un ID aleatorio.
+  Lo detectado se sustituye por `[DATO]` antes de llamar a la IA. Ningún filtro automático es perfecto, por eso se combina con las demás medidas: la IA nunca recibe el nombre ni el email del alumno y solo ve un ID aleatorio.
 
-- **Proveedor europeo:** Mistral AI con servidores en la UE y sin uso de los datos para entrenar modelos.
+- **Proveedor europeo:** Scaleway, empresa francesa con servidores en París: los datos no salen de la UE. El modelo es abierto y lo ejecuta Scaleway en su infraestructura, así que los textos no llegan al fabricante del modelo. Antes de producción hay que confirmar en el contrato de tratamiento de datos (DPA) que Scaleway no conserva los textos ni los usa para entrenar.
 
 - **La clave de la API solo está en el backend:** el móvil nunca llama directamente a la IA.
 
@@ -137,12 +138,12 @@ Qué datos salen hacia cada agente
 
 | Agente | Qué hace | Modelo y por qué | Entrada | Salida | Límites |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| Transcriptor (Offline) | Transcribe los vídeos a texto para nuestra BBDD | Voxtral, transcriptor de audio de Mistral | Archivo de audio o enlace del vídeo del catálogo | Transcripción en texto plano con marcas de tiempo | 1 ejecución por vídeo |
-| Recortador de vídeo (Offline) | Divide los vídeos en fragmentos, marca dónde van las preguntas y genera las preguntas tipo test, el resumen de cada vídeo y las tarjetas del Modo 4G | Mistral Small 4 | Transcripción completa con timestamps del Transcriptor | JSON con fragmentos, preguntas, resumen y tarjetas (se guarda en `catalogo.json`) | 1 ejecución por vídeo |
-| Selector de cursos personalizado | Selecciona los módulos y subsecciones más relevantes según las respuestas del alumno y sus aptitudes | Ministral 3 8B | Respuestas del formulario inicial, nivel/aptitudes y mapa de subsecciones del curso | JSON con itinerario personalizado | 1 petición al empezar el curso; no genera contenido, solo filtra |
-| Profesor particular | Resuelve dudas rápidas del alumno en español con el contexto de la subsección que acaba de ver | Mistral Small 4 | Duda del alumno, curso activo, subsección, nivel del alumno | Explicación breve | Máximo 100 consultas al mes por alumno. Solo resuelve dudas sobre los vídeos, no durante los exámenes. |
-| Examinador | Plantea mini retos abiertos en secciones clave y corrige la respuesta del alumno | Mistral Small 4 | Subsección actual \+ enunciado del mini reto \+ respuesta del alumno | Nota y feedback | Máximo 50 mini retos al mes por alumno. Evalúa solo en base al contenido de la sección y la respuesta. |
-| Analizador de datos | Analiza la telemetría del usuario (vídeos vistos, pausas, aciertos) y sus preguntas para ofrecer un resumen personalizado al tutor | Mistral Small 4 | Telemetría, notas y dudas filtradas, con ID aleatorio (pseudonimizadas) | Ficha resumen para los tutores y estadística avanzada | Analiza a posteriori el lote |
+| Transcriptor (Offline) | Transcribe los vídeos a texto para nuestra BBDD | Whisper large-v3 en Scaleway (0,003 €/min) | Archivo de audio o enlace del vídeo del catálogo | Transcripción en texto plano con marcas de tiempo | 1 ejecución por vídeo |
+| Recortador de vídeo (Offline) | Divide los vídeos en fragmentos (marca dónde se pausa el vídeo para preguntar) y escribe el título y el resumen de cada fragmento y de cada vídeo. No escribe las preguntas, los tests ni las tarjetas: los hace a mano el creador del curso | DeepSeek V4 Flash, con razonamiento alto: se ejecuta una vez por vídeo y sus cortes se notan en todo el curso | Transcripción completa con timestamps del Transcriptor | JSON con fragmentos, resúmenes, conceptos y nivel (se guarda en `catalogo.json`) | 1 ejecución por vídeo |
+| Selector de cursos personalizado | Selecciona los módulos y subsecciones más relevantes según las respuestas del alumno y sus aptitudes | DeepSeek V4 Flash, sin razonamiento: tiene que responder en menos de 10 s | Respuestas del formulario inicial, nivel/aptitudes y mapa de subsecciones del curso | JSON con itinerario personalizado | Los 135 perfiles posibles se precalculan y revisan por versión del curso; en vivo, solo de respaldo. No genera contenido, solo filtra |
+| Profesor particular | Resuelve dudas rápidas del alumno en español con el contexto de la subsección que acaba de ver | DeepSeek V4 Flash, sin razonamiento: tiene que responder en menos de 10 s | Duda del alumno, curso activo, subsección, nivel del alumno | Explicación breve | Máximo 100 consultas al mes por alumno. Solo resuelve dudas sobre los vídeos, no durante los exámenes (lo sabe el servidor). Avisa a un tutor humano al momento si hay señales de riesgo. |
+| Examinador | Corrige la respuesta del alumno a los mini retos abiertos que escribe el creador del curso | DeepSeek V4 Flash, con razonamiento bajo: tiene que comprobar código y responder en menos de 10 s | Subsección actual \+ enunciado del mini reto \+ respuesta del alumno | Nota y feedback | Máximo 50 mini retos al mes por alumno. Evalúa solo en base al contenido de la sección y la respuesta. Cada criterio cumplido lleva una cita literal de la respuesta, que el código comprueba; la nota la calcula el código. |
+| Analizador de datos | Analiza la telemetría del usuario (vídeos vistos, pausas, aciertos) y sus preguntas para ofrecer un resumen personalizado al tutor. En el mismo informe dice qué fragmentos del curso cuestan más y propone FAQ en borrador para el creador | DeepSeek V4 Flash, con razonamiento alto: va en lote y el tiempo de respuesta no importa | Telemetría, notas y dudas filtradas, con ID aleatorio (pseudonimizadas) | Ficha resumen para los tutores, resumen del grupo y prioridades, y fragmentos que cuestan con FAQ en borrador | Analiza a posteriori, por lotes; una llamada más une los lotes en un resumen del grupo y otra analiza el contenido (datos por fragmento, sin nada por alumno). Las FAQ solo se publican si el creador las aprueba |
 
 ## 8\. Contenido
 
@@ -159,60 +160,65 @@ Para el prototipo, los vídeos se descargan y se sirven desde nuestro servidor, 
 | Módulo | Nº | Vídeo | Enlace | Duración | Transcripción |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | 1\. Primeros pasos | 1 | Introducción (Vídeo 2\) | [https\://www\.youtube.com/watch?v=9ojhJsXNWCI](https://www.youtube.com/watch?v=9ojhJsXNWCI) | 15:03 | Subtítulos de YouTube |
-| 1\. Primeros pasos | 2 | Sintaxis básica I (Vídeo 3\) | [https\://www\.youtube.com/watch?v=yppT6GPZMyo](https://www.youtube.com/watch?v=yppT6GPZMyo) | 13:23 | Generada con Voxtral |
-| 1\. Primeros pasos | 3 | Tipos, operadores y variables (Vídeo 4\) | [https\://www\.youtube.com/watch?v=u4I9PqhqCo8](https://www.youtube.com/watch?v=u4I9PqhqCo8) | 21:27 | Generada con Voxtral |
+| 1\. Primeros pasos | 2 | Sintaxis básica I (Vídeo 3\) | [https\://www\.youtube.com/watch?v=yppT6GPZMyo](https://www.youtube.com/watch?v=yppT6GPZMyo) | 13:23 | Generada con Whisper |
+| 1\. Primeros pasos | 3 | Tipos, operadores y variables (Vídeo 4\) | [https\://www\.youtube.com/watch?v=u4I9PqhqCo8](https://www.youtube.com/watch?v=u4I9PqhqCo8) | 21:27 | Generada con Whisper |
 | 2\. Control de flujo | 4 | Condicionales I (Vídeo 10\) | [https\://www\.youtube.com/watch?v=iV-4F0jGWak](https://www.youtube.com/watch?v=iV-4F0jGWak) | 22:57 | Subtítulos de YouTube |
-| 2\. Control de flujo | 5 | Condicionales II (Vídeo 11\) | [https\://www\.youtube.com/watch?v=cf7o4s9nFu8](https://www.youtube.com/watch?v=cf7o4s9nFu8) | 20:47 | Generada con Voxtral |
-| 2\. Control de flujo | 6 | Bucles I: For (Vídeo 14\) | [https\://www\.youtube.com/watch?v=GQGhU1526Oo](https://www.youtube.com/watch?v=GQGhU1526Oo) | 18:18 | Generada con Voxtral |
+| 2\. Control de flujo | 5 | Condicionales II (Vídeo 11\) | [https\://www\.youtube.com/watch?v=cf7o4s9nFu8](https://www.youtube.com/watch?v=cf7o4s9nFu8) | 20:47 | Generada con Whisper |
+| 2\. Control de flujo | 6 | Bucles I: For (Vídeo 14\) | [https\://www\.youtube.com/watch?v=GQGhU1526Oo](https://www.youtube.com/watch?v=GQGhU1526Oo) | 18:18 | Generada con Whisper |
 | 3\. Estructuras de datos | 7 | Las listas (Vídeo 7\) | [https\://www\.youtube.com/watch?v=Q8hugySbLQQ](https://www.youtube.com/watch?v=Q8hugySbLQQ) | 24:35 | Subtítulos de YouTube |
-| 3\. Estructuras de datos | 8 | Las tuplas (Vídeo 8\) | [https\://www\.youtube.com/watch?v=Ufqh8aoR9hE](https://www.youtube.com/watch?v=Ufqh8aoR9hE) | 18:41 | Generada con Voxtral |
-| 3\. Estructuras de datos | 9 | Los diccionarios (Vídeo 9\) | [https\://www\.youtube.com/watch?v=2OmgHl8lp0I](https://www.youtube.com/watch?v=2OmgHl8lp0I) | 21:11 | Generada con Voxtral |
+| 3\. Estructuras de datos | 8 | Las tuplas (Vídeo 8\) | [https\://www\.youtube.com/watch?v=Ufqh8aoR9hE](https://www.youtube.com/watch?v=Ufqh8aoR9hE) | 18:41 | Generada con Whisper |
+| 3\. Estructuras de datos | 9 | Los diccionarios (Vídeo 9\) | [https\://www\.youtube.com/watch?v=2OmgHl8lp0I](https://www.youtube.com/watch?v=2OmgHl8lp0I) | 21:11 | Generada con Whisper |
 | 4\. Funciones y ficheros | 10 | Funciones I (Vídeo 5\) | [https\://www\.youtube.com/watch?v=VY448UWAQ\_0](https://www.youtube.com/watch?v=VY448UWAQ_0) | 18:26 | Subtítulos de YouTube |
-| 4\. Funciones y ficheros | 11 | Funciones II (Vídeo 6\) | [https\://www\.youtube.com/watch?v=vawEHhV\_HFA](https://www.youtube.com/watch?v=vawEHhV_HFA) | 16:34 | Generada con Voxtral |
-| 4\. Funciones y ficheros | 12 | Archivos externos I (Vídeo 37\) | [https\://www\.youtube.com/watch?v=V87m9SltcI8](https://www.youtube.com/watch?v=V87m9SltcI8) | 15:36 | Generada con Voxtral |
+| 4\. Funciones y ficheros | 11 | Funciones II (Vídeo 6\) | [https\://www\.youtube.com/watch?v=vawEHhV\_HFA](https://www.youtube.com/watch?v=vawEHhV_HFA) | 16:34 | Generada con Whisper |
+| 4\. Funciones y ficheros | 12 | Archivos externos I (Vídeo 37\) | [https\://www\.youtube.com/watch?v=V87m9SltcI8](https://www.youtube.com/watch?v=V87m9SltcI8) | 15:36 | Generada con Whisper |
 
 ### De dónde salen el texto y las transcripciones
 
 Reproducimos la situación real de 480 Academy: solo un 30 % del catálogo tiene transcripción. En nuestra muestra, 4 de los 12 vídeos (33 %) usan los subtítulos existentes de YouTube, revisados a mano.
 
-Los 8 vídeos restantes se transcriben con el agente Transcriptor (Voxtral de Mistral), que genera texto con marcas de tiempo. Es un proceso offline que se ejecuta una sola vez por vídeo.
+Los 8 vídeos restantes se transcriben con el agente Transcriptor, que genera texto con marcas de tiempo. En el prototipo, 7 se transcribieron en local con Whisper large-v3-turbo (gratis) y 1 con Whisper large-v3 en Scaleway; en producción irían todos por Scaleway. Es un proceso offline que se ejecuta una sola vez por vídeo. Los vídeos de la muestra son de un curso público de YouTube (Píldoras Informáticas), citado en `datos/videos.json`.
 
 Todas las transcripciones pasan por el agente Recortador, que divide cada vídeo en fragmentos y marca dónde van las preguntas. El resultado se guarda en `catalogo.json`.
 
-Las preguntas tipo test, los resúmenes de cada vídeo y los mini retos se generan a partir de esas transcripciones y los revisa el equipo antes de publicarlos, para evitar errores de la IA.
+A partir de esos fragmentos, el creador del curso escribe a mano las preguntas tipo test, el test previo, las tarjetas del Modo 4G y los mini retos de cada vídeo (`datos/contenido/<vídeo>.json`): la IA no genera contenido evaluable. Los cortes y los resúmenes que propone el Recortador los revisa el equipo antes de publicarlos. Para el prototipo, el equipo ha escrito un contenido de ejemplo para los 12 vídeos.
 
 El catálogo se carga a mano mediante `catalogo.json`, sin panel de administración, tal como pide el cliente.
 
 ## 9\. Coste
 
-Todos los precios están en dólares, que es la moneda de la tarifa de Mistral, y son los de pago por uso consultados en noviembre de 2026\.
+Precios de pago por uso de Scaleway (región París), en euros, consultados el 27 de noviembre de 2026: DeepSeek V4 Flash cuesta 0,40 € por millón de tokens de entrada (0,08 € si están en caché) y 0,80 € por millón de salida; Whisper large-v3, 0,003 € por minuto de audio. Los tokens por llamada son los medidos con la IA real en la evaluación del 28/11 (`evals/resultados-deepseek-v4-flash-0731.md`, 28/28 superadas) y, para el Recortador, al procesar los 12 vídeos del prototipo. Es la única fuente de estas cifras: los demás documentos remiten aquí.
 
 ### Coste único (procesar el catálogo)
 
 | Tarea | Hipótesis | Coste |
 | :---- | :---- | :---- |
-| Transcriptor (Voxtral Mini Transcribe, 0,003 \$/min) | 280 vídeos sin transcripción (70 % de 400\) × 15 min \= 4.200 min | 12,60 \$ |
-| Recortador (Mistral Small 4\) | 400 vídeos × (5.000 tokens de entrada \+ 3.000 de salida) | 1,02 \$ |
-| **Total** |  | **≈ 14 \$, una sola vez** |
+| Transcriptor (Whisper large-v3, 0,003 €/min) | 280 vídeos sin transcripción (70 % de 400\) × 15 min \= 4.200 min | 12,60 € |
+| Recortador (DeepSeek V4 Flash, razonamiento alto) | 400 vídeos × menos de 0,015 € (con preguntas y tarjetas costó 0,015 € por vídeo en el prototipo; solo con cortes y resúmenes la salida es más corta, pendiente de medir) | < 6 € |
+| Itinerarios precalculados (Selector) | 135 perfiles × ~0,0011 €, por versión del curso | ≈ 0,15 € |
+| **Total** |  | **< 18,75 €, una sola vez** |
 
 ### Coste mensual por alumno (peor caso: todos agotan su cupo)
 
 | Agente | Modelo | Uso al mes | Tokens por llamada (entrada / salida) | Por alumno | 1.200 alumnos |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| Selector de cursos | Ministral 3 8B | 1 al empezar cada curso (suponemos 1 curso nuevo al mes) | 2.000 / 500 | 0,0004 \$ | 0,48 \$ |
-| Profesor particular | Mistral Small 4 | 100 dudas | 1.500 / 600 | 0,0585 \$ | 70,20 \$ |
-| Examinador | Mistral Small 4 | 50 mini retos | 2.000 / 300 | 0,0240 \$ | 28,80 \$ |
-| Analizador de datos | Mistral Small 4 | 4 informes (1 por semana) | 3.000 / 400 | 0,0028 \$ | 3,36 \$ |
-| **Total** |  |  |  | **0,086 \$** | **≈ 103 \$/mes** |
+| Selector de cursos | DeepSeek V4 Flash | Precalculado (coste único). En vivo solo de respaldo | 2.190 / 290 | 0 € | 0 € |
+| Profesor particular | DeepSeek V4 Flash | 100 dudas | 2.550 / 145 | 0,114 € | 136 € |
+| Examinador | DeepSeek V4 Flash | 50 mini retos | 1.220 / 565 | 0,047 € | 56 € |
+| Analizador de datos | DeepSeek V4 Flash | 4 informes (1 por semana), en lotes de varios alumnos, + 1 resumen del grupo y 1 análisis del contenido por informe | ≈ 630 / 800 por alumno | 0,0036 € | 4,30 € |
+| **Total** |  |  |  | **≈ 0,16 €** | **≈ 197 €/mes** |
+
+Con un uso típico (30 dudas y 15 mini retos al mes), el coste baja a unos **0,05 € por alumno y mes**. Con DeepSeek V4.1 Flash, que sacó la misma nota en la evaluación, serían 0,25 € y 294 €/mes: por eso usamos V4 Flash (`docs/decisiones.md`, punto 2).
 
 ### Cómo lo reduciríamos
 
-- **Lotes para el Analizador y el Recortador:** No necesitan respuesta inmediata, así que pueden ir por la API batch de Mistral, que cuesta la mitad.  
-- **Procesamiento previo del contenido:** Los agentes Transcriptor y Recortador procesan los vídeos una sola vez. Los resultados se reutilizan sin generar nuevas peticiones por cada alumno.  
-- **Caché de prompts en el Profesor y el Examinador:** Las instrucciones y el contenido del fragmento se repiten en cada llamada, y Mistral cobra mucho menos los tokens de entrada repetidos.  
-- **Respuestas cortas:** En el Profesor, la salida supone el 60 % del coste. Limitar la longitud de las respuestas es el ahorro más directo.  
-- **Reutilizar itinerarios:** El formulario tiene 5 preguntas cerradas, así que hay pocas combinaciones posibles. Los itinerarios se pueden guardar y reutilizar para perfiles iguales.  
-- **Cupos por alumno:** Los límites de 100 dudas y 50 mini retos ya fijan un techo de gasto conocido.
+- **Caché de prompts en el Profesor y el Examinador:** las instrucciones y el contexto del curso se repiten en cada llamada, y Scaleway cobra los tokens de entrada en caché un 80 % más baratos (0,08 € frente a 0,40 €). En el Profesor, la entrada supone casi el 90 % del coste, así que es el ahorro más directo.  
+- **Sin razonamiento donde no hace falta:** el Selector y el Profesor no razonan, así que no pagan tokens de razonamiento y responden en pocos segundos. Solo razonan el Examinador (poco), el Analizador y el Recortador.  
+- **Lotes para el Analizador y el Recortador:** no necesitan respuesta inmediata, así que pueden ir por el procesamiento por lotes de Scaleway, con un 50 % de descuento (condiciones pendientes de confirmar).  
+- **Procesamiento previo del contenido:** el Transcriptor y el Recortador procesan los vídeos una sola vez. Los resultados se reutilizan sin generar nuevas peticiones por cada alumno.  
+- **Respuestas cortas:** el Selector solo explica los módulos y los vídeos opcionales (salida por excepciones), y el Profesor responde en menos de 120 palabras.  
+- **Itinerarios precalculados:** el formulario tiene preguntas cerradas, así que solo hay 135 perfiles posibles para la IA. Se calculan una vez por versión del curso (`scripts/precalcular_itinerarios.py`), el equipo los revisa y el alumno recibe el suyo al instante y sin coste.
+- **Lo repetido no se paga:** la misma respuesta al mismo mini reto recibe la misma corrección desde la caché, «gracias» u «ok» se responden sin IA y las FAQ aprobadas por el creador resuelven las dudas más comunes antes de abrir el Profesor.  
+- **Cupos por alumno:** los límites de 100 dudas y 50 mini retos ya fijan un techo de gasto conocido. Además, el código tiene un plan B sin IA para cada agente.
 
 ## 10\. Ideas originales
 
@@ -226,7 +232,7 @@ Transformar la plataforma actual en un entorno personalizado y medible con menta
 
 - **Qué es:** un modo de estudio para los ratos muertos (el autobús, una pausa en el trabajo, una cola), cuando el alumno no puede ver un vídeo de 20 minutos con sonido o no tiene buena cobertura. En lugar del vídeo, la app muestra tarjetas de repaso que se pasan con una mano, cada una con un concepto clave del fragmento y una pregunta rápida.  
 - **Cómo funciona:**  
-  - Las tarjetas las genera el Recortador una sola vez por fragmento, a partir de las transcripciones. No hay llamadas a la IA por alumno, así que el coste mensual no aumenta.  
+  - Las tarjetas las escribe el creador del curso junto con el resto del contenido de cada vídeo. No hay llamadas a la IA por alumno, así que el coste mensual no aumenta.  
   - La PWA descarga en segundo plano las tarjetas de los próximos módulos del itinerario del alumno, para que funcionen aunque se pierda la cobertura.  
   - En producción, las tarjetas que el alumno falla volverían a aparecer en días posteriores (repaso espaciado), y las respuestas se sincronizarían con el servidor al recuperar la conexión. En el prototipo solo implementamos la consulta sin conexión.  
 - **Por qué mejora la experiencia del alumno:**  
@@ -253,7 +259,7 @@ Transformar la plataforma actual en un entorno personalizado y medible con menta
 
 ### Hacia dónde podría crecer: el contenido que aprende de sus alumnos
 
-Las dudas al Profesor IA, los fallos en las preguntas y los rebobinados ya se guardan asociados a cada fragmento. Agrupándolos, el Analizador de datos podría avisar cada semana de qué partes de los vídeos no se entienden bien. Así 480 Academy sabría qué contenido mejorar con datos reales y no con intuiciones, sin coste añadido y sin datos personales, porque el análisis es por fragmento y no por alumno.
+Las dudas al Profesor IA, los fallos en las preguntas y los saltos del vídeo se guardan asociados a cada fragmento. Con ellos, el **Analizador de datos** avisa cada semana de qué partes de los vídeos no se entienden bien y propone FAQ en borrador al creador. Así 480 Academy sabe qué contenido mejorar con datos reales y no con intuiciones, por unos céntimos al mes y sin datos personales, porque el análisis es por fragmento y no por alumno. Las FAQ que aprueba el creador aparecen antes de abrir el Profesor: el curso resuelve solo las dudas más comunes.
 
 ## 11\. Alcance
 
@@ -271,7 +277,7 @@ Las dudas al Profesor IA, los fallos en las preguntas y los rebobinados ya se gu
 
 ### Qué entra si da tiempo
 
-- **HU7.** Modo 4G en versión básica: tarjetas de repaso generadas a partir de las transcripciones y guardadas en el móvil con la PWA.  
+- **HU7.** Modo 4G en versión básica: tarjetas de repaso escritas por el creador del curso y guardadas en el móvil con la PWA.  
 - **HU8.** Ficha resumen para tutores generada por el Analizador de datos.  
 - **HU9.** Mini retos abiertos corregidos por la IA (agente Examinador).  
 - Certificado del curso con el personaje en la cima, descargable y compartible en LinkedIn (especificado en `CERTIFICADO.md`).

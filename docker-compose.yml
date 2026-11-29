@@ -1,6 +1,9 @@
 # Prototipo 480 Academy: nginx + backend FastAPI + PostgreSQL.
 # Arranque: cp .env.example .env && docker compose up -d --build
 # Abrir: http://localhost:8080 (desde el móvil, http://IP-del-portátil:8080)
+# HTTPS para la demo en el móvil (PWA instalable y Modo 4G sin conexión):
+#   docker compose --profile tunel up -d
+#   docker compose logs tunel | grep trycloudflare   -> https://xxxx.trycloudflare.com
 
 services:
   db:
@@ -27,10 +30,24 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+      # IA (Scaleway, París). Sin SCW_SECRET_KEY funciona en modo simulado, sin coste.
+      SCW_SECRET_KEY: ${SCW_SECRET_KEY:-}
+      IA_MODO: ${IA_MODO:-}
+      IA_TOKEN_TUTOR: ${IA_TOKEN_TUTOR:-}
+      CUPO_PROFESOR: ${CUPO_PROFESOR:-100}
+      CUPO_EXAMINADOR: ${CUPO_EXAMINADOR:-50}
+      # true solo si todos entran por HTTPS (túnel): la cookie de sesión no viaja por HTTP
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      IA_DIR_AGENTES: /ia/agentes
+      IA_DIR_DATOS: /ia/datos
     volumes:
       # Los tests se ejecutan dentro del contenedor (ver AGENTS.md, comandos)
       - ./tests:/app/tests:ro
+      # Instrucciones de los agentes y catálogo del curso (solo lectura)
+      - ./agentes:/ia/agentes:ro
+      - ./datos:/ia/datos:ro
+      # Scripts de la IA que trabajan con la base de datos (itinerarios, informe semanal)
+      - ./scripts:/ia/scripts:ro
     depends_on:
       db:
         condition: service_healthy
@@ -47,6 +64,18 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+
+  # Túnel HTTPS de Cloudflare (issue #13). Solo arranca con --profile tunel.
+  # No necesita cuenta: da una URL https://xxxx.trycloudflare.com que apunta a nginx.
+  # La URL cambia cada vez que arranca y cualquiera que la tenga puede entrar:
+  # encenderlo solo para la demo y apagarlo después (docker compose --profile tunel down).
+  tunel:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "--url", "http://nginx:80"]
+    depends_on:
+      - nginx
+    profiles: ["tunel"]
+    restart: "no"
 
 volumes:
   db_data:

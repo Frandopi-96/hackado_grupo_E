@@ -1,0 +1,51 @@
+[project]
+name = "academy480-backend"
+version = "0.1.0"
+description = "Backend de 480 Academy (prototipo Hackadō, equipo E)"
+requires-python = ">=3.12"
+# Para desarrollar en local con uv. Docker instala requirements.txt: las versiones deben ser
+# las mismas en los dos ficheros (lo comprueba tests/ia/test_arquitectura.py).
+dependencies = [
+    "fastapi==0.165.0",
+    "starlette==1.10.0",
+    "pydantic==2.14.4",
+    "uvicorn[standard]==0.54.0",
+    "psycopg[binary]==3.3.9",
+    "argon2-cffi==25.1.0",
+    "email-validator==2.4.0",
+    "httpx==0.29.0",
+    "python-dotenv==1.2.4",
+    "spacy==3.8.18",
+    "es-core-news-md",
+]
+
+[project.optional-dependencies]
+# Solo para transcribir el catálogo en este equipo (scripts/procesar_catalogo.py --whisper-local)
+transcripcion = [
+    "faster-whisper==1.2.1",
+    "av<19",  # PyAV 19 quitó `metadata_errors`, que faster-whisper 1.2.1 todavía usa al abrir el audio
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.pytest.ini_options]
+# En local solo los tests de IA (no necesitan PostgreSQL). Los de la HU1 se pasan en Docker.
+testpaths = ["../tests/ia"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# E/F/W: errores · B: bugs probables · ignoramos E501 (líneas largas en textos de prompts y mensajes)
+select = ["E", "F", "W", "B"]
+ignore = ["E501", "E731", "B008"]
+
+[tool.uv.sources]
+es-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl" }

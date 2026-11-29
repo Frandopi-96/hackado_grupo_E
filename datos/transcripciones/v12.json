@@ -1,0 +1,237 @@
+{
+  "video_id": "v12",
+  "origen": "whisper",
+  "duracion_s": 935,
+  "segmentos": [
+    {
+      "inicio": 1.6,
+      "fin": 20.7,
+      "texto": "Hola, ¿qué tal? Bienvenidos a todos a otra entrega de este curso de programación en Python en el que vamos a comenzar a trabajar con archivos externos. Concretamente en este vídeo y en los siguientes vamos a ver cómo trabajar con ficheros externos de texto y para ello vamos a utilizar el módulo estándar de Python I.O."
+    },
+    {
+      "inicio": 21.2,
+      "fin": 40.4,
+      "texto": "¿Qué sentido o qué objetivo tiene el trabajar con archivos externos a la hora de programar en Python? Bueno, pues el principal objetivo es la persistencia de datos. ¿Qué es la persistencia de datos? Pues la posibilidad de guardar los datos que has estado utilizando en esa aplicación Python en la que estás trabajando,"
+    },
+    {
+      "inicio": 40.5,
+      "fin": 57.2,
+      "texto": "la que estás programando, para que no se pierdan. Hasta ahora, todos los programas Python que hemos realizado, la información que hemos manejado en esos programas de Python se perdía al cerrar el archivo. Si guardábamos un valor en una variable, pues evidentemente si cerramos ese archivo en el que estamos trabajando,"
+    },
+    {
+      "inicio": 57.2,
+      "fin": 74.3,
+      "texto": "en ese archivo de Python, pues esa variable y la información que hay en su interior se pierde. La persistencia de datos consiste en, de alguna forma, almacenar esos datos que ha sido manejando durante la ejecución del programa para que no se pierdan y, de esta forma, tener disponible esa información,"
+    },
+    {
+      "inicio": 74.5,
+      "fin": 90.6,
+      "texto": "esos datos, en un futuro, para trabajar con ellos en la misma aplicación o incluso en otras aplicaciones. Entonces, a la hora de almacenar datos para que no se pierdan, tenemos dos alternativas. Guardar esos datos en archivos externos, que es lo que nos va a ocupar los próximos vídeos"
+    },
+    {
+      "inicio": 90.6,
+      "fin": 108.5,
+      "texto": "Y guardar esa información en bases de datos que lo trabajaremos, lo veremos más adelante en este curso Bien, a la hora de guardar la información en archivos externos, hay archivos de muchos tipos Tenemos por ejemplo archivos binarios, tenemos archivos de texto plano"
+    },
+    {
+      "inicio": 108.5,
+      "fin": 128.4,
+      "texto": "Y luego pues dentro de cada una de estas categorías a su vez tenemos muchos diferentes tipos de archivos Vamos a ver cómo guardar la información en archivos externos de texto plano para poder guardar texto Y vamos a ver cuáles son las fases necesarias para guardar esta información en archivos externos, sean del tipo que sean"
+    },
+    {
+      "inicio": 128.4,
+      "fin": 155.9,
+      "texto": "Estas fases son cuatro, lo primero que debemos hacer es crear un archivo, un archivo externo Una vez que ese archivo externo se ha creado debemos abrirlo Una vez que está abierto manipularemos ese archivo pues o bien para introducir información en él o bien para leer la información que hay almacenada en ese archivo externo y por último cuando ya has terminado de trabajar y manipular ese archivo lo cerramos."
+    },
+    {
+      "inicio": 155.9,
+      "fin": 178.3,
+      "texto": "Esas son las cuatro fases. Vamos a trasladar todo esto a la práctica creando un sencillo programa de Python que creará un archivo de texto en el mismo directorio donde estamos creando ese programa Python, abriremos ese archivo de texto, agregaremos y leeremos texto del archivo y lo cerraremos. Así que vamos a ello."
+    },
+    {
+      "inicio": 178.3,
+      "fin": 197.6,
+      "texto": "Como dije hace un instante, para realizar todo este tipo de operaciones con archivos externos vamos a tener que trabajar con el módulo I.O. de la biblioteca estándar de Python Es muy recomendable que vayáis a la documentación de Python que ya os he indicado en otras clases anteriores"
+    },
+    {
+      "inicio": 197.6,
+      "fin": 221.0,
+      "texto": "y que en esta documentación vayáis a Library Reference y aquí busquéis ese módulo I.O. y le echéis un vistazo Bueno, si utilizamos el buscador del navegador de turno, lo encontrará rápidamente, ¿no? Fijaos que aquí me dice Core Tools for Working with Streams, es decir, herramientas de núcleo para trabajar con flujos de datos, con streams."
+    },
+    {
+      "inicio": 221.5,
+      "fin": 259.0,
+      "texto": "Los streams son flujos de datos que nos permiten trabajar con archivos externos en las dos direcciones, es decir, desde el programa hacia afuera y también desde fuera hacia el programa. Bien, pues si pulsamos en este módulo IO, pues yo recomiendo que echéis un vistazo a toda esta documentación, un vistazo por encima, no hace falta que sea muy exhaustivo, pues para tener una noción de cuáles son los métodos que podemos utilizar a la hora de trabajar con este módulo para manipular archivos externos y bueno, pues después de echar el vistazo seguramente tendréis más claro cómo se trabaja con este módulo."
+    },
+    {
+      "inicio": 259.0,
+      "fin": 276.0,
+      "texto": "Dicho esto, pues vamos a abrir Sublime y vamos a comenzar a trabajar Una vez abierto, vamos a crear en primer lugar un nuevo programa de Python Esto lo debo de guardar en la carpeta que hemos estado utilizando durante todo el curso"
+    },
+    {
+      "inicio": 276.0,
+      "fin": 298.8,
+      "texto": "Yo la tengo en el escritorio, se llama Python Y aquí voy a crear un archivo al cual voy a llamar, por ejemplo, manejoarchivos.py Y bien, pues lo primero que debemos hacer es importar ese módulo IO que hemos estado viendo en la biblioteca de Python."
+    },
+    {
+      "inicio": 299.1,
+      "fin": 321.0,
+      "texto": "Entonces ya sabemos cuál es la directiva, from IO import y vamos a de momento importar el único método que vamos a necesitar, que es el método open para poder abrir un archivo externo. Y una vez que hemos hecho esto, pues vamos a ver cómo crear un archivo externo en el que almacenaremos, pues, una frase, ¿no?"
+    },
+    {
+      "inicio": 321.7,
+      "fin": 363.8,
+      "texto": "Ese archivo externo lo voy a llamar, por ejemplo, archivo-bajotexto, y vamos a decir que es igual a open, abrimos, y este método open nos va a pedir dos argumentos. Uno de ellos es el nombre del archivo que queremos abrir, Y otro, el segundo argumento es el modo en el que lo vamos a abrir. Un archivo lo podemos abrir en modo lectura, si queremos leer solamente la información que hay almacenada en él, lo podemos abrir en modo escritura, si vamos a agregar información en ese archivo, que es lo que queremos nosotros en este caso, también lo podemos abrir en modo append para agregar información a un archivo que ya existe y que ya tiene información en su interior."
+    },
+    {
+      "inicio": 363.8,
+      "fin": 380.8,
+      "texto": "De momento a nosotros el que nos interesa es el modo escritura. Entonces el primer argumento como decía va a ser el nombre del archivo que lo voy a llamar por ejemplo archivo.txt, y el segundo argumento que ha de ir también entre comillas es una w de write para abrirlo en modo escritura."
+    },
+    {
+      "inicio": 380.8,
+      "fin": 394.6,
+      "texto": "Bueno, pues si de momento solamente con esto guardamos cambios y ejecutamos nuestro programa, vemos que no nos dice nada, pero si nos vamos a la carpeta donde estamos guardando todos nuestros archivos Python,"
+    },
+    {
+      "inicio": 396.4,
+      "fin": 413.4,
+      "texto": "pues observaremos como ya tenemos un archivo externo. Acabamos de crear con el método Open, porque si no existe el archivo, automáticamente Open lo crea. un archivo de texto. Si abrimos ese archivo de texto, vemos que no hay absolutamente nada en su interior, pero bueno, por lo menos ya está creado."
+    },
+    {
+      "inicio": 413.9,
+      "fin": 430.6,
+      "texto": "La cosa está en ver cómo incluir o escribir información, texto, dentro de este archivo. Entonces, para ello, volvemos otra vez a nuestro código y lo que vamos a hacer va a ser crear una variable, a la cual voy a llamar, por ejemplo, frase, que va a tener, por ejemplo, lo siguiente,"
+    },
+    {
+      "inicio": 430.6,
+      "fin": 449.1,
+      "texto": "Estupendo día para estudiar Python, por ejemplo. Y aquí, con un barra n, dentro de lo que es el string, vamos a hacer un salto de línea. ¿Hoy qué día es? Hoy es miércoles. El miércoles, por ejemplo. No se me ocurre otra cosa, ¿no?"
+    },
+    {
+      "inicio": 449.9,
+      "fin": 470.0,
+      "texto": "Bien, una vez que hemos creado esta variable, le tenemos que decir a nuestro programa que incluya el contenido de esta variable en el archivo que hemos creado hace un instante. ¿Y eso cómo lo hacemos? Pues utilizando el nombre del archivo, le hemos llamado archivo texto, punto, y a continuación el método write de escritura."
+    },
+    {
+      "inicio": 470.0,
+      "fin": 496.9,
+      "texto": "Y el argumento que nos pide este método write es únicamente qué queremos escribir y en este caso la variable que contiene el texto. Si recordáis las fases en la manipulación de un archivo externo que hemos visto al comienzo de este vídeo,"
+    },
+    {
+      "inicio": 497.5,
+      "fin": 513.2,
+      "texto": "Pues una era la creación, ya lo hemos hecho, otra es la apertura, son dos instrucciones en una, creación y apertura con el método Open, también está hecho. A continuación, manipulación, una vez que el archivo está abierto, lo acabamos de hacer con el método Write y la última fase era la fase de cierre."
+    },
+    {
+      "inicio": 513.4,
+      "fin": 532.1,
+      "texto": "Después de haber manipulado ese archivo y haber incluido en él la información, hay que cerrarlo y eso lo conseguimos con el método Close. Bien, pues una vez que hemos hecho todo esto, guardamos cambios, ejecutamos nuestro programa Sublime, en este caso no nos dice nada, pero si vamos a la carpeta donde tenemos guardado nuestro archivo y lo abrimos,"
+    },
+    {
+      "inicio": 532.4,
+      "fin": 548.5,
+      "texto": "pues comprobamos que efectivamente ya sí que tiene la información. Bien, pues hemos conseguido crear un archivo, abrirlo, utilizando el método Open, manipularlo, escribiendo información en él, la información que tengo almacenada en una variable de mi programa de Python"
+    },
+    {
+      "inicio": 548.5,
+      "fin": 564.2,
+      "texto": "y por último cerrar ese archivo. Cuando hablamos de cerrar no hacemos referencia a cerrar el archivo desde Windows, por supuesto, por si hay alguien que le confunde, sino cerrar el archivo que hemos abierto en memoria"
+    },
+    {
+      "inicio": 564.2,
+      "fin": 579.1,
+      "texto": "desde nuestro programa Python. Y bien, una vez que hemos completado todo este proceso vamos a ver ahora cómo abrir un archivo, no en modo escritura, write, sino en modo lectura, read. Bueno, pues sería muy sencillo."
+    },
+    {
+      "inicio": 579.2,
+      "fin": 601.1,
+      "texto": "Vamos a ignorar estas tres líneas de código, nos sirve la primera, y lo único que habría que modificar es el segundo argumento del método open, cambiando la w de write por una r de read. Con esto le decimos que vamos a abrir este archivo que ya existe en modo lectura. Y para leer la información que hay en ese archivo, podemos crear una variable, a la cual voy a llamar, por ejemplo,"
+    },
+    {
+      "inicio": 601.1,
+      "fin": 618.2,
+      "texto": "texto y dentro de esa variable pues almacenamos lo que se lee del archivo texto, es decir archivo texto punto read, lo conseguimos utilizando el método read. Bueno es muy sencillo, le estamos diciendo que lea lo que hay dentro de ese archivo y lo almacene en esa"
+    },
+    {
+      "inicio": 618.2,
+      "fin": 637.1,
+      "texto": "variable. Una vez que hemos hecho esto, como ya hemos terminado de manipular ese archivo, pues lo podemos cerrar utilizando el nombre del archivo y el método close. Y ahora si queremos, si se nos antoja, como toda esa información a pesar de que el archivo ya ha sido cerrado la tenemos almacenada en la"
+    },
+    {
+      "inicio": 637.1,
+      "fin": 659.8,
+      "texto": "variable texto, pues podemos imprimir esa información, print texto. Si guardamos cambios y ejecutamos, vemos como efectivamente Python Sublime nos muestra la información que hay almacenada en el archivo externo de texto archivo.txt. A la hora de leer la información que hay almacenada"
+    },
+    {
+      "inicio": 659.8,
+      "fin": 680.0,
+      "texto": "dentro de un archivo utilizamos el método read, pero también hay otro método que nos puede ser bastante útil que es el método readlines. Este método readlines lo que hace, como su nombre indica, es leer la información que hay almacenada en el archivo línea a línea y almacenar esa información en una lista. Y eso pues nos va a permitir"
+    },
+    {
+      "inicio": 680.0,
+      "fin": 696.2,
+      "texto": "tanto realizar acciones de búsqueda de una forma más sencilla como de manipulación de la información que hay almacenada en ese archivo. Si lo tengo en una lista, como ya hemos visto en este curso, cómo manejar listas, disponemos de un montón de herramientas para acceder y manipular esa información."
+    },
+    {
+      "inicio": 697.9,
+      "fin": 715.8,
+      "texto": "¿Cómo sería? Bueno, pues es muy sencillo. Vamos a dejar solamente la primera línea, que es idéntica, porque lo voy a abrir en modo lectura, y ahora voy a crear una variable a la cual llamo, por ejemplo, líneas-bajotexto y aquí decimos que esto es igual a archivotexto.readlines."
+    },
+    {
+      "inicio": 717.8,
+      "fin": 735.0,
+      "texto": "Bien, pues lo que hace automáticamente este método, como decía, es guardar la información dentro de una lista que corresponderá a líneas de texto. Hemos convertido esta variable, líneas de texto, en una lista manipulable. Como ya tenemos la información guardada, pues lo que hacemos es cerrar el archivo utilizando el método close"
+    },
+    {
+      "inicio": 735.0,
+      "fin": 755.3,
+      "texto": "Y ahora, si nosotros le decimos que nos imprima líneas texto, descubriremos cómo efectivamente, guardando cambios y ejecutando, se trata de una lista. Fijaros en los corchetes de apertura y de cierre y lo que hace es almacenar dentro de esa lista cada línea de texto."
+    },
+    {
+      "inicio": 755.3,
+      "fin": 777.5,
+      "texto": "Es decir, cada línea de texto corresponde a un elemento de lista. Fijaos que en este caso el barra n, que nosotros hemos incluido, pues lo trata como si fuese un texto más, ¿no? Nos lo incluye. Nuestro archivo es muy sencillo, solamente tiene dos líneas, pero bueno, imaginaos que tuviese más líneas y quisiéramos acceder a cada una de esas líneas. ¿Cómo lo haríamos?"
+    },
+    {
+      "inicio": 777.5,
+      "fin": 795.8,
+      "texto": "Por ejemplo, ¿cómo accedemos solamente a la primera línea? Bien, pues a la hora de imprimir, como se trata de una lista y ya sabemos cómo manejarlas, si nosotros le indicamos que queremos acceder al elemento con índice cero de esa lista, guardamos cambios, ejecutamos, pues estamos accediendo solamente al primer elemento."
+    },
+    {
+      "inicio": 795.8,
+      "fin": 814.6,
+      "texto": "Y si a partir de aquí, pues cambiáis el índice, pues iréis accediendo a las diferentes líneas de texto que se encuentran en ese archivo. Y a partir de aquí podéis jugar con bucles for, como ya hemos hecho anteriormente en el curso, para recorrer todos los elementos de una lista uno a uno,"
+    },
+    {
+      "inicio": 814.9,
+      "fin": 838.6,
+      "texto": "o combinándolo con condicionales, buscar un elemento en concreto. Bien, ya hemos visto cómo abrir un archivo en modo escritura con wwrite, modo lectura con read, vamos a ver cómo abrir un archivo para agregar información, recordamos que ese archivo pues tiene de momento dos líneas de texto, vamos a agregar una tercera línea de texto, ¿cómo lo haríamos?"
+    },
+    {
+      "inicio": 839.4,
+      "fin": 858.9,
+      "texto": "Prescindimos de las últimas líneas, dejamos la primera, y lo único que debemos hacer es pasarle al método open, como segundo argumento, una A de append. Bien, esto lo que hace es abrir el archivo en modo extensión, o añadir, agregar, o como lo queramos llamar."
+    },
+    {
+      "inicio": 858.9,
+      "fin": 875.3,
+      "texto": "Y ahora lo único que hay que hacer es utilizar este archivo, junto con el método write, para escribir la nueva línea. Lo primero que voy a hacer va a ser incluir un salto de línea para que esta línea no la escriba a continuación de la segunda, sino que sea una tercera línea."
+    },
+    {
+      "inicio": 876.3,
+      "fin": 892.9,
+      "texto": "Y aquí vamos a poner, por ejemplo, siempre es una buena ocasión para estudiar Python, que no es verdad, pero queda muy bien. Y ahora pues vamos a cerrar este archivo, archivo texto punto close. Guardamos cambios, ejecutamos."
+    },
+    {
+      "inicio": 892.9,
+      "fin": 925.4,
+      "texto": "Aquí evidentemente Sublime no nos dice nada, pero si nos vamos a nuestra carpeta y abrimos el archivo de texto, vemos como efectivamente tenemos una tercera línea más. Así que recapitulándolo, así que recapitulando todo lo que hemos visto, ya sabemos cómo crear un archivo, cómo abrirlo, cómo leer la información que hay en él, cómo escribir información, cómo añadir información."
+    },
+    {
+      "inicio": 925.4,
+      "fin": 935.4,
+      "texto": "Bueno, vamos a dejar este vídeo en el punto en el que nos encontramos Y os digo lo de siempre Os invito a que permanezcáis atentos a la próxima entrega Hasta entonces, que os vaya bien"
+    }
+  ]
+}

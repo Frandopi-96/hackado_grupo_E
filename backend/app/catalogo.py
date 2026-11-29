@@ -1,27 +1,20 @@
-"""Lectura validada del catálogo local de cursos acordado en SPEC.md."""
+"""Cursos y módulos para HU2, leídos del catálogo del proyecto (datos/catalogo.json).
 
-import json
-from functools import lru_cache
-from pathlib import Path
+Es el mismo catálogo que usan la IA, el test previo (HU4) y GET /api/catalogo: un solo
+sitio para el contenido. Aquí solo se toman el curso y sus módulos.
+"""
 
 from pydantic import TypeAdapter
 
 from .esquemas import CursoCatalogo
+from .ia import catalogo as catalogo_ia
 
 
-@lru_cache(maxsize=1)
 def cursos_catalogo() -> tuple[CursoCatalogo, ...]:
-    ruta = Path(__file__).with_name("catalogo.json")
-    contenido = json.loads(ruta.read_text(encoding="utf-8"))
-    cursos = TypeAdapter(list[CursoCatalogo]).validate_python(contenido["cursos"])
-    ids = [curso.id for curso in cursos]
-    if not cursos or len(ids) != len(set(ids)):
-        raise ValueError("El catálogo debe incluir cursos con ID único")
-    for curso in cursos:
-        modulos = [modulo.id for modulo in curso.modulos]
-        if len(modulos) != len(set(modulos)):
-            raise ValueError("Los módulos de cada curso deben tener ID único")
-    return tuple(cursos)
+    cursos = [{"id": c["id"], "titulo": c["titulo"], "descripcion": c.get("descripcion", ""),
+               "modulos": [{"id": m["id"], "titulo": m["titulo"]} for m in c["modulos"]]}
+              for c in catalogo_ia.cursos()]
+    return tuple(TypeAdapter(list[CursoCatalogo]).validate_python(cursos))
 
 
 def buscar_curso(curso_id: str) -> CursoCatalogo | None:

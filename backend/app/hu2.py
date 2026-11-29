@@ -16,15 +16,15 @@ from .esquemas import (
     CursoInscrito, CursosOut, InscripcionOut, ItinerarioGenerado,
     ItinerarioOut, ModuloItinerarioOut, PerfilOut, SesionItinerarioOut,
 )
-from .selector_hu2 import SelectorLocal
+from .selector_hu2 import SelectorIA
 
 router = APIRouter(prefix="/api/cursos", tags=["cursos e itinerarios"])
 logger = logging.getLogger(__name__)
 
 
 def obtener_selector():
-    """Planificador local sustituible sin afectar al contrato de la API."""
-    return SelectorLocal()
+    """Selector de IA (con plan B por reglas). Los tests lo sustituyen por un doble."""
+    return SelectorIA()
 
 
 def _curso_o_404(curso_id: str):
@@ -132,7 +132,7 @@ def leer_itinerario(
     if guardado and guardado["perfil_fingerprint"] == fingerprint:
         return _con_titulos(curso, guardado["sesiones"])
 
-    # El planificador local solo recibe campos cerrados y el mapa del curso.
+    # El Selector solo recibe los campos cerrados del perfil y el id del curso.
     try:
         propuesta = selector.generar(perfil, mapa)
     except Exception as exc:

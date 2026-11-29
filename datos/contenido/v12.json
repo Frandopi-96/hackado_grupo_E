@@ -1,0 +1,125 @@
+{
+  "video_id": "v12",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v12-f1": {
+      "enunciado": "¿Qué significa persistencia de datos?",
+      "opciones": [
+        "Que los datos se borran al cerrar",
+        "Que los datos se guardan y siguen ahí al cerrar el programa",
+        "Que el programa no termina",
+        "Que los datos se repiten"
+      ],
+      "correcta": 1,
+      "explicacion": "Guardar en un archivo permite recuperar los datos en otra ejecución."
+    },
+    "v12-f2": {
+      "enunciado": "¿Qué hace open('notas.txt', 'w') si el archivo no existe?",
+      "opciones": [
+        "Da error",
+        "Lo crea",
+        "Lo lee",
+        "Lo borra"
+      ],
+      "correcta": 1,
+      "explicacion": "El modo 'w' (escritura) crea el archivo si no existe."
+    },
+    "v12-f3": {
+      "enunciado": "¿Por qué hay que llamar a close() al terminar?",
+      "opciones": [
+        "Para borrar el archivo",
+        "Para cerrar el archivo y liberarlo",
+        "Para leerlo",
+        "No hace falta nunca"
+      ],
+      "correcta": 1,
+      "explicacion": "Cerrar el archivo termina de guardar los cambios y lo libera."
+    },
+    "v12-f4": {
+      "enunciado": "¿Qué devuelve readlines()?",
+      "opciones": [
+        "Todo el texto en una cadena",
+        "Una lista con cada línea del archivo",
+        "El número de líneas",
+        "La primera línea"
+      ],
+      "correcta": 1,
+      "explicacion": "read() devuelve todo el texto junto; readlines(), una lista de líneas."
+    },
+    "v12-f5": {
+      "enunciado": "Quieres añadir texto al final de un archivo sin borrar lo que tiene. ¿Qué modo usas?",
+      "opciones": [
+        "'w'",
+        "'a'",
+        "'r'",
+        "'x'"
+      ],
+      "correcta": 1,
+      "explicacion": "'a' (append) añade al final; 'w' borraría el contenido anterior."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Qué ocurre si abres con 'w' un archivo que ya tiene texto?",
+      "opciones": [
+        "Se añade al final",
+        "Se borra su contenido",
+        "Da error",
+        "Se abre en solo lectura"
+      ],
+      "correcta": 1,
+      "explicacion": "El modo escritura empieza el archivo de cero; para añadir se usa 'a'."
+    },
+    {
+      "enunciado": "¿Cuál es el orden correcto para trabajar con un archivo?",
+      "opciones": [
+        "Cerrar, abrir, escribir",
+        "Abrir, manipular, cerrar",
+        "Escribir, abrir, cerrar",
+        "Manipular, cerrar, abrir"
+      ],
+      "correcta": 1,
+      "explicacion": "Primero se abre (o se crea), después se lee o escribe y al final se cierra."
+    },
+    {
+      "enunciado": "¿Con qué modo abres un archivo solo para leerlo?",
+      "opciones": [
+        "'r'",
+        "'w'",
+        "'a'",
+        "'l'"
+      ],
+      "correcta": 0,
+      "explicacion": "'r' es lectura."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "Modo 'w'",
+      "explicacion": "Escritura: crea el archivo o borra su contenido si ya existe.",
+      "pregunta": "¿'w' conserva el texto anterior?",
+      "respuesta": "No."
+    },
+    {
+      "concepto": "Modo 'a'",
+      "explicacion": "Añadir: escribe al final sin borrar lo que había.",
+      "pregunta": "¿Qué modo añade al final?",
+      "respuesta": "'a'."
+    },
+    {
+      "concepto": "close()",
+      "explicacion": "Cierra el archivo al terminar para guardar y liberarlo.",
+      "pregunta": "¿Qué haces al acabar con un archivo?",
+      "respuesta": "Cerrarlo con close()."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Escribe un programa que cree el archivo diario.txt, escriba una frase, lo cierre y después lo abra en modo lectura para mostrar su contenido.",
+    "criterios": [
+      "Abre el archivo en modo 'w' y escribe con write()",
+      "Cierra el archivo con close()",
+      "Lo vuelve a abrir en modo 'r' y muestra el contenido con read()"
+    ],
+    "solucion_referencia": "f = open('diario.txt', 'w')\nf.write('Hoy he aprendido a usar archivos')\nf.close()\nf = open('diario.txt', 'r')\nprint(f.read())\nf.close()"
+  }
+}

@@ -54,6 +54,17 @@
                       </div>
                       <h3 class="hu2-module__title" x-text="modulo.titulo"></h3>
                       <p class="hu2-module__reason" x-text="modulo.motivo"></p>
+                      <ul class="hu2-videos" x-show="modulo.videos && modulo.videos.length">
+                        <template x-for="video in (modulo.videos || [])" :key="video.id">
+                          <li>
+                            <a class="hu2-video" :href="`/video.html?v=${encodeURIComponent(video.id)}`">
+                              <span class="hu2-video__title" x-text="video.titulo"></span>
+                              <span class="hu2-video__tag" x-show="video.tipo === 'opcional'">Opcional</span>
+                            </a>
+                            <p class="hu2-video__reason" x-show="video.tipo === 'opcional' && video.motivo" x-text="video.motivo"></p>
+                          </li>
+                        </template>
+                      </ul>
                     </article>
                   </template>
                 </div>
@@ -83,8 +94,9 @@
           const cursos = await HU2Servicio.cursos();
           if (cursos.status === 401) { location.href = '/login.html'; return; }
           if (!cursos.ok) { this.error = cursos.error; this.cargando = false; return; }
-          if (!cursos.datos.inscritos.some(curso => curso.id === 'python')) { location.href = '/cursos.html'; return; }
-          const itinerario = await HU2Servicio.itinerario('python');
+          const curso = cursos.datos.inscritos[0];
+          if (!curso) { location.href = '/cursos.html'; return; }
+          const itinerario = await HU2Servicio.itinerario(curso.id);
           if (itinerario.status === 401) { location.href = '/login.html'; return; }
           if (!itinerario.ok) { this.error = itinerario.error; this.cargando = false; return; }
           this.sesiones = itinerario.datos.sesiones;

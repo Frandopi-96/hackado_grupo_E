@@ -1,0 +1,312 @@
+{
+  "video_id": "v03",
+  "origen": "whisper",
+  "duracion_s": 1286,
+  "segmentos": [
+    {
+      "inicio": 1.7,
+      "fin": 18.4,
+      "texto": "Hola, ¿qué tal? Bienvenidos a todos a otra entrega de este curso de programación en Python en el que nos estamos introduciendo poco a poco en la sintaxis básica del lenguaje, poco a poco y desde cero. Eso implica que vamos a tener que ver en este vídeo aspectos tan básicos,"
+    },
+    {
+      "inicio": 18.6,
+      "fin": 41.8,
+      "texto": "pero a la vez tan importantes como los tipos de datos que podemos manejar en Python, qué operadores podemos utilizar y qué es una variable y cómo definir una variable en este lenguaje de programación. Como podéis ver son temas extremadamente básicos y fundamentales y digo esto porque sé que es muy probable que la mayoría de los que estáis escuchando tenéis totalmente superado este tema"
+    },
+    {
+      "inicio": 41.8,
+      "fin": 77.0,
+      "texto": "Sabéis lo que es un tipo de datos, sabéis lo que es un operador y también sabéis lo que es una variable porque tenéis conocimientos en otros lenguajes de programación Y el concepto es sí, pues es común a todos los lenguajes de programación También sé que es más que probable que muchos de vosotros ya hayáis hecho vuestras cosas en Python y tengáis estos temas totalmente superados. Os pido a esas personas pues que tengáis un poco de paciencia y sobre todo de empatía porque aunque no lo creáis hay personas que están viendo este vídeo sin tener ningún conocimiento ni de Python ni de programación."
+    },
+    {
+      "inicio": 77.0,
+      "fin": 96.3,
+      "texto": "Así que aquellos que ya domináis la materia os pido por favor que en vez de aguantar los 15 minutos que va a durar este vídeo y comentar al final que es muy básico y que ya lo sabíais que os reincorporéis al curso en el vídeo 25 o si queréis pues consultéis otros cursos que hay en YouTube muchos más cortos y breves que los míos"
+    },
+    {
+      "inicio": 96.3,
+      "fin": 112.8,
+      "texto": "Así que vamos ya sin más dilación a ver qué tipo de datos podemos tener, podemos manejar en este lenguaje de programación en Python Si recordáis en vídeos anteriores hemos mencionado que una de las características principales de Python es su simplicidad"
+    },
+    {
+      "inicio": 112.8,
+      "fin": 131.4,
+      "texto": "Y esto se traduce también en los tipos de datos que podemos manejar en Python Aquellos que vengáis de otros lenguajes de programación, bueno pues veréis que el listado de tipos de datos pues es bastante más largo En Python fundamentalmente vamos a manejar tres tipos de datos, los numéricos, los textos y los booleanos"
+    },
+    {
+      "inicio": 131.4,
+      "fin": 151.5,
+      "texto": "Los numéricos a su vez se desglosan en tres subtipos que son los números enteros, los números decimales o de coma flotante y los números complejos aunque estos no los vamos a utilizar en este curso. Se van a utilizar los números complejos pues para hacer cálculos matemáticos muy complejos que en este curso no creo que lleguemos a ello."
+    },
+    {
+      "inicio": 151.5,
+      "fin": 175.3,
+      "texto": "Y luego también tenemos los textos, los textos que como ya hemos mencionado en vídeos anteriores, si no recuerdo mal, porque ya tengo un cacao de todos los cursos que tengo en el canal importante, pero creo que en este curso lo he mencionado, los textos han de ir entre comillas, esas comillas pueden ser dobles, pueden ser simples, veremos a lo largo del curso cuándo utilizar las dobles, las simples, las dos a la vez, etc."
+    },
+    {
+      "inicio": 175.3,
+      "fin": 201.1,
+      "texto": "E incluso en este lenguaje de programación Python, los textos pueden llevar comilla triple, y eso es algo que veremos en este vídeo, para ser una característica que otros lenguajes no tienen. Y luego tenemos los datos de tipo booleanos, comunes a casi todos los lenguajes de programación, y es muy sencillo porque estos datos de tipo booleanos pueden ser solamente, o pueden tener dos valores, o true o false, o verdad o mentira."
+    },
+    {
+      "inicio": 203.9,
+      "fin": 221.7,
+      "texto": "Esta diapositiva que veis en pantalla y las dos siguientes, las voy a dejar en formato JPG para que os las podáis descargar desde un enlace que vais a ver en la descripción de este vídeo, por si queréis tenerlas de referencia. Para aquellos que comenzáis en este lenguaje de programación o incluso para aquellos que comenzáis a programar,"
+    },
+    {
+      "inicio": 222.2,
+      "fin": 242.7,
+      "texto": "pues puede ser interesante que tengáis este JPG, esta imagen de referencia. Vamos ahora con los operadores que podemos utilizar en Python. En esta lista de operadores, que es un poco más extensa que la que hemos visto de los tipos, falta algún operador, pero bueno, se utiliza poco y la verdad no he querido abrumaros con todos los operadores que podemos tener."
+    },
+    {
+      "inicio": 243.1,
+      "fin": 263.8,
+      "texto": "Aquí he puesto los principales. Los operadores en Python se dividen en cinco categorías. Los aritméticos, los operadores de comparación, los lógicos, los operadores de asignación y unos operadores especiales. Los aritméticos creo que todos los conocemos, porque son operadores con los que vamos a poder realizar operaciones matemáticas."
+    },
+    {
+      "inicio": 263.8,
+      "fin": 280.2,
+      "texto": "fundamental en los lenguajes de programación, como por ejemplo la operación suma, resta, multiplicación, división, módulo exponente y división entera. Cada una de estas operaciones, pues en Python se utiliza el símbolo que veis en pantalla,"
+    },
+    {
+      "inicio": 280.2,
+      "fin": 300.5,
+      "texto": "pues para la suma al de más, para la multiplicación el asterisco, módulo el porcentaje, exponente, pues doble asterisco y división entera dos barras. Ahora veremos qué es esto de la división entera y veremos un ejemplo rápido, sencillo de cómo utilizar estos operadores. Tenemos los operadores de comparación, como podemos ver en pantalla, pues necesarios en cualquier"
+    },
+    {
+      "inicio": 300.5,
+      "fin": 324.1,
+      "texto": "lenguaje de programación para comparar, pues, dos valores, dos condiciones, etcétera, ¿no? Entonces tenemos el operador de igualdad, igual que, doble igual, diferente que, mayor que, menor que, etcétera. Los operadores lógicos para poder evaluar más de una condición a la vez, como es el operador AND, el OR y el NOT, los de asignación para asignar valores a variables, como podemos ver en pantalla,"
+    },
+    {
+      "inicio": 324.3,
+      "fin": 341.3,
+      "texto": "pues son todos estos que vemos aquí, y unos operadores especiales que son muy útiles en Python, como es el operador IS, ISNOT, IN y NOT IN. Sobre todo, pues a la hora de comprobar si un valor en concreto se encuentra dentro de una secuencia de valores, pues estos operadores vienen muy bien."
+    },
+    {
+      "inicio": 341.3,
+      "fin": 364.0,
+      "texto": "Los iremos utilizando poco a poco a lo largo del curso, así que, bueno, pues se irá viendo su explicación, como digo, a medida que el curso avance. Y si en cualquier lenguaje de programación, para empezar a trabajar con él, debemos tener claros los tipos y los operadores, pues también debemos tener claro a la hora de manejar cualquier lenguaje qué es una variable."
+    },
+    {
+      "inicio": 364.0,
+      "fin": 402.0,
+      "texto": "La definición de variable es común a cualquier lenguaje de programación. Una variable es un espacio en la memoria del ordenador donde se almacenará un valor que podrá cambiar durante la ejecución del programa. Es decir, el valor que almacenas en la variable, a lo largo del tiempo que dura el programa en ejecución, ese valor puede cambiar. Es decir, al comienzo de la ejecución del programa puede tener un valor en concreto y, pues, a medida que avanza la ejecución, por ejemplo, en mitad de la ejecución del programa, ese valor puede cambiar. A la finalización del programa, pues, puede volver a cambiar otra vez. De ahí el nombre, variable, puede cambiar, puede variar."
+    },
+    {
+      "inicio": 402.0,
+      "fin": 418.5,
+      "texto": "gráficamente, pues para aquellos que no tengan conocimientos en programación pues sería lo siguiente, imaginaos que tenemos la memoria del ordenador la memoria RAM, vamos a representarla como un espacio físico como podemos ver en pantalla aquí en azul, dependiendo del ordenador"
+    },
+    {
+      "inicio": 418.5,
+      "fin": 452.7,
+      "texto": "pues la memoria será mayor o menor, una variable, cuando tú la creas cuando la defines, internamente lo que estás haciendo es asignar dentro de la memoria de ese ordenador un espacio Y ese espacio lo podrás rellenar con un valor, y ese valor, por ejemplo el número 5, pues puede cambiar durante la ejecución del programa, es decir, que al comenzar la ejecución del programa, la variable almacena en su interior el número 5, pero al finalizar el programa, pues quién sabe, a lo mejor ese mismo espacio, esa misma variable almacena un 7, es una variable."
+    },
+    {
+      "inicio": 452.7,
+      "fin": 471.0,
+      "texto": "Bueno, pues vamos a trabajar con nuestro editor de texto Sublime Text, con estos conceptos básicos que acabamos de ver. Bueno, pues aquí tenemos Sublime Text y he recibido bastantes preguntas, bastantes comentarios acerca de este editor de texto."
+    },
+    {
+      "inicio": 471.6,
+      "fin": 491.9,
+      "texto": "Y os tengo que decir que yo he trabajado con Sublime en el pasado, pero no es el editor de texto con el que más he trabajado. Aquellos que me conocéis de otros cursos sabéis mi preferencia por otros editores de texto que son de pago. ¿Qué ocurre? Que como este es gratuito y por aclamación popular, porque me habéis, desde que comencé con el canal, enviado miles de mensajes"
+    },
+    {
+      "inicio": 491.9,
+      "fin": 508.9,
+      "texto": "diciéndome que por qué no utilizo Sublime Test, bueno, pues en este curso lo voy a utilizar. Este editor de texto tiene infinidad de plugins, pero muchísimos, que te facilitan la vida. Y yo no los conozco todos, no conozco ni siquiera un 10% de todos los que pueda tener."
+    },
+    {
+      "inicio": 508.9,
+      "fin": 527.1,
+      "texto": "Y tampoco conozco todas las funciones que tiene este excelente editor de texto. Pero para eso tenemos una excelente herramienta, que lo he dicho en otros cursos y lo vuelvo a decir en este, que es la mejor herramienta del programador. Y no solamente la mejor herramienta del programador, sino la mejor herramienta del informático,"
+    },
+    {
+      "inicio": 527.3,
+      "fin": 543.3,
+      "texto": "que es Google u otros buscadores. Pero a mí en concreto me gusta este. Tú le puedes preguntar lo que quieras a Google, que si se lo sabes preguntar, Pues seguramente allí es la respuesta Así que todas esas preguntas de"
+    },
+    {
+      "inicio": 543.3,
+      "fin": 561.3,
+      "texto": "Oye, tú sabes el plugin que se puede hacer esto El plugin que se puede hacer lo otro Cómo puedo hacer no sé qué en Sublime Test Cómo puedo instalar tal elemento en Sublime Test Bueno, pues pregúntaselo a Google Y seguro que te dará respuesta Nosotros de momento nos vamos a ir"
+    },
+    {
+      "inicio": 561.3,
+      "fin": 592.4,
+      "texto": "Una vez que hemos abierto Sublime Test A Tools, Sublime Repel, Python, Python Y aquí ya podemos empezar a ver algunas de las cosas que hemos visto hasta ahora. Vamos a hablar de los operadores. Algunos operadores yo creo que es bastante sencillo el saber para qué sirven. Se puede utilizar la consola de Python a modo de calculadora, por ejemplo, si quieres utilizar el operador suma del que hemos hablado anteriormente, pues tú le dices a Python 5 más 6, de esta forma tan sencilla, pulsas Enter y automáticamente realiza la operación."
+    },
+    {
+      "inicio": 592.4,
+      "fin": 607.5,
+      "texto": "No creo que haya dificultad con el operador suma, resta, multiplicación y división. Pero a lo mejor sí que hay alguna dificultad con el operador módulo, exponente y división entera. Vamos a ver el primer operador del que hablo, el módulo."
+    },
+    {
+      "inicio": 608.4,
+      "fin": 631.7,
+      "texto": "El operador módulo viene representado por un porcentaje. ¿Qué es el módulo? El módulo es el resto de una división. Es decir, si nosotros por ejemplo dividimos 10 entre 3, pues está claro que el resultado de esta división es 3, ¿no? 3 por 3, 9, a 10, 1. Este sería el resto de la división."
+    },
+    {
+      "inicio": 631.7,
+      "fin": 647.1,
+      "texto": "Ahora podríamos agregar decimales, ¿no? Pero bueno, en principio esto es lo que nos devuelve el módulo, el resto de una división. Vamos a hacer este mismo ejemplo. Si nosotros le decimos a Python 10% 3, pues estamos intentando averiguar el módulo."
+    },
+    {
+      "inicio": 647.1,
+      "fin": 670.1,
+      "texto": "Si pulsamos Enter, pues como podéis ver, nos devuelve 1. El resto de una división. El otro operador es el exponente. Y esto pues sirve para averiguar o para hallar la potencia de un valor numérico. Por ejemplo, 5 al cubo, pues es 125. 5 por 5 por 5. Bueno, pues esto es lo que nos permite averiguar el operador exponente."
+    },
+    {
+      "inicio": 670.1,
+      "fin": 686.4,
+      "texto": "Sería 5, 2 asteriscos, un 3, pulsamos Enter y efectivamente 125, el exponente o potencia de un número. Y luego teníamos también la división entera, pues esto lo que hace es devolvernos el número entero de una división."
+    },
+    {
+      "inicio": 686.6,
+      "fin": 704.1,
+      "texto": "Por ejemplo, si nosotros le decimos 9 entre 2, pues la división entera es 4. 4 por 2, 8, a 9, 1 y luego pues habría que agregar decimales. La división sería 4 coma algo, pero la división entera te devuelve el número entero, 4."
+    },
+    {
+      "inicio": 704.7,
+      "fin": 721.3,
+      "texto": "Entonces, bueno, pues esto sería con 9, 2 barras, 2 y efectivamente pues ahí tenéis el 4. Bueno, pues esto en cuanto a los operadores. En cuanto a los operadores aritméticos. Para seguir viendo el resto de operadores debemos introducir también el concepto de variable."
+    },
+    {
+      "inicio": 721.3,
+      "fin": 736.8,
+      "texto": "Vamos a ver cómo declarar una variable en Python. Una variable en Python es una palabra que empieza por una letra minúscula o mayúscula y que contiene únicamente letras, cifras y adicionalmente, si lo necesitas, el carácter subrayado."
+    },
+    {
+      "inicio": 736.8,
+      "fin": 768.4,
+      "texto": "Es decir, un nombre de variable puede ser, por ejemplo, nombre. Si quieres almacenar en esa variable el nombre de una persona. O también podría ser nombre en minúscula. También podría ser nombre 3, puedes combinar lo que son cifras y números y también puedes utilizar el carácter subrayado. El carácter subrayado lo vas a utilizar cuando a la hora de definir una variable, el nombre de la variable está compuesto por varias palabras."
+    },
+    {
+      "inicio": 768.4,
+      "fin": 790.8,
+      "texto": "Por ejemplo, mi nombre. Incluso si está compuesta de más de dos palabras, exactamente igual. Lo vas concatenando, lo vas uniendo con el carácter subrayado. Por ejemplo, otro nombre de variable podría ser nombre, clave, persona, por ejemplo."
+    },
+    {
+      "inicio": 790.8,
+      "fin": 810.7,
+      "texto": "Bueno, pues todos estos son nombres de variables posibles en Python. Algo que creo mencionamos en vídeos anteriores, pero que es muy importante, y lo vuelvo a mencionar ahora respecto a las variables, es que el tipo de variable no lo establece el contenedor, sino el contenido."
+    },
+    {
+      "inicio": 810.7,
+      "fin": 833.9,
+      "texto": "Por ejemplo, en otros lenguajes de programación como Java, el tipo de variable lo define el contenedor, es decir, la propia variable. En Java, para declarar una variable de tipo entero, hacemos lo siguiente, inNúmero igual a 5. Entonces aquí, el tipo de variable no viene definido en Java por el tipo de dato, por el contenido, sino por el contenedor,"
+    },
+    {
+      "inicio": 833.9,
+      "fin": 848.9,
+      "texto": "Es decir, por la propia variable. Esto en Python es al revés. El tipo de la variable lo establece el contenedor. Es decir, si yo en Python digo que número es igual a 5, esta variable es de tipo entero."
+    },
+    {
+      "inicio": 849.0,
+      "fin": 872.5,
+      "texto": "Es numérica y entera. Y eso viene definido por el contenido, no por el contenedor, no por la variable. Es un matiz importante. Y también hay otro aspecto que es muy importante tener en cuenta y es que en Python absolutamente todo es un objeto. Es decir, es un lenguaje de programación 100% orientado a objetos."
+    },
+    {
+      "inicio": 872.5,
+      "fin": 894.5,
+      "texto": "incluso cuando nosotros creamos una variable como por ejemplo lo que he comentado antes número igual a 5 para Python esta variable número es un objeto y lo vamos a ver ahora mismo utilizando una función la primera función que vamos a utilizar en este lenguaje de programación una función predefinida que es la función type"
+    },
+    {
+      "inicio": 894.5,
+      "fin": 917.8,
+      "texto": "La función type lo que va a hacer es devolvernos el tipo de dato o el tipo de variable, mejor dicho. Y veréis que lo va a hacer con una nomenclatura en la que utiliza la palabra class. Esto todavía es muy pronto para que hablemos en profundidad de ello, no os preocupéis que más adelante en el curso lo trataremos, pero deciros que cuando hablamos de clases estamos hablando de objetos."
+    },
+    {
+      "inicio": 917.8,
+      "fin": 938.1,
+      "texto": "De tal forma que si nosotros en la consola declaramos nuestra primera variable y decimos por ejemplo que nombre es igual a 5, aquí hemos declarado ya nuestra primera variable, bueno pues si ahora a continuación pulsamos enter y le decimos type, abrimos paréntesis y a continuación nombre,"
+    },
+    {
+      "inicio": 938.1,
+      "fin": 955.0,
+      "texto": "después de haber hecho esto pulsamos nuevamente la tecla intro fíjate como nos dice Python que efectivamente class porque para él la variable nombre es un objeto y nos está diciendo que es de tipo int, de tipo entero si nosotros le decimos ahora por ejemplo"
+    },
+    {
+      "inicio": 955.0,
+      "fin": 977.4,
+      "texto": "nombre igual y entre comillas un valor de tipo texto como puede ser por ejemplo mi nombre, le damos al enter ahora a continuación le decimos type y nuevamente nombre al pulsar el enter nos dice class str que viene de string texto y si le volvemos a decir"
+    },
+    {
+      "inicio": 977.4,
+      "fin": 993.8,
+      "texto": "que nombre es igual a 5,2 y ahora le decimos type nombre pues fíjate como nos dice class float es decir decimal. Respecto a los textos os dije"
+    },
+    {
+      "inicio": 993.8,
+      "fin": 1011.7,
+      "texto": "anteriormente que en Python un texto puede llevar una triple comilla. Eso nos va a ser útil cuando queramos incluir saltos de línea dentro de un texto. Por ejemplo, vamos a crear una variable la cual puede llamarse mensaje y aquí pues introducimos tres comillas. Y a continuación un texto en el que puede"
+    },
+    {
+      "inicio": 1011.7,
+      "fin": 1033.2,
+      "texto": "haber saltos de línea. Por ejemplo, esto es un mensaje enter con tres saltos enter de línea y se cierran las tres comillas, ¿no? Bueno, pues aquí viene la utilidad del uso de las tres comillas, cuando quieres crear un texto largo y quieres"
+    },
+    {
+      "inicio": 1033.2,
+      "fin": 1050.3,
+      "texto": "incluir saltos de línea, ¿no? Ahora podemos utilizar la función print, otra de las funciones predefinidas de Python para imprimir en consola lo que hay almacenado dentro de la variable mensaje, entonces si le decimos print mensaje y pulsamos enter, pues nos imprime el valor que hay"
+    },
+    {
+      "inicio": 1050.3,
+      "fin": 1069.6,
+      "texto": "dentro de esa variable. Si queremos hablar de los operadores de comparación, pues podemos hacerlo explicándolo con un condicional, ¿no? Y aquí pues vamos a ver por primera vez en Python el uso del condicional if. El condicional if permite evaluar dos o más condiciones para ver si estas se cumplen"
+    },
+    {
+      "inicio": 1069.6,
+      "fin": 1086.6,
+      "texto": "o no se cumplen. Si se cumplen, podemos decirle a nuestros programas que hagan determinada cosa y si no se cumplen las condiciones que establecemos en un if, pues podemos decirle que haga otras cosas diferentes, ¿no? ¿Cómo utilizamos el condicional if en Python? Muy sencillo. Vamos a crear dos variables, por ejemplo, la variable"
+    },
+    {
+      "inicio": 1086.6,
+      "fin": 1103.7,
+      "texto": "número 1, le decimos que es igual a 5, declaramos número 2, le decimos que es igual a 7 y ahora vamos a utilizar un condicional if y operadores de comparación para comparar los valores almacenados dentro de esas dos variables, en definitiva, para comparar las dos variables. Vamos a ver si"
+    },
+    {
+      "inicio": 1103.7,
+      "fin": 1124.8,
+      "texto": "número 1 es mayor que número 2, bueno pues eso lo hacemos de la siguiente forma, if número 1 mayor que número 2, dos puntos, enter y tabulamos y ahora pues aquí dentro le vamos a decir por ejemplo print, en el caso de que esto sea cierto me vas a imprimir en consola, el número 1 es mayor"
+    },
+    {
+      "inicio": 1124.8,
+      "fin": 1141.2,
+      "texto": "por ejemplo, entonces bueno como podéis observar aquí estamos utilizando nuestro primer operador de comparación, es así de sencillo, también estamos utilizando nuestro primer condicional. Realmente aquí le estamos preguntando a Python, mira a ver"
+    },
+    {
+      "inicio": 1141.2,
+      "fin": 1158.2,
+      "texto": "si el número 1 es mayor que el número 2. En el caso de que esto se cumpla, el flujo de ejecución del programa entraría dentro de lo que hay en este if. Ya explicaremos con más detenimiento los condicionales, no os preocupéis, e imprime en pantalla esta instrucción. De momento lo único"
+    },
+    {
+      "inicio": 1158.2,
+      "fin": 1177.6,
+      "texto": "que me interesa que veáis es cómo se utilizan los operadores de comparación en Python y ahí estamos utilizando mayor que, si le damos al enter podemos escribir aquí else, else es como decirle a un condicional y si no es cierta la condición, dos puntos, enter, tabulamos, lo que tienes que hacer"
+    },
+    {
+      "inicio": 1177.6,
+      "fin": 1204.3,
+      "texto": "es imprimir por ejemplo print, comillas, el número 2 es mayor, bueno este programa no es del todo correcto porque no estamos contemplando que los dos números sean iguales Pero, como digo, lo único que me interesa es que veáis cómo utilizar operadores de comparación. Le damos una vez al Enter, le damos una segunda vez para que ejecute este condicional y nos está diciendo que el número 2 es mayor."
+    },
+    {
+      "inicio": 1205.1,
+      "fin": 1236.5,
+      "texto": "Si vosotros mismos sustituís este operador de comparación mayor que por los que hemos visto en la diapositiva anteriormente, mayor o igual que, igual que, etc., pues veréis cómo funcionan. Es muy sencillo. Hay que destacar la diferencia que tenemos entre el operador igual que ya hemos utilizado numerosas veces en estos ejemplos tan sencillos, este es el operador de asignación, lo hemos visto antes en las diapositivas, eso quiere decir que se utiliza para asignar valores y es lo que estamos haciendo."
+    },
+    {
+      "inicio": 1236.5,
+      "fin": 1262.8,
+      "texto": "Por ejemplo aquí estamos asignando el valor 5 a la variable número 1 y lo tenemos que distinguir del operador doble igual, este es un operador de comparación, esto lo que hace es comparar si dos valores son iguales, no lo hemos usado pero lo podríamos haber utilizado por ejemplo en lugar del mayor que, if número 1 igual igual número 2, le estaríamos preguntando a Python mira a ver si número 1 es igual a número 2."
+    },
+    {
+      "inicio": 1262.8,
+      "fin": 1285.6,
+      "texto": "Y bueno, pues iremos manejando a lo largo del curso, por supuesto, el resto de tipos de datos, el resto de operadores de comparación, los operadores especiales también los utilizaremos bastante y el resto de cosas que hemos visto en las diapositivas, pero de momento vamos a dejar este vídeo en el punto en el que nos encontramos y os digo lo de siempre, os invito a que permanezcáis atentos a la próxima entrega, hasta entonces, que os vaya bien."
+    }
+  ]
+}

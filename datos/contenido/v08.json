@@ -1,0 +1,125 @@
+{
+  "video_id": "v08",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v08-f1": {
+      "enunciado": "¿Qué diferencia principal hay entre una tupla y una lista?",
+      "opciones": [
+        "La tupla no se puede modificar después de crearla",
+        "La tupla solo guarda números",
+        "La lista es más rápida",
+        "Ninguna"
+      ],
+      "correcta": 0,
+      "explicacion": "Las tuplas son inmutables. A cambio, son más rápidas y ocupan menos memoria."
+    },
+    "v08-f2": {
+      "enunciado": "t = ('a', 'b', 'c'). ¿Qué es t[0]?",
+      "opciones": [
+        "'b'",
+        "'a'",
+        "('a',)",
+        "Error"
+      ],
+      "correcta": 1,
+      "explicacion": "Las tuplas se indexan igual que las listas, empezando en 0."
+    },
+    "v08-f3": {
+      "enunciado": "¿Cómo conviertes la tupla t en una lista?",
+      "opciones": [
+        "list(t)",
+        "t.list()",
+        "tuple(t)",
+        "[t]"
+      ],
+      "correcta": 0,
+      "explicacion": "list(t) crea una lista nueva con los elementos de t; la tupla original no cambia."
+    },
+    "v08-f4": {
+      "enunciado": "t = (1, 2, 2, 3). ¿Qué devuelve t.count(2)?",
+      "opciones": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correcta": 1,
+      "explicacion": "count cuenta cuántas veces aparece el valor: el 2 aparece dos veces."
+    },
+    "v08-f5": {
+      "enunciado": "¿Cuál de estas es una tupla de un solo elemento?",
+      "opciones": [
+        "(5)",
+        "(5,)",
+        "[5]",
+        "{5}"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin la coma, (5) es solo el número 5 entre paréntesis."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "t = (1, 2, 3). ¿Qué pasa con t[0] = 10?",
+      "opciones": [
+        "t pasa a ser (10, 2, 3)",
+        "Da error: las tuplas no se pueden modificar",
+        "Se añade 10 al principio",
+        "No pasa nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Las tuplas son inmutables: no admiten asignar a una posición."
+    },
+    {
+      "enunciado": "nombre, edad = ('Ana', 30). ¿Cuánto vale edad?",
+      "opciones": [
+        "'Ana'",
+        "30",
+        "('Ana', 30)",
+        "Error"
+      ],
+      "correcta": 1,
+      "explicacion": "Es un desempaquetado: cada variable recibe el elemento en su misma posición."
+    },
+    {
+      "enunciado": "¿Qué devuelve len((4, 5, 6))?",
+      "opciones": [
+        "3",
+        "6",
+        "15",
+        "2"
+      ],
+      "correcta": 0,
+      "explicacion": "len devuelve el número de elementos."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "Tupla",
+      "explicacion": "Secuencia inmutable: no se pueden añadir, quitar ni cambiar elementos.",
+      "pregunta": "¿Se puede cambiar un elemento de una tupla?",
+      "respuesta": "No."
+    },
+    {
+      "concepto": "Tupla unitaria",
+      "explicacion": "Necesita una coma tras el único elemento: (5,).",
+      "pregunta": "¿(5) es una tupla?",
+      "respuesta": "No, es el número 5."
+    },
+    {
+      "concepto": "Desempaquetado",
+      "explicacion": "Asigna cada elemento de una tupla a una variable: a, b = (1, 2).",
+      "pregunta": "a, b = (1, 2). ¿Cuánto vale b?",
+      "respuesta": "2."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Guarda en una tupla el nombre, la ciudad y el año de nacimiento de un personaje inventado. Desempaquétala en tres variables y muestra la ciudad.",
+    "criterios": [
+      "Crea una tupla con tres elementos",
+      "Desempaqueta la tupla en tres variables",
+      "Muestra la ciudad con print"
+    ],
+    "solucion_referencia": "personaje = ('Lía', 'Bilbao', 1990)\nnombre, ciudad, anio = personaje\nprint(ciudad)"
+  }
+}
