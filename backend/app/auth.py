@@ -18,7 +18,8 @@ from argon2.exceptions import VerifyMismatchError
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response, status
 
 from .db import get_conn
-from .esquemas import AlumnoOut, LoginIn, RegistroIn
+from .esquemas import AlumnoOut, BorrarCuentaIn, LoginIn, RegistroIn
+from .ia import almacen
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -118,4 +119,30 @@ def logout(
 ):
     if sesion:
         conn.execute("DELETE FROM sesion WHERE token_hash = %s", (_hash_token(sesion),))
+    response.delete_cookie(COOKIE_SESION, path="/")
+
+
+@router.delete("/cuenta", status_code=status.HTTP_204_NO_CONTENT)
+def borrar_cuenta(
+    datos: BorrarCuentaIn,
+    response: Response,
+    alumno: dict = Depends(alumno_actual),
+    conn: psycopg.Connection = Depends(get_conn),
+):
+    """RGPD, derecho de supresión: borra la cuenta y todo lo que guarda la plataforma.
+
+    Pide la contraseña otra vez para que nadie la borre desde una sesión abierta.
+    Primero se borran los datos de la IA (tablas ia_*): si eso falla, la cuenta sigue
+    existiendo y el alumno puede volver a intentarlo, sin dejar datos huérfanos.
+    Al borrar el alumno se borran en cascada su perfil y sus sesiones.
+    """
+    fila = conn.execute(
+        "SELECT password_hash FROM alumno WHERE id = %s", (alumno["id"],)
+    ).fetchone()
+    try:
+        _hasher.verify(fila["password_hash"], datos.password)
+    except VerifyMismatchError:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Contraseña incorrecta")
+    almacen.borrar_alumno(str(alumno["id"]))
+    conn.execute("DELETE FROM alumno WHERE id = %s", (alumno["id"],))
     response.delete_cookie(COOKIE_SESION, path="/")

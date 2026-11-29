@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    /* Colores y tipografía de docs/DESIGN.md */
+    @theme {
+      --color-marca-oscuro: #1F2222;
+      --color-marca-verde: #39FE90;
+      --color-marca-cian: #1CF9FC;
+      --color-marca-rojo: #FF4950;
+      --color-gris-claro: #D0D5D2;
+      --color-superficie: #2A2E2E;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
+  <title>Mi cuenta · 480 Academy</title>
+</head>
+<body class="bg-marca-oscuro text-white font-sans min-h-dvh">
+  <main class="max-w-md mx-auto min-h-dvh flex flex-col px-6 py-8" x-data="cuenta()">
+    <a href="/itinerario.html" class="text-marca-cian py-2 self-start">← Volver</a>
+    <h1 class="text-[28px] font-bold leading-tight mt-4">Mi cuenta</h1>
+
+    <section class="mt-8 rounded border border-marca-rojo/50 p-5 flex flex-col gap-4">
+      <h2 class="text-lg font-bold">Borrar mi cuenta</h2>
+      <p class="text-gris-claro">Se borrarán tu cuenta, tu perfil, tus dudas, tus intentos y tu progreso. No se puede deshacer.</p>
+
+      <button type="button" x-show="!confirmando" @click="confirmando = true"
+              class="h-14 rounded border border-marca-rojo text-marca-rojo font-bold">Borrar mi cuenta</button>
+
+      <form x-show="confirmando" class="flex flex-col gap-4" @submit.prevent="borrar">
+        <label class="flex flex-col gap-1 text-sm font-medium text-gris-claro">Escribe tu contraseña para confirmar
+          <input x-model="password" type="password" required autocomplete="current-password"
+                 class="h-12 px-4 rounded bg-superficie text-white text-base border border-gris-claro/30 focus:outline-2 focus:outline-marca-cian">
+        </label>
+        <p x-show="error" x-text="error" role="alert" class="text-marca-rojo"></p>
+        <button type="submit" :disabled="enviando"
+                class="h-14 rounded bg-marca-rojo text-white font-bold disabled:opacity-60"
+                x-text="enviando ? 'Borrando…' : 'Sí, borrar definitivamente'"></button>
+        <button type="button" @click="confirmando = false; password = ''; error = ''"
+                class="text-gris-claro py-2">Cancelar</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    function cuenta() {
+      return {
+        confirmando: false,
+        password: "",
+        error: "",
+        enviando: false,
+        async borrar() {
+          this.error = "";
+          this.enviando = true;
+          const r = await api("/auth/cuenta", { metodo: "DELETE", datos: { password: this.password } });
+          this.enviando = false;
+          if (r.ok) location.href = "/registro.html";
+          else if (r.status === 401) location.href = "/login.html";
+          else this.error = r.error;
+        },
+      };
+    }
+  </script>
+</body>
+</html>
