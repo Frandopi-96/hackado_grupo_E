@@ -65,12 +65,15 @@
 
 ### Quién hizo qué
 
-- **Paco:** Montó el esqueleto con Docker Compose (PR #12) y la HU1: registro, login y formulario inicial (PR #14). Las dos están fusionadas en `main`.
+- **Paco:** Subió la documentación y las imágenes al repositorio, creó con `gh` las 11 issues del backlog (con persona asignada, prioridad y estimación) y envió el enlace del repositorio a 480. Montó el esqueleto con Docker Compose (PR #12) y la HU1: registro, login y formulario inicial (PR #14). Las dos están fusionadas en `main`.
 - **Gabriel:** Empezó la capa de IA en la rama `feature/agentes-ia`: los agentes, sus instrucciones en `agentes/*.md`, el filtro de datos personales, los cupos y los tests. Sacó las transcripciones de los 12 vídeos de YouTube.
 
 ### Problemas y ajustes
 
 - **La API de Mistral ya no es gratuita:** pide una recarga mínima de 10 €. Probamos modelos en local como solución temporal.
+- **Primer commit directo a `main`:** el repositorio estaba vacío y no se podía abrir un pull request. Desde entonces seguimos el flujo de ramas y pull requests de `CONTRIBUTING.md`.
+- **nginx se caía si el backend no estaba listo:** se configuró para buscar el backend en cada petición.
+- **HTTPS para la PWA:** instalar la app y usarla sin conexión (Modo 4G) solo funciona con HTTPS, y desde el móvil se entra por HTTP. Queda como issue, ligada a la HU7.
 
 ---
 
@@ -109,3 +112,20 @@
 - Revisar el contenido de ejemplo de los 12 vídeos.
 - Pantallas de la IA en el frontend (David).
 - Confirmar el contrato de tratamiento de datos (DPA) de Scaleway.
+
+---
+
+## Domingo 29/11/2026 (Trabajo asíncrono · Revisión e integración)
+
+### Quién hizo qué
+
+- **Paco:**
+    - Revisó y aprobó la capa de IA (PR #15): 163 tests en Docker.
+    - Timeout de nginx de 600 s para el informe del tutor, que encadena varias llamadas a la IA (hasta ~540 s).
+    - Borrar cuenta (RGPD): borra al alumno, su perfil, sus sesiones y sus datos de la IA. Pide la contraseña otra vez.
+    - HU4: resumen del vídeo y test previo para saltarlo, corregido en el servidor y sin IA. Para aprobar hay que acertar las 3 preguntas. Si suspende, no se le dan las respuestas.
+
+### Problemas y ajustes
+
+- **El catálogo público envía las respuestas del test previo al móvil:** se deja comentado en el PR de la HU4 para corregirlo en `/api/catalogo`.
+- **Al cambiar de rama, el backend perdía las carpetas montadas** (`agentes/`, `datos/`): se soluciona con `docker compose up -d --force-recreate backend`.
