@@ -35,5 +35,5 @@ async function irSegunEstado() {
   const r = await api("/perfil");
   if (r.status === 401) location.href = "/login.html";
   else if (r.status === 404) location.href = "/formulario.html";
-  else if (r.ok) location.href = "/itinerario.html";
+  else if (r.ok) location.href = "/cursos.html";
 }

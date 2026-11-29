@@ -48,8 +48,6 @@ Estas rutas representan la organización prevista. Comprueba la estructura real 
 
 ## 4. Comandos del proyecto
 
-Los comandos definitivos se documentarán cuando esté configurado el repositorio.
-
 - Configuración: `cp .env.example .env` y rellenar los valores (la IA necesita `SCW_SECRET_KEY`; sin ella funciona en modo simulado).
 - Arranque: `docker compose up -d --build`. Abrir http://localhost:8080 (API documentada en `/api/docs`).
 - Tests (todos, con PostgreSQL): `docker compose exec backend python -m pytest tests -q -p no:cacheprovider`.

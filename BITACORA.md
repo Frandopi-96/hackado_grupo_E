@@ -65,12 +65,15 @@
 
 ### Quién hizo qué
 
-- **Paco:** Montó el esqueleto con Docker Compose (PR #12) y la HU1: registro, login y formulario inicial (PR #14). Las dos están fusionadas en `main`.
+- **Paco:** Subió la documentación y las imágenes al repositorio, creó con `gh` las 11 issues del backlog (con persona asignada, prioridad y estimación) y envió el enlace del repositorio a 480. Montó el esqueleto con Docker Compose (PR #12) y la HU1: registro, login y formulario inicial (PR #14). Las dos están fusionadas en `main`.
 - **Gabriel:** Empezó la capa de IA en la rama `feature/agentes-ia`: los agentes, sus instrucciones en `agentes/*.md`, el filtro de datos personales, los cupos y los tests. Sacó las transcripciones de los 12 vídeos de YouTube.
 
 ### Problemas y ajustes
 
 - **La API de Mistral ya no es gratuita:** pide una recarga mínima de 10 €. Probamos modelos en local como solución temporal.
+- **Primer commit directo a `main`:** el repositorio estaba vacío y no se podía abrir un pull request. Desde entonces seguimos el flujo de ramas y pull requests de `CONTRIBUTING.md`.
+- **nginx se caía si el backend no estaba listo:** se configuró para buscar el backend en cada petición.
+- **HTTPS para la PWA:** instalar la app y usarla sin conexión (Modo 4G) solo funciona con HTTPS, y desde el móvil se entra por HTTP. Queda como issue, ligada a la HU7.
 
 ---
 
@@ -103,9 +106,37 @@
     - Pidió una revisión independiente y corrigió lo que encontró: datos de menores que se escapaban del filtro (`@usuario`, «quince años»), el nombre del propio alumno, la caducidad de la caché y el informe del tutor, que se pagaba en cada recarga.
     - Repitió la evaluación con la IA real tras los cambios: 28/28. La primera pasada destapó que el plan B del Examinador devolvía una respuesta incompleta y que el Profesor aún escribía código de un tema no visto; los dos están corregidos. Gasto: 0,035 €.
     - Probó la aplicación completa con `docker compose up`: los 163 tests pasan dentro de Docker, con PostgreSQL.
+- **Ricardo:**
+    - Diseñó en ramas propias el formato de `catalogo.json` (con modelos Pydantic y 44 tests) y la telemetría (49 tests).
+    - Al ponerse al día con `main` vio que la capa de IA de Gabriel ya cubría casi todo, así que aparcó las dos ramas. Las reglas de estados de la telemetría se reaprovecharon en la HU6.
 
 ### Pendiente
 
 - Revisar el contenido de ejemplo de los 12 vídeos.
 - Pantallas de la IA en el frontend (David).
 - Confirmar el contrato de tratamiento de datos (DPA) de Scaleway.
+
+---
+
+## Domingo 29/11/2026 (Trabajo asíncrono · Revisión e integración)
+
+### Quién hizo qué
+
+- **Paco:**
+    - Revisó y aprobó la capa de IA (PR #15): 163 tests en Docker.
+    - Timeout de nginx de 600 s para el informe del tutor, que encadena varias llamadas a la IA (hasta ~540 s).
+    - Borrar cuenta (RGPD): borra al alumno, su perfil, sus sesiones y sus datos de la IA. Pide la contraseña otra vez.
+    - HU4: resumen del vídeo y test previo para saltarlo, corregido en el servidor y sin IA. Para aprobar hay que acertar las 3 preguntas. Si suspende, no se le dan las respuestas.
+- **Ricardo:**
+    - Revisó los PR #16 a #20 de Paco (ya fusionados) y recomendó aprobarlos todos, con dos mejoras para después: en la HU4, al suspender se ve qué preguntas se acertaron, así que cualquier test se aprueba en 4 intentos como mucho; y en el túnel, fijar la versión de la imagen de cloudflared.
+    - HU6 (backend de la montaña): `GET /api/cursos/{curso_id}/progreso` y `POST /api/personaje/equipar`. El progreso no se guarda: se calcula a partir de `video_completado`, las recompensas de `datos/catalogo.json` y los módulos opcionales del itinerario, sin IA ni datos personales. Solo se guarda qué objetos tiene equipados cada alumno, y se borra con la cuenta.
+    - 31 tests nuevos: 212 tests pasan en Docker. Pasó el contrato de los endpoints a David para conectar la pantalla de la montaña.
+
+### Problemas y ajustes
+
+- **El catálogo público envía las respuestas del test previo al móvil:** se deja comentado en el PR de la HU4 para corregirlo en `/api/catalogo`.
+- **Al cambiar de rama, el backend perdía las carpetas montadas** (`agentes/`, `datos/`): se soluciona con `docker compose up -d --force-recreate backend`.
+- **Trabajo duplicado:** las ramas de catálogo y telemetría de Ricardo repetían lo que ya había hecho Gabriel, porque no se avisó antes de empezar.
+- **La montaña solo avanza con el test previo:** hasta que esté la HU3, nada marca un vídeo como visto.
+- **Id del curso distinto:** la HU2 y la pantalla de la montaña usan `python`, y el catálogo usa `python-intro`. Hay que unificarlo antes de fusionar.
+- **La pantalla de la montaña usa datos de demo:** falta conectarla con los endpoints de la HU6.
