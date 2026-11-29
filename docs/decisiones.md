@@ -1,5 +1,7 @@
 # Decisiones
 
+El contrato y las decisiones de persistencia de HU2 se describen en [API-HU2.md](API-HU2.md).
+
 ## 1. Stack tecnológico
 
 Hemos decidido construir una PWA *mobile-first* (HTML, Tailwind CSS y Alpine.js) con backend en Python y FastAPI (Pydantic y llamadas HTTP a la API de IA), PostgreSQL y `catalogo.json` para el contenido, todo desplegado con Docker Compose detrás de nginx. PostgreSQL guarda también la memoria de los agentes de IA (cupos, dudas, intentos, eventos y alertas), en tablas propias `ia_*`. Como alternativas valoramos una app nativa (iOS/Android), una web clásica que depende de conexión constante y React como frontend. Elegimos PWA porque se instala en cualquier móvil sin pasar por tiendas y guarda las tarjetas del Modo 4G para usarlas sin cobertura; Alpine.js porque no necesita compilación y pesa menos en 4G; FastAPI por el dominio de Python del equipo, y PostgreSQL con Docker porque deja el prototipo listo como base para producción.
