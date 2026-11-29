@@ -160,4 +160,10 @@ Después se puede quitar la creación perezosa de `progreso.py` (la función `_a
 - **D8. Creación perezosa de la tabla.** Dos primeras peticiones simultáneas podrían chocar con `CREATE TABLE IF NOT EXISTS` (PostgreSQL no lo hace atómico). Es improbable y se resuelve al integrarlo en `db.py` (§5.1).
 - **D9. Personaje por alumno o por curso.** MONTANA trata un solo personaje. Con varios cursos, los objetos tendrían que llevar curso. Hoy hay un solo curso: la ruta de equipar no lleva curso.
 - **D10. "Puntos" y "porcentaje de avance"** (entidad Progreso del SPEC §6): siguen sin definir. No los incluyo; el frontend puede calcular el porcentaje con `videos_completados` y `videos_total`.
+- **D12. Rama de la HU2 de David (`origin/feature/hu2-cursos-itinerario`, sin fusionar).** Ya choca con `main` (`db.py`, `main.py`, `itinerario.html`, `BITACORA.md`), no por la HU6. Lo que me afecta:
+  - Usa el id de curso `python` y su propio `backend/app/catalogo.json`/`catalogo.py`; `main` usa `python-intro` y `datos/catalogo.json`. La montaña usa el de `main`. Hay que unificarlo antes de fusionar la HU2, o el frontend pedirá `/api/cursos/python/progreso` y recibirá 404.
+  - Guarda el itinerario de cada alumno en una tabla `itinerario` con `tipo: recomendado | opcional` **por módulo**. Es justo la fuente que propongo en D1: si se fusiona, `_videos_opcionales` debería leer de ahí (un módulo opcional ⇒ todos sus vídeos opcionales) en lugar de la caché de la IA.
+  - Añade `inscripcion.progreso` (0–100) que nada actualiza. Duplicaría el progreso que calcula la HU6. Propuesta: quitar la columna y calcular el porcentaje con `videos_completados`/`videos_total` de este endpoint.
+  - Usa el mismo prefijo `/api/cursos` (rutas `""`, `/{curso_id}/inscripciones`, `/{curso_id}/itinerario`). No choca con `/{curso_id}/progreso`.
+  - ¿La montaña debe exigir estar inscrito en el curso (409 como en su itinerario)? Hoy no, porque la inscripción no existe en `main`.
 - **D11. Telemetría del Analizador:** equipar no genera evento (no es aprendizaje). La subida de módulo ya se puede deducir de los `video_completado` que manda la HU4.
