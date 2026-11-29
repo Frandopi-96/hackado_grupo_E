@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from . import auth, perfil
+from . import auth, hu2, perfil
 from .db import conectar, crear_tablas
 
 
@@ -28,6 +28,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(perfil.router)
+app.include_router(hu2.router)
 
 
 @app.get("/api/health", tags=["infraestructura"])
