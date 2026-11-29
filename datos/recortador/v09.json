@@ -1,0 +1,71 @@
+{
+  "resumen": "Aprende qué son los diccionarios en Python, una estructura de datos que almacena pares clave-valor. El vídeo muestra cómo crear diccionarios, acceder a sus elementos, agregar, modificar y eliminar entradas. También explica cómo usar tuplas como claves o valores, anidar diccionarios y emplear los métodos keys, values y len.",
+  "conceptos": [
+    "diccionario",
+    "clave-valor",
+    "sintaxis de llaves",
+    "acceso por clave",
+    "sobreescritura",
+    "del",
+    "tipos mixtos",
+    "tuplas como claves",
+    "tuplas como valores",
+    "diccionarios anidados"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Introducción y concepto de diccionario",
+      "inicio_s": 0,
+      "fin_s": 270,
+      "resumen": "El profesor corrige un detalle sobre las tuplas y presenta los diccionarios como estructuras que asocian claves únicas a valores. Explica que pueden almacenar cualquier tipo de dato y que el orden no importa.",
+      "id": "v09-f1"
+    },
+    {
+      "titulo": "Sintaxis y acceso a elementos",
+      "inicio_s": 270,
+      "fin_s": 495,
+      "resumen": "Se muestra cómo declarar un diccionario con llaves y pares 'clave: valor', usando el ejemplo de países y capitales. Para acceder a un valor se escribe el nombre del diccionario seguido de la clave entre corchetes.",
+      "id": "v09-f2"
+    },
+    {
+      "titulo": "Agregar, modificar y eliminar elementos",
+      "inicio_s": 495,
+      "fin_s": 697,
+      "resumen": "Para añadir una nueva pareja se asigna un valor a una clave nueva: d['clave'] = valor. Si la clave ya existe, el valor se sobreescribe. Para eliminar una pareja se usa la instrucción del d['clave'].",
+      "id": "v09-f3"
+    },
+    {
+      "titulo": "Tipos mixtos y tuplas como claves",
+      "inicio_s": 697,
+      "fin_s": 913,
+      "resumen": "Las claves y los valores de un diccionario pueden ser de distintos tipos: números, cadenas, etc. También se puede usar una tupla para generar las claves, accediendo a sus elementos por índice y usándolos como clave en el diccionario.",
+      "id": "v09-f4"
+    },
+    {
+      "titulo": "Tuplas como valores y diccionarios anidados",
+      "inicio_s": 913,
+      "fin_s": 1147,
+      "resumen": "Un diccionario puede almacenar una tupla completa como valor de una clave, por ejemplo los años de campeonatos. También es posible guardar un diccionario dentro de otro, de modo que el valor de una clave sea un sub-diccionario.",
+      "id": "v09-f5"
+    },
+    {
+      "titulo": "Métodos keys, values y len",
+      "inicio_s": 1147,
+      "fin_s": 1268,
+      "resumen": "Se presentan tres métodos útiles: keys() devuelve las claves del diccionario, values() devuelve los valores y len() devuelve el número de pares clave-valor.",
+      "id": "v09-f6"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 2,
+    "tokens_entrada": 14781,
+    "tokens_salida": 19196,
+    "latencia_ms": 60266,
+    "coste_usd": 0.02446,
+    "simulado": false
+  }
+}

@@ -7,3 +7,10 @@ uvicorn[standard]==0.54.0
 psycopg[binary]==3.3.9
 argon2-cffi==25.1.0
 email-validator==2.4.0
+
+# Capa de IA (Gabriel). Las mismas versiones que backend/pyproject.toml (lo comprueba
+# tests/ia/test_arquitectura.py). Probadas el 27/11/2026.
+httpx==0.29.0
+python-dotenv==1.2.4
+spacy==3.8.18
+es_core_news_md @ https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl

@@ -1,0 +1,427 @@
+{
+  "video_id": "v04",
+  "origen": "youtube",
+  "duracion_s": 1377,
+  "segmentos": [
+    {
+      "inicio": 2.0,
+      "fin": 17.3,
+      "texto": "Hola qué tal Bienvenidos a todos a otra entrega de este curso de programación en python en el que vamos a comenzar a ver las estructuras de control de flujo dentro de las estructuras de control de flujo hay dos grandes grupos los condicionales y los bucles y a su vez"
+    },
+    {
+      "inicio": 17.3,
+      "fin": 34.0,
+      "texto": "cada uno de estos grupos pues tiene varias estructuras diferentes en este vídeo vamos a ver los condicionales y vamos a comenzar por la estructura condicional pues más importante o más utilizada Pues en la mayoría de los lenguajes de programación que es la instrucción If o el condicional"
+    },
+    {
+      "inicio": 34.0,
+      "fin": 50.4,
+      "texto": "If antes de ponernos manos a la obra y explicar cuál es la sintaxis de esta instrucción tenemos que ver qué es el flujo de ejecución de un programa sé que muchos que estáis viendo Este vídeo sobre todo los que venís de otros lenguajes de programación esto lo tenéis totalmente dominado entonces quizás"
+    },
+    {
+      "inicio": 50.4,
+      "fin": 66.6,
+      "texto": "podáis avanzar en este vídeo hasta donde se explica la sintaxis que será pues hacia la mitad del vídeo más o menos para que no os aburrá pero aquellos que estáis Endo a programar con Este lenguaje con python y no tengáis Claro Qué es el flujo de ejecución de un programa y Qué es una estructura"
+    },
+    {
+      "inicio": 66.6,
+      "fin": 81.6,
+      "texto": "condicional os recomiendo que prestéis atención porque es muy importante el flujo de ejecución de un programa es el orden con el que se Ejecutan sus instrucciones un programa Está compuesto por varias instrucciones que se van escribiendo igual que se escribe un"
+    },
+    {
+      "inicio": 81.6,
+      "fin": 97.0,
+      "texto": "texto en una carta una instrucción una debajo de otra y el flujo de ejecuciónes el orden que sigue el programa a la hora de leer y ejecutar esas instrucciones el orden en este flujo de ejecución normalmente es de arriba a"
+    },
+    {
+      "inicio": 97.0,
+      "fin": 112.7,
+      "texto": "abajo y digo normalmente porque ese flujo de ejecución se puede ver alterado por diversas causas una de ellas es precisamente estas estructuras de control de flujo lo que hacen estas estructuras es modificar ese orden natural de arriba hacia abajo en la"
+    },
+    {
+      "inicio": 112.7,
+      "fin": 128.8,
+      "texto": "ejecución de las instrucciones de un programa cómo funciona exactamente un condicional If Bueno pues imaginemos que tenemos un programa compuesto por varias líneas y dentro de ese programa hay un bloque hay unas cuantas líneas que corresponden a un condicional If fijaos"
+    },
+    {
+      "inicio": 128.8,
+      "fin": 145.7,
+      "texto": "que aquí pues en este ejemplo en pseudocódigo pues vemos que he puesto If condición y luego con una pequeña sangría dos instrucciones dentro de ese condicional un condicional es como un bloque de código que contiene en su interior una o"
+    },
+    {
+      "inicio": 145.7,
+      "fin": 162.1,
+      "texto": "muchas líneas de código cuál sería el flujo de ejecución de este ejemplo de programa bueno Pues si nosotros ejecutamos el programa este comenzará la ejecución línea a línea de arriba hacia abajo y según va leyendo cada una de estas instrucciones Pues el"
+    },
+    {
+      "inicio": 162.1,
+      "fin": 178.3,
+      "texto": "programa las va ejecutando va haciendo diferentes tareas y cuando llega al condicional el flujo se detiene en este condicional y lo que hace es evaluar si la condición se cumple o no se cumple si la condición es cierta o no es cierta"
+    },
+    {
+      "inicio": 178.4,
+      "fin": 194.7,
+      "texto": "porque una estructura condicional no es Ni más ni menos que una condición a evaluar dentro de nuestro programa cuando nuestro programa Lee ese condicional pues tiene que ver si esa condición es verdadera o falsa que son"
+    },
+    {
+      "inicio": 194.7,
+      "fin": 210.1,
+      "texto": "las dos únicas alternativas que nos puede dar una condición a evaluar o es verdad o es mentira o se cumple o no se cumple imaginemos que cuando nuestro programa evalúa esa condición pues esta condición es verdadera qu qué es lo que"
+    },
+    {
+      "inicio": 210.2,
+      "fin": 226.0,
+      "texto": "ocurre entonces Bueno pues lo que ocurre es que el flujo de ejecución entra Dentro de este bloque If y ejecuta una por una todas las instrucciones que estén en su interior en este ejemplo pues tiene dos instrucciones Bueno pues si la condicion"
+    },
+    {
+      "inicio": 226.0,
+      "fin": 243.5,
+      "texto": "es verdadera el flujo de ejecución entra dentro del If y ejecuta esas dos instrucciones Exactamente igual que las demás y cuando termina de ejecutar las instrucciones de este bloque continúa el de ejecución hacia abajo ejecutando las"
+    },
+    {
+      "inicio": 243.5,
+      "fin": 259.9,
+      "texto": "instrucciones que ya no pertenecen a ese condicional If normalmente de arriba abajo hasta que termina el programa puede ser que a continuación del condicional no haya más código pues entonces el programa terminaría justo después del bloque If pero lo más normal es que haya más código Bueno pues el"
+    },
+    {
+      "inicio": 259.9,
+      "fin": 278.0,
+      "texto": "flujo continuaría hacia abajo ejecutando línea a línea y todo esto si la condición es verdadera de tal forma que En definitiva se ha ejecutado absolutamente todo el el programa desde la primera instrucción hasta la última incluidas las instrucciones que están dentro del bloque If pero volvamos otra"
+    },
+    {
+      "inicio": 278.0,
+      "fin": 295.2,
+      "texto": "vez al punto donde nuestro flujo de ejecución se detiene en la condición e imaginemos ahora que esa condición ya no es verdadera sino que esa condición es falsa qué es lo que ocurre si al evaluar la condición esta no se cumple es una falsedad es mentira en ese caso el flujo"
+    },
+    {
+      "inicio": 295.2,
+      "fin": 310.2,
+      "texto": "de ejecución salta todo el bloque If tanto si está compuesto de una línea como si está compuesto de 1000 líneas da igual saltaría todo el bloque If e ignoraría las líneas de código que hay en su interior de tal forma que no las"
+    },
+    {
+      "inicio": 310.2,
+      "fin": 325.4,
+      "texto": "ejecuta y continuaría la ejecución a continuación del bloque If en este caso no se ha ejecutado todas las líneas de código que tiene en el programa sino que se han ejecutado todas menos las del bloque If porque la condición no se"
+    },
+    {
+      "inicio": 325.4,
+      "fin": 341.1,
+      "texto": "cumple En definitiva si la condición es verdadera ejecuta lo que hay en el interior del If Y si la condición no es verdadera si la condición es falsa no ejecuta las líneas que hay dentro del If esta estructura condicional If es"
+    },
+    {
+      "inicio": 341.1,
+      "fin": 358.0,
+      "texto": "común Pues a muchísimos lenguajes de programación y la filosofía de funcionamiento es exactamente la misma en todos los lenguajes de programación por lo menos en todos los que yo conozco y de los que tengo noticia lo que cambia de un lenguaje a otro es la sintaxis y ahora es lo que vamos a ver qué sintaxis"
+    },
+    {
+      "inicio": 358.0,
+      "fin": 375.7,
+      "texto": "tiene un condicional If en python es decir cómo se escribe cómo funciona vamos a ello bien pues vamos a nuestro editor sublime y lo primero que voy a hacer pues va a ser guardar el archivo con el nombre por ejemplo de práctica If así que bueno pues vamos"
+    },
+    {
+      "inicio": 375.7,
+      "fin": 391.7,
+      "texto": "a darle este nombre práctica py y ahora pues ya podemos empezar a programar vamos a hacer una cosa vamos a"
+    },
+    {
+      "inicio": 391.7,
+      "fin": 409.0,
+      "texto": "utilizar ya eh conceptos que hemos visto en vídeos anteriores Y lo vamos a mezclar con estos nuevos conceptos con el bloque condicional If de tal forma que vamos a crear una función a la cual Pues voy a llamar evaluación qué es lo que va a hacer esta función va a recibir por parámetro una"
+    },
+    {
+      "inicio": 409.0,
+      "fin": 425.5,
+      "texto": "nota una nota que puede ser de un alumno y esta función se va a encargar de decirme si el alumno en función de la nota que recibe está aprobado o no está aprobado está suspenso si la nota es superior a 5 o igual a 5 pues entonces el alumno está aprobado y si no si la"
+    },
+    {
+      "inicio": 425.5,
+      "fin": 441.4,
+      "texto": "nota No es superior a 5 pues entonces el alumno está suspenso creamos la función después voy a crear una variable a la cual llamo valoración por supuesto esto se puede hacer de muchas formas diferentes yo lo voy a hacer de la forma que entiendo que"
+    },
+    {
+      "inicio": 441.4,
+      "fin": 458.9,
+      "texto": "es más sencillo para explicar el condicional y no Y esta variable valoración pues la voy a igualar a es decir por defecto De momento todo el mundo ha probado no y ahora es donde entraría en juego el condicional If lo que tengo que hacer es evaluar si la"
+    },
+    {
+      "inicio": 458.9,
+      "fin": 474.4,
+      "texto": "nota que le he pasado por parámetro a esta función pues por ejemplo es inferior a 5 en el caso de que esto sea verdad debemos cambiar el valor de la variable valoración de aprobado por ejemplo a suspenso y que esta función nos devuelva con el return"
+    },
+    {
+      "inicio": 474.4,
+      "fin": 490.4,
+      "texto": "correspondiente pues la variable valoración lo haríamos de la siguiente forma If a continuación la variable que quiero evaluar en este caso nota menor que 5 dos puntos Esta es la sintaxis que tiene un condicional If en python un If en"
+    },
+    {
+      "inicio": 490.4,
+      "fin": 505.7,
+      "texto": "python se abre de esta forma y a diferencia de otros lenguajes de programación aquellos que vengáis de otros lenguajes como Java por ejemplo o cualquier otro pues la sintaxis en python es más sencilla no hay paréntesis no hay llaves Entonces lo único que"
+    },
+    {
+      "inicio": 505.7,
+      "fin": 522.8,
+      "texto": "ocurre es que tenemos que especificar con dos puntos dónde termina pues la condición a la hora de trabajar con condicionales también es muy necesario conocer los operadores de comparación los operadores de comparación en python pues son el operador mayor"
+    },
+    {
+      "inicio": 522.8,
+      "fin": 540.1,
+      "texto": "que el operador menor que el operador que es decir a la hora de preguntarle a python si dos valores o variables son iguales pues tenemos que utilizar dos signos igual tenemos el operador mayor o"
+    },
+    {
+      "inicio": 540.1,
+      "fin": 555.8,
+      "texto": "igual que el operador menor o igual que y el operador diferente que que es una exclamación y un signo igual estos operadores de comparación se utilizan muchísimo a la hora de trabajar tanto con condicionales como con bucles"
+    },
+    {
+      "inicio": 555.8,
+      "fin": 573.0,
+      "texto": "entonces Bueno pues aquí le estamos diciendo Mira a ver si la nota es menor que cco entonces Bueno pues Dentro de este condicional If lo que hacemos Es especificar que si la condición se cumple es decir que si efectivamente la nota es menor que 5co lo que debe hacer"
+    },
+    {
+      "inicio": 573.0,
+      "fin": 590.3,
+      "texto": "es cambiar la variable valoración de aprobado a suspenso y luego pues le vamos a decir a esta función que nos devuelva lo que hay almacenado en la variable valoración y la función ya"
+    },
+    {
+      "inicio": 590.3,
+      "fin": 606.9,
+      "texto": "estaría terminada si os dais cuenta después del condicional If hay que hacer una pequeña sangría para especificar que la siguiente o siguiente líneas de código estarían dentro del bloque If todas las líneas que establezcas con esta sangría después de un condicional"
+    },
+    {
+      "inicio": 606.9,
+      "fin": 625.5,
+      "texto": "forman parte del bucle If mientras que la línea que no tenga esa sangría pues ya no formaría parte del condicional If este condicional If por tanto tiene una única línea de código esta línea de código que pertenece al condicional If se va a ejecutar solo si la condición es"
+    },
+    {
+      "inicio": 625.5,
+      "fin": 640.5,
+      "texto": "cierta si la condición es verdadero si la condición no es verdadero lo que hará el programa será ignorar la línea que se encuentra dentro del condicional If y continuar la ejecución del programa a continuación del bloque If en este caso"
+    },
+    {
+      "inicio": 640.5,
+      "fin": 657.8,
+      "texto": "devolviéndonos lo que vale valoración aquellos que ya tenéis conocimientos de programación esto ya sé que es extremadamente sencillo pero los que estáis Aprendiendo a programar con este curso Bueno pues fijaos en la lógica que tiene Este programa esta línea se va a ejecutar siempre siempre"
+    },
+    {
+      "inicio": 657.8,
+      "fin": 676.4,
+      "texto": "que llamemos a la función claro y esta otra línea también se va a ejecutar siempre Eso quiere decir que si el bloque If no se ejecuta lo que nos va a devolver la función va a ser siempre aprobado mientras que si el bloque If sí se ejecuta pues le cambia el valor a la"
+    },
+    {
+      "inicio": 676.4,
+      "fin": 692.9,
+      "texto": "variable valoración y después de haber cambiado el valor nos devuelve Qué es o cuál es el valor de esa variable qué es lo que nos queda Bueno pues lo único que nos queda es Llamar a esta función de alguna era no Entonces vamos a utilizar la instrucción print para decir que"
+    },
+    {
+      "inicio": 692.9,
+      "fin": 708.7,
+      "texto": "imprima en consola evaluación y como esta función está preparada para recibir un parámetro Pues en la llamada se lo tenemos que pasar vamos a pasarle por ejemplo un cuat si ejecutamos este programa Qué nos va a devolver Bueno pues claramente nos va a devolver"
+    },
+    {
+      "inicio": 708.7,
+      "fin": 725.4,
+      "texto": "suspenso este cu viaja y se almacena en nota luego entonces nota ig a 4 valoración igual a aprobado si nota es menor que 5 esto sería cierto si sería cierto porque notas cuat ent 4 es menor que 5 como es verdad ejecuta la línea"
+    },
+    {
+      "inicio": 725.4,
+      "fin": 741.6,
+      "texto": "dentro del If luego entonces valoración ya no es aprobado valoración es suspenso y nos devuelve el valor de valoración es decir suspenso guardamos cambios ejecutamos y vemos como efectivamente nos devuelve suspenso pues este es el"
+    },
+    {
+      "inicio": 741.6,
+      "fin": 756.8,
+      "texto": "funcionamiento básico de un condicional If vamos a complicar un poco más Este ejemplo y vamos a comenzar hacer un poco más divertidos pues estos ejemplos sencillos no y vamos a introducir por primera vez un código que nos va a"
+    },
+    {
+      "inicio": 756.8,
+      "fin": 772.4,
+      "texto": "permitir introducir información por teclado es decir nos va a permitir por ejemplo introducir la nota por teclado ejecutamos el programa y el programa quedará a la espera de que introduzcamos nosotros desde nuestro teclado pues qué nota tiene un alumno esa nota"
+    },
+    {
+      "inicio": 772.4,
+      "fin": 788.0,
+      "texto": "introducida por teclado entra dentro de nuestro programa se almacenará en una variable y después el programa pues e funcionará no Aquí vamos a tener que modificar algunas cosas por ejemplo aunque esto no es importante lo que voy a hacer va a ser crear antes de esta"
+    },
+    {
+      "inicio": 788.0,
+      "fin": 803.5,
+      "texto": "función una línea que sirva a modo de título que imprima por ejemplo pues un mensaje como este programa de evaluación de notas de alumnos por ejemplo y ahora pues voy con la"
+    },
+    {
+      "inicio": 803.5,
+      "fin": 821.2,
+      "texto": "instrucción que nos va a permitir introducir por teclado esa nota esa instrucción es una una función predefinida de python que es la función input la función input cuando el flujo de ejecución llegue a ella el programa se detendrá y se quedará a la espera de"
+    },
+    {
+      "inicio": 821.2,
+      "fin": 839.4,
+      "texto": "que introduzcamos un valor por teclado hasta que no introduzcamos un valor por teclado y pulsemos la tecla enter el flujo de ejecución no continuará hacia abajo y la vamos a colocar esta instrucción en segundo lugar vamos a crear una variable a la cual voy a llamar por ejemplo nota alumno y vo a"
+    },
+    {
+      "inicio": 839.4,
+      "fin": 855.9,
+      "texto": "decir que esto es igual a input Entonces como digo el flujo de ejecución del programa cuando el programa se ejecute leerá la primera línea con lo cual imprime programa de evaluación de notas de alumnos y después de imprimir esa instrucción pasa a la siguiente línea y cuando el flujo de"
+    },
+    {
+      "inicio": 855.9,
+      "fin": 872.3,
+      "texto": "ejecución llega ahí se detiene y se detiene esperando a que introduzcamos un valor por teclado y hasta que no lo hagamos no continuará con el resto del programa ya os anticipo lo digo para aquellos que tenéis conocimientos de python que esta instrucción nos va a dar"
+    },
+    {
+      "inicio": 872.3,
+      "fin": 887.8,
+      "texto": "un pequeño error pero es que quiero a propósito que de ese error para que se entienda la naturaleza del error no después la función la vamos a dejar definida como está Def evaluación nota valoración aprobado y nota menor 5 suspenso la función tal y como está pero"
+    },
+    {
+      "inicio": 887.8,
+      "fin": 904.1,
+      "texto": "ahora vamos a llamar a esa función la llamada ya no puede ser igual porque yo no quiero pasarle la nota fija sino que quiero pasarle la nota que el usuario que está ejecutando el programa introduzca por teclado de tal forma que tendremos que decirle print evaluación"
+    },
+    {
+      "inicio": 904.1,
+      "fin": 919.9,
+      "texto": "pero en vez de cuatro pues como os podéis imaginar nota alumno cómo funciona Este programa y aquí pues sí que es importante eh ver dibujar mentalmente el flujo de ejecución se ejecuta la primera línea Se imprime el mensaje programa de evaluación de notas"
+    },
+    {
+      "inicio": 920.0,
+      "fin": 937.0,
+      "texto": "del alumno se ejecuta la segunda línea y el programa queda a la espera de que introduzcamos un dato por teclado Cuando introduzcamos ese dato por teclado el dato introducido se va a almacenar en esta variable es decir si introducimos un siete ese siete se almacena en nota alumno si introducimos un tres el tres"
+    },
+    {
+      "inicio": 937.0,
+      "fin": 953.2,
+      "texto": "se almacenará en nota alumno y así con cualquier cosa que introduzcamos una vez que se ha introducido el valor dentro de la variable nota alumno Pues el programa continuaría con la ejecución esta función es llamada dentro del print luego entonces cuando el flujo de"
+    },
+    {
+      "inicio": 953.2,
+      "fin": 968.3,
+      "texto": "ejecución llegue a la línea del print ejecutará toda la función evaluación y hará su trabajo es el mismo de antes no hay que distinguir aquí que lo que hay almacenado en nota alumno que será un siete un TR Depende de lo que hayamos"
+    },
+    {
+      "inicio": 968.3,
+      "fin": 984.4,
+      "texto": "introducido viaja y se almacena en la variable nota da igual que sea una variable que sea un valor fijo el funcionamiento del parámetro va a ser exactamente el mismo una cosa que sí que hay que señalar Es que para que sublim nos permita introducir información por"
+    },
+    {
+      "inicio": 984.4,
+      "fin": 1001.4,
+      "texto": "teclado hay que abrir la consola y para abrir la consola lo que tenemos que hacer en primer lugar es guardar cambios con control S y después debemos ir a Tools dentro de Tools subline repel y dentro de sublim repel python y dentro de python tenemos"
+    },
+    {
+      "inicio": 1001.4,
+      "fin": 1018.2,
+      "texto": "que decirle Run current file es decir ejecuta el archivo actual Y eso va a hacer que se abra la consola de python en otra pestaña yo lo que voy a hacer para poder ver bien tanto la consola como el programa es separar esa pestaña y fijaos Cómo ocurre lo que os he dicho"
+    },
+    {
+      "inicio": 1018.2,
+      "fin": 1034.1,
+      "texto": "anteriormente el programa está en ejecución ha ejecutado la primera línea y efectivamente Así es porque imprime en consola programa de evaluación de alumnos y ahora se queda a la espera de que introduzcamos un valor por teclado fijaos como en consola aparece un cursor"
+    },
+    {
+      "inicio": 1034.1,
+      "fin": 1050.3,
+      "texto": "parpadeando el flujo de ejecución del programa se encuentra detenido ahora mismo en la línea del input y hasta que no introduzcamos un valor no se va a ejecutar el resto del código del programa ya os anticipo como os decía antes que el programa va a fallar pero"
+    },
+    {
+      "inicio": 1050.3,
+      "fin": 1066.1,
+      "texto": "ahora explicaré por qué nosotros introducimos un valor por ejemplo un si cuando yo pulse enter pues ese si se va a almacenar en nota alumno después leerá el print El Siete viajará a nota se ejecutará toda la función y debería"
+    },
+    {
+      "inicio": 1066.1,
+      "fin": 1082.8,
+      "texto": "devolver un valor sin embargo veremos que cuando yo pulso enter Pues nos da un error y fijaros en la descripción del error cómo me dice que no se soportan instancias de String e int esto quiere decir que el valor que"
+    },
+    {
+      "inicio": 1082.8,
+      "fin": 1100.3,
+      "texto": "nosotros hemos introducido por teclado este s es considerado por python como un valor de texto y es que resulta Y esto es muy importante que cualquier cosa que nosotros introduzcamos a través de una instrucción input es considerado como texto es decir este s para python no es"
+    },
+    {
+      "inicio": 1100.3,
+      "fin": 1116.9,
+      "texto": "un valor numérico con el que con el que poder operar sino que se trata de un valor de texto Por ese motivo cuando nosotros hacemos esto no nota menor que c ahí python tiene un error porque no se puede comparar un int 5 con un String 7"
+    },
+    {
+      "inicio": 1116.9,
+      "fin": 1133.0,
+      "texto": "qué es lo que tenemos que hacer Bueno pues lo que tenemos que hacer es de alguna forma decirle a nuestro programa de python que lo que introduzcamos a través de un input sea considerado como valor numérico Y eso lo hacemos con otra función predefinida de python que es la"
+    },
+    {
+      "inicio": 1133.0,
+      "fin": 1151.8,
+      "texto": "función int la función int transformará en entero siempre que sea posible cualquier cosa que introduzcamos en los parámetros de la función int de tal forma que si nosotros tal y como tenemos el programa le decimos esto es decir"
+    },
+    {
+      "inicio": 1151.8,
+      "fin": 1167.7,
+      "texto": "print evaluación de int nota de alumno le estamos diciendo que esa nota de alumno que es considerada texto la transforme en un valor numérico entero y una vez que está transformado en valor numérico entero eso viaja y se almacena"
+    },
+    {
+      "inicio": 1167.7,
+      "fin": 1184.0,
+      "texto": "en nota de de tal forma que nota ya no tendrá un texto sino que tendrá un valor numérico y el programa funcionará guardamos cambios volvemos a ejecutar Tools sublim repel python rank current file y ahora Bueno"
+    },
+    {
+      "inicio": 1184.0,
+      "fin": 1199.1,
+      "texto": "pues Exactamente igual No ahora sí Si introducimos por ejemplo un si pues nos tendrá que decir que estamos aprobados le damos al enter y efectivamente así es y cierra la consola Si volvemos a ejecutar el programa y le decimos tres pues entonces nos tendrá que decir que"
+    },
+    {
+      "inicio": 1199.2,
+      "fin": 1215.1,
+      "texto": "estamos suspensos tres enter suspenso dos apuntes más antes de finalizar el vídeo primero la función input puede admitir parámetros por ejemplo es muy habitual que dentro de un"
+    },
+    {
+      "inicio": 1215.2,
+      "fin": 1230.6,
+      "texto": "input de los parámetros de la función input se introduzca un mensaje por ejemplo introduce la nota del alumno dos puntos y un espacio qué conseguimos con esto conseguimos que antes del curso parpadeante esperando nuestra"
+    },
+    {
+      "inicio": 1230.6,
+      "fin": 1247.9,
+      "texto": "información salga este mensaje para que al usuario se le indique pues qué tipo de dato está esperando No y después otro apunte importante cuando trabajamos con un condicional If y cuando trabajamos con funciones es Elo el término ámbito hay que tener"
+    },
+    {
+      "inicio": 1247.9,
+      "fin": 1264.5,
+      "texto": "en cuenta el ámbito de las variables de esto hablaremos más adelante en el curso pero es muy importante saber que una variable solamente es accesible dentro de un ámbito por ejemplo hablemos de la"
+    },
+    {
+      "inicio": 1264.5,
+      "fin": 1282.1,
+      "texto": "variable valoración de nuestro ejemplo la variable valoración dónde se ha declarado se ha declarado dentro de una función hay que tener claro dónde comienza y dónde termina esa función la función comienza con su declaración y termina con la instrucción return bien"
+    },
+    {
+      "inicio": 1282.1,
+      "fin": 1301.8,
+      "texto": "fuera de este ámbito esta variable no es alcanzable Es decir no se puede manipular ni leer Solamente se puede leer y manipular dentro del ámbito de la función pero ocurre lo mismo si nosotros por ejemplo Dentro de este condicional If declaramos Pues otra"
+    },
+    {
+      "inicio": 1301.8,
+      "fin": 1319.1,
+      "texto": "variable que no viene al caso porque no tiene mucho sentido ahora no pero si yo declaro una variable a la cual he llamado por ejemplo calificación y lo hago dentro del If esta variable solo es accesible dentro de su ámbito es decir Dentro de este bloque If desde que se"
+    },
+    {
+      "inicio": 1319.1,
+      "fin": 1336.3,
+      "texto": "abre el If hasta que se cierra si nosotros intentamos acceder para leer o para manipular esta variable fuera del condicional If por ejemplo dentro de la función pero fuera del If o dentro del programa pero fuera de la función y del If esta variable calificación no sería"
+    },
+    {
+      "inicio": 1336.3,
+      "fin": 1353.0,
+      "texto": "accesible esto os lo comento antes de que lleguemos en el curso a hablar del ámbito un poco más detenidamente porque estoy seguro de que muchos de vosotros Vais a empezar a jugar No pues cambiando las cosas de sitio lo cual está bien no sería lo normal y es posible que os dé un error precisamente por eso porque no"
+    },
+    {
+      "inicio": 1353.0,
+      "fin": 1368.5,
+      "texto": "sabéis lo que es el ámbito de una variable Y probablemente cometais un error de ese tipo intentéis utilizar una variable fuera de su ámbito fuera de donde ha sido declarada bueno pues vamos a dejar este vídeo de momento en el punto en el que nos encontramos y os"
+    },
+    {
+      "inicio": 1368.5,
+      "fin": 1376.9,
+      "texto": "digo lo de siempre os invito a que permanezca atentos a la próxima entrega hasta entonces que os vaya bien"
+    }
+  ]
+}

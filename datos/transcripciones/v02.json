@@ -1,0 +1,207 @@
+{
+  "video_id": "v02",
+  "origen": "whisper_scaleway",
+  "duracion_s": 819,
+  "segmentos": [
+    {
+      "inicio": 0.0,
+      "fin": 21.0,
+      "texto": "Hola que tal, bienvenidos a todos a otra entrega de este curso de programación en Python en el que vamos a comenzar a ver la sintaxis básica del lenguaje. Concretamente en este vídeo vamos a ver el idlet de Python, la ventana de Shell, la consola desde la cual podemos empezar ya a programar y que viene con el paquete de instalación de Python."
+    },
+    {
+      "inicio": 21.8,
+      "fin": 38.7,
+      "texto": "Vamos a ver unas primeras instrucciones en Python para irnos familiarizando con este lenguaje de programación, para ver pues cómo se hacen comentarios... para ver qué son las instrucciones en Python, cómo se introducen, y terminaremos este vídeo con la instalación del editor de texto que vamos a utilizar durante el curso,"
+    },
+    {
+      "inicio": 38.9,
+      "fin": 53.1,
+      "texto": "que es Sublime Text 3. Ya sé que lo pronuncio mal, y seguramente me lo diréis, pero me va a costar cambiar la pronunciación de este programa, que lo llevo llamando toda la vida Sublime. Sé que debería decir Sublime. Bueno, lo intentaré. Así que, vamos a ello."
+    },
+    {
+      "inicio": 55.0,
+      "fin": 73.4,
+      "texto": "Bien, pues como en el vídeo anterior ya instalamos todo el paquete Python, nos vamos al menú de Inicio, de nuestro sistema operativo, en mi caso Windows 10 y bueno ya tengo aquí los programas agregados recientemente, pero si no os apareciesen ahí, pues nos vamos a el directorio de instalación y ahí nos"
+    },
+    {
+      "inicio": 73.4,
+      "fin": 89.4,
+      "texto": "encontramos el IDLE y lo que se abre pues es, como podéis ver, una ventana de Shell desde la cual podemos comenzar a programar. Lo primero que tenemos que ver es este símbolo que aparece aquí en la ventana de Shell, son tres símbolos realmente de Mallorca, esto es lo que se conoce como un"
+    },
+    {
+      "inicio": 90.0,
+      "fin": 113.1,
+      "texto": "el prompt, y es lo que nos va a marcar el punto exacto dentro de la consola, dentro del idle, donde introduciremos nuestras instrucciones Python. Vamos a introducir una primera instrucción. Vamos a escribir, por ejemplo, print, abrimos paréntesis y entre comillas, pues aquí lo típico, ¿no?, de todos los cursos de programación,"
+    },
+    {
+      "inicio": 113.1,
+      "fin": 128.8,
+      "texto": "hola mundo, pero bueno, yo lo voy a cambiar por hola alumnos, algo que también suelo hacer en todos mis cursos, ¿no? Esto es lo que se denomina en Python una instrucción. Una instrucción no es ni más ni menos que una línea de código. Aquí donde termine la línea de código, pues terminará la instrucción."
+    },
+    {
+      "inicio": 129.3,
+      "fin": 146.8,
+      "texto": "Al contrario que en otros lenguajes de programación, los finales de instrucción en Python no llevan punto y coma. Esta es una de las características que ya comentamos en el vídeo anterior. Entonces lo único que hay que hacer es pulsar la tecla Enter para que se ejecute esa instrucción de código."
+    },
+    {
+      "inicio": 146.8,
+      "fin": 161.6,
+      "texto": "Y como podéis ver, pues el IDLE... automáticamente nos imprime hola alumnos. Bueno, pues acabamos de ejecutar nuestra primera instrucción en Python. Como decía, en Python cada instrucción debe ir en una línea."
+    },
+    {
+      "inicio": 162.2,
+      "fin": 177.0,
+      "texto": "Sin embargo, es posible, aunque es una práctica desaconsejada, el introducir varias instrucciones en la misma línea. Pero repito, es una práctica desaconsejada. Y para ello tenemos que hacer uso de un elemento común en otros lenguajes de programación, que es el punto y coma."
+    },
+    {
+      "inicio": 177.4,
+      "fin": 209.0,
+      "texto": "Entonces se desaconseja por dos motivos. Primero porque la legibilidad del código se ve afectada, ya que tienes varias instrucciones en una línea y eso siempre es difícil de leer, sobre todo a la hora de depurar el código, de encontrar errores. Y segundo porque ya estamos incluyendo elementos que nos habíamos quitado de en medio y que suelen ser confusos, sobre todo para la gente que comienza a programar, como el punto y coma."
+    },
+    {
+      "inicio": 210.0,
+      "fin": 233.2,
+      "texto": "adiós mundo cruel por poner un ejemplo no ahora si pulsamos al enter vemos como imprime en consola las dos instrucciones realmente son dos instrucciones en una única línea gracias a que en python utilizando el punto y coma se pueden separar no pero como digo práctica no recomendable los comentarios en este lenguaje de programación"
+    },
+    {
+      "inicio": 233.2,
+      "fin": 253.8,
+      "texto": "se introducen utilizando el símbolo almohadilla por si hay alguien que está haciendo este curso y es el primer curso de programación que ve en su vida, decirle que los comentarios son ayudas que se introducen en el código para el propio programador o programadores que vayan a manipular este código que programaste tú en su día. Son como pequeñas anotaciones, como"
+    },
+    {
+      "inicio": 253.8,
+      "fin": 269.3,
+      "texto": "pequeños post-its, por llamarlo de alguna forma, o tips que uno puede ir introduciendo en el código. También se utilizan los comentarios a la hora de programar para pruebas, para invalidar bloques o líneas de código. Es decir, tienes un programa con 20 líneas"
+    },
+    {
+      "inicio": 270.0,
+      "fin": 292.2,
+      "texto": "de código y quieres hacer una prueba de qué ocurriría si quitamos cinco líneas en el código, pero claro, no las quieres eliminar, solamente quieres quitarlas temporalmente para hacer una prueba. En ese caso lo que haces es comentar esas líneas. ¿Cómo se introducen los comentarios en Python? Con la almohadilla. Bueno, pues símbolo almohadilla y aquí iría un comentario."
+    },
+    {
+      "inicio": 292.7,
+      "fin": 312.7,
+      "texto": "Si pulsamos al Enter para que la consola ejecute esta instrucción, vemos que no hace absolutamente nada porque simplemente es tomado como un comentario, como una ayuda dentro del código. Existe también en Python la posibilidad de separar varias líneas utilizando el símbolo barra invertida."
+    },
+    {
+      "inicio": 312.9,
+      "fin": 329.6,
+      "texto": "Barra invertida lo que conseguimos es que una misma instrucción esté dividida en varias líneas. Hay contados casos en los que esto es útil, pero bueno, he de mencionarlo para que conozcáis que podemos utilizar este símbolo para ello. Vamos a hacerlo con un ejemplo y lo entenderéis mejor."
+    },
+    {
+      "inicio": 330.0,
+      "fin": 359.2,
+      "texto": "Yo puedo declarar ahora mismo una variable de esta forma, mi nombre igual a comillas, hola o mejor que hola, mi nombre es Juan, por poner un ejemplo. Bueno pues le damos al enter y la consola tiene en cuenta esta instrucción. Si ahora mencionamos la variable a la cual le hemos asignado un valor, todos estos conceptos de variable, valor, no os preocupéis que los vamos a introducir ahora."
+    },
+    {
+      "inicio": 360.0,
+      "fin": 381.1,
+      "texto": "más adelante en el curso en profundidad lo digo para aquellos que estáis haciendo este curso y es vuestro primer curso de programación bueno pues de momento si le damos al enter lo que hace es la consola mostrarnos el valor que ha almacenado en esa variable no imaginemos que esta instrucción la de mi nombre igual a comillas mi nombre es juan etcétera queremos dividirla por cualquier motivo en"
+    },
+    {
+      "inicio": 381.2,
+      "fin": 398.7,
+      "texto": "varias líneas en python bien pues eso lo conseguimos como decía con una barra invertida lo podemos hacer de la siguiente forma mi nombre es igual a comillas y aquí podemos poner mi nombre es barra invertida y ahora le damos al intro y continuamos"
+    },
+    {
+      "inicio": 398.7,
+      "fin": 419.7,
+      "texto": "como si estuviéramos programando en la misma línea simplemente es para esto para hacer un salto de línea dentro de lo que sería la consola dentro del código de programación aquí pondríamos Juan terminarían las comillas y al darle al enter considera que todo esto es una única instrucción como si estuviese en una línea como digo son contados los casos en los que esto resulta de utilidad"
+    },
+    {
+      "inicio": 420.0,
+      "fin": 438.7,
+      "texto": "Por ejemplo, cuando tienes varios parámetros en una función y los parámetros son largos, pues a lo mejor en ese tipo de escenarios viene bien hacer esto, pero son contadas ocasiones. Si yo ahora escribo el nombre de la variable y pulsamos el Enter, pues como podéis ver, me muestra el valor almacenado dentro de esa variable."
+    },
+    {
+      "inicio": 439.1,
+      "fin": 456.8,
+      "texto": "Y aquí vemos que no nos ha hecho una separación entre es y Juan, como si ocurría anteriormente, porque yo no lo he hecho. Es decir, he escrito mi nombre es y antes de dejar un espacio en blanco, barra invertida y antes de escribir mi nombre no he dejado espacio ninguno, con lo cual escribe todo el texto junto."
+    },
+    {
+      "inicio": 458.3,
+      "fin": 474.2,
+      "texto": "Una característica que hay que tener en cuenta a la hora de programar en Python, al igual que en otros lenguajes de programación, es la identación. ¿Qué es esto de la identación? Bueno, pues cuando veamos qué es exactamente un bloque de código, descubriremos que a la hora de programar, pues se recomienda"
+    },
+    {
+      "inicio": 474.2,
+      "fin": 508.5,
+      "texto": "hacer como una pequeña tabulación para distinguir lo que forma parte de un bloque. Esto, pues los que sabéis programar, me imagino que sabéis de lo que estoy hablando, ¿no? De los bucles, de los condicionales. Es normal que cuando declaramos un bucle o un condicional, la primera línea, pues aparezca pegada al margen izquierdo de lo que sería nuestro editor, sea cual sea el que utilices, y la siguiente línea que forma parte de ese bucle o de esa declaración tiene lo que se llama una identación, es decir, aparece un poco más a la derecha. Se deja una sangría o espacio para esta segunda línea."
+    },
+    {
+      "inicio": 510.0,
+      "fin": 539.8,
+      "texto": "Esto es útil a la hora de ver el código, a la hora de leer el código, porque sabes que aquí al haber una identación o una sangría, esa línea pertenece realmente a la línea que se encuentra justo encima, es decir, formando lo que se llama un bloque. Veremos que la consola, pues esta identación la hace automáticamente. Voy a escribir un código, que a lo mejor no entendéis, pero no importa de momento. Antes de esto vamos a poner, por ejemplo, lo siguiente, a igual a cero, y aquí pues vamos a crear un bucle, for i..."
+    },
+    {
+      "inicio": 540.0,
+      "fin": 558.9,
+      "texto": "inRange 5, dos puntos, y ahora fíjate como al darle al intro, pues la propia consola ya está haciendo esa identación, es decir, la siguiente línea, fíjate como aquí aparece ya una sangría, y eso quiere decir que esta línea pertenece a la línea superior, forma parte del mismo bloque de código."
+    },
+    {
+      "inicio": 559.1,
+      "fin": 578.5,
+      "texto": "Esto lo hace la consola porque al poner los dos puntos detecta que lo siguiente forma parte de la declaración del bucle anterior, aquí podemos poner a más igual 1, y aquí podemos decirle por ejemplo print a y lo que estamos haciendo pues es imprimir el valor de a, ejecutar un bucle en Python."
+    },
+    {
+      "inicio": 579.0,
+      "fin": 595.1,
+      "texto": "Le damos al enter dos veces, una para hacer un salto de línea y la segunda para ejecutar y ahí tenemos la ejecución de nuestro bucle. Pues esto es la identación, tenemos dos líneas de código un poco sangradas o identadas, quiere decir que pertenecen a la línea de arriba."
+    },
+    {
+      "inicio": 595.6,
+      "fin": 619.5,
+      "texto": "Y bien como podéis observar pues no es en absoluto complejo trabajar con el idle de Python con el Shell, la consola, sin embargo vamos a utilizar otro editor de texto, otro entorno de desarrollo durante el curso que es Sublime Text versión 3. Para poder descargarnos este programa lo que tenéis que hacer es ir a Google, introducir en la casilla de búsqueda Sublime Text 3 y el primer enlace que nos va a ofrecer"
+    },
+    {
+      "inicio": 619.5,
+      "fin": 634.3,
+      "texto": "pues pertenece a la página oficial de este editor de texto. Bueno, pues entramos en la página oficial y aquí nos encontramos con los enlaces de descarga para las diferentes versiones. Pues que cada uno se descargue e instale su versión correspondiente."
+    },
+    {
+      "inicio": 634.5,
+      "fin": 651.1,
+      "texto": "La instalación no tiene ninguna dificultad, es siguiente, siguiente, siguiente, etc. Y quedará instalado. Yo ya lo hice. Una vez que has instalado este entorno de desarrollo, pues tenemos que configurarlo. Entonces yo tengo aquí ya el entorno de desarrollo, el editor de texto mejor dicho."
+    },
+    {
+      "inicio": 651.7,
+      "fin": 666.2,
+      "texto": "Ya instalado, lo ejecutamos y nos encontramos con algo muy parecido, no exactamente igual, pero muy parecido a lo que hemos visto anteriormente. Lo que tenemos que hacer ahora... acabo de maximizar la ventana, con Sublime Text es prepararlo para desarrollar en Python."
+    },
+    {
+      "inicio": 668.0,
+      "fin": 685.0,
+      "texto": "Y para ello la siguiente operación que debemos hacer es irnos al menú Tools de Sublime Text, a continuación Command Palette y aquí pues decirle que nos instale el Package Control. Y eso se lo decimos de la siguiente forma, Install Package Control."
+    },
+    {
+      "inicio": 685.0,
+      "fin": 719.3,
+      "texto": "Fíjate como cuando empiezo a escribir Install ya me aparece aquí la primera opción que es Package Control. Me aparece un mensaje inmediatamente después que me dice que Package Control ha sido instalado con éxito. Utiliza el comando paleta y escribe install package to get started. Bueno, aceptamos el mensaje y le hacemos caso, es decir,"
+    },
+    {
+      "inicio": 720.0,
+      "fin": 738.8,
+      "texto": "nos busque lo que se llama sublime repl, que es ejecutar el intérprete dentro de Node.js, Python, etc. Bueno, pues escribimos la instrucción, pulsamos Enter. Una vez hecho esto, nos vamos al menú Tools."
+    },
+    {
+      "inicio": 739.1,
+      "fin": 759.9,
+      "texto": "Dentro de Tools, fíjate cómo aparece aquí el Sublime Repel y dentro de Sublime Repel tenemos Python. Y dentro de Python, pues tenemos a su vez varias opciones de Python. Pues pulsamos en la opción Python a secas, sin más. Y ahora pues fíjate como ya tenemos algo muy parecido a lo que veíamos en el IDL de Python, en el cell que viene en el paquete de Python."
+    },
+    {
+      "inicio": 760.7,
+      "fin": 779.8,
+      "texto": "Bueno, pues la forma de programar en este editor de texto, Sublime 3, pues es la misma. Aquí podemos poner, por ejemplo, print one. Lo que pasa es que, bueno, observarás que te van a salir más ayudas, aparte de que colorea el código con diferentes colores, lo cual ayuda a"
+    },
+    {
+      "inicio": 780.0,
+      "fin": 798.3,
+      "texto": "a distinguir lo que son las palabras reservadas del lenguaje, hablaremos de las palabras reservadas más adelante, de lo que son las cadenas de texto, por ejemplo, descubrirás que ya te cierra este editor el solo los paréntesis. Entonces, bueno, pulsamos el Enter y vemos cómo imprime la instrucción exactamente igual."
+    },
+    {
+      "inicio": 799.4,
+      "fin": 818.7,
+      "texto": "Bueno, pues ya hemos visto lo que es una instrucción, cómo introducir comentarios, cómo utilizar el Idle de Python y hemos instalado Sublime Text. 3. Vamos a dejar este vídeo en el punto en el que nos encontramos y os digo lo de siempre, os invito a que permanezcáis atentos a la próxima entrega. Hasta entonces, que os vaya bien."
+    }
+  ]
+}

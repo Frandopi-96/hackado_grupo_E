@@ -1,0 +1,352 @@
+{
+  "video_id": "v10",
+  "origen": "youtube",
+  "duracion_s": 1107,
+  "segmentos": [
+    {
+      "inicio": 1.4,
+      "fin": 18.1,
+      "texto": "Hola, ¿qué tal? Bienvenidos a todos a otra entrega de este curso de programación en Python, en el que nos encontramos abordando cuestiones básicas de este lenguaje. Vamos a ver en este vídeo y profundizaremos en los siguientes, en una estructura fundamental en casi cualquier lenguaje de programación."
+    },
+    {
+      "inicio": 18.1,
+      "fin": 34.5,
+      "texto": "Estoy hablando de las funciones. Vamos a ver en este vídeo, pues, qué son las funciones, para qué sirven, cuál es la sintaxis de las funciones en Python y cómo ejecutar funciones. Como las funciones son estructuras básicas en casi cualquier lenguaje de"
+    },
+    {
+      "inicio": 34.6,
+      "fin": 49.8,
+      "texto": "programación, imagino que aquellos de vosotros que estéis viendo este vídeo y tengáis conocimientos en otros lenguajes, este tema lo tenéis más que superado. Así que reitero lo dicho en el vídeo anterior para aquellos que os encontréis en esta situación, os podéis saltar este vídeo si ya lo conocéis,"
+    },
+    {
+      "inicio": 49.8,
+      "fin": 65.2,
+      "texto": "incluso también los siguientes y reincorporaros más tarde al curso. Aquellos que tengáis pocos conocimientos de programación o que os estáis iniciando en la programación con este curso de Python, el tema de las funciones es fundamental, así que bueno, pues, vamos a comenzar por ver qué son"
+    },
+    {
+      "inicio": 65.2,
+      "fin": 81.0,
+      "texto": "las funciones. Una función no es ni más ni menos que una o varias líneas de código formando una unidad, un grupo, un bloque y que tienen una tarea o cometido. Veremos más adelante que esa tarea que tiene una función o que realiza una"
+    },
+    {
+      "inicio": 81.0,
+      "fin": 96.9,
+      "texto": "función se puede dividir, a su vez, en tareas más pequeñas o subtareas. Pero bueno, esto es una cuestión que abordaremos más adelante en el curso. Las funciones pueden o no devolver Y aquí, bueno, pues, aquellos que os estáis iniciando en programación, esto"
+    },
+    {
+      "inicio": 96.9,
+      "fin": 113.3,
+      "texto": "de devolver valores os suene un poco a chino, pero bueno, de momento tomar nota de lo que es el concepto y más tarde, pues, veremos qué es esto de devolver valor y lo entenderemos. Lo mismo ocurre con el siguiente punto, las funciones en Python pueden tener parámetros o argumentos, puede que los"
+    },
+    {
+      "inicio": 113.4,
+      "fin": 129.7,
+      "texto": "tenga o puede que no, pero os digo lo mismo, ¿no? ¿Qué es eso de parámetro o argumento? Lo vamos a ver más adelante. Y luego también, pues debemos saber que en Python a las funciones también se les denomina métodos, es decir, función y método viene a ser sinónimo siempre y"
+    },
+    {
+      "inicio": 129.8,
+      "fin": 146.3,
+      "texto": "cuando la función en Python esté dentro de una clase. Y aquí tenemos otro concepto nuevo, el concepto de clase. Entonces, como podéis ver, la explicación de qué es una función eh está lleno de términos que si os estáis iniciando en programación no entendéis"
+    },
+    {
+      "inicio": 146.3,
+      "fin": 160.6,
+      "texto": "aún. Pero como dije en el curso de Java y como suelo decir en los cursos de programación, a medida que avance el curso se irá haciendo la luz, o sea, que de momento tomar nota de todo esto y no os preocupéis si no entendéis demasiado qué es un término, ¿no? Clase, valor,"
+    },
+    {
+      "inicio": 163.1,
+      "fin": 178.8,
+      "texto": "Bueno, pues una vez que ya tenemos una idea aproximada de qué es una función, ¿para qué sirve? Es decir, ¿por qué crear funciones dentro de un programa? Bueno, pues la principal utilidad, aunque no única, de una función es poder reutilizar el código. Fijaos que aquí"
+    },
+    {
+      "inicio": 178.8,
+      "fin": 194.8,
+      "texto": "entre paréntesis pongo cuando sea necesario o si es necesario. ¿Qué quiero decir con esto? Pues quiero decir que puedes elaborar un programa en Python sin utilizar ni una sola función. Esto sería extrañísimo, porque el 99,5% de los programas en Python estarán eh"
+    },
+    {
+      "inicio": 194.8,
+      "fin": 211.3,
+      "texto": "formados por alguna función o tendrán alguna función en su interior, pero bueno, por ser posible, pues es posible. Si lo pensáis un poco, es extremadamente útil poder programar una o varias líneas de código, ¿no? Que sería pues lo que forma el bloque de una función y poder"
+    },
+    {
+      "inicio": 211.3,
+      "fin": 228.3,
+      "texto": "reutilizar esa línea o esas líneas de código tantas veces como lo desees dentro de tu programa, ¿no? Es bastante útil. Bueno, pues es la principal utilidad de una función. ¿Cuál es la sintaxis de una función en Python? Bueno, pues fácil, sencillo. La sintaxis"
+    },
+    {
+      "inicio": 228.3,
+      "fin": 243.6,
+      "texto": "es palabra reservada def. A continuación, nombre de la función. Y en el nombre de la función, pues hay que seguir las mismas reglas que expliqué en el vídeo anterior para el nombre de las variables. No hay ninguna cosa nueva al respecto. No utilicemos"
+    },
+    {
+      "inicio": 243.6,
+      "fin": 261.3,
+      "texto": "símbolos extraños, no dejemos espacios en blanco, etcétera. Y después de la función, del nombre de la función, van dos paréntesis. A esos paréntesis se les denomina paréntesis o zona de parámetros o paréntesis o zona de argumentos."
+    },
+    {
+      "inicio": 261.3,
+      "fin": 276.5,
+      "texto": "Parámetro y argumento también viene a ser sinónimo. Entonces, def, nombre de la función, paréntesis, dos puntos y luego, bueno, pues, las instrucciones que irán dentro de esa función, siempre con una pequeña"
+    },
+    {
+      "inicio": 276.5,
+      "fin": 291.8,
+      "texto": "indentación. La indentación es fundamental porque le indica a Python que esta instrucción que aparece a continuación de la función forma parte de la propia función. Y luego, adicionalmente, la función"
+    },
+    {
+      "inicio": 291.8,
+      "fin": 309.1,
+      "texto": "puede llevar en su interior una instrucción return. Veis que pongo que es opcional. Bueno, el return tiene que ver con la devolución de valores. Como dije anteriormente, una función puede devolver valores o no. Si devuelve valores, lleva el return. Si no devuelve"
+    },
+    {
+      "inicio": 309.2,
+      "fin": 325.5,
+      "texto": "valores, pues no lo lleva. Aquí tengo una segunda sintaxis de lo que sería una función, en este caso, una función que recibe parámetros. Sería exactamente igual, pero los paréntesis o zona de parámetros, en vez de estar vacíos, pues se encuentran con información, con lo que se denominan"
+    },
+    {
+      "inicio": 325.5,
+      "fin": 341.6,
+      "texto": "argumentos o parámetros. Luego, entonces, ya hemos visto qué es una función, hemos visto cuál es la sintaxis, cómo se ejecutaría una función. Bueno, pues, para ejecutar una función es muy sencillo. En el caso de que la función no reciba parámetros,"
+    },
+    {
+      "inicio": 341.6,
+      "fin": 354.7,
+      "texto": "pues, únicamente hay que escribir el nombre de la función y los paréntesis vacíos, porque no recibe parámetros. Y en el caso de que la función reciba parámetros, pues es nombre de la función y entre paréntesis los parámetros"
+    },
+    {
+      "inicio": 356.8,
+      "fin": 372.5,
+      "texto": "Esta sería la teoría, pero como siempre, pues hasta que no llevemos la teoría a la práctica no se termina de entender, así que vamos a ello. Bueno, antes de ponernos manos a la obra, he recibido en estos primeros vídeos del curso de Python muchas preguntas, muchas dudas acerca de"
+    },
+    {
+      "inicio": 372.5,
+      "fin": 389.0,
+      "texto": "Sublime Text, el editor que vamos a utilizar en este curso. Podríamos hacer un curso exclusivo de Sublime Text, porque es un editor de texto extremadamente versátil, eh es capaz de recibir muchos plugins, eh es capaz de moldearse"
+    },
+    {
+      "inicio": 389.0,
+      "fin": 405.1,
+      "texto": "eh de forma bastante buena para cualquier lenguaje de programación y podríamos hablar largo y tendido, y no es lo que yo persigo en este curso, en este curso para mí el editor es lo de menos, porque lo que importa es el conocimiento del lenguaje, luego cada uno utilizará el editor que quiera."
+    },
+    {
+      "inicio": 405.1,
+      "fin": 420.2,
+      "texto": "Entonces, bueno, pues me habéis preguntado entre otras cosas cómo guardar un código en Python, cómo borrarlo, modificarlo, abrirlo, etcétera. Yo me he creado una carpeta eh dentro de mi ordenador donde a partir de ahora voy a guardar los archivos eh que vayamos haciendo, desde los más"
+    },
+    {
+      "inicio": 420.2,
+      "fin": 436.0,
+      "texto": "básicos a los más complejos, ¿no? Entonces, voy a ejecutar Sublime Text y al contrario de lo que hice en vídeos pasados, en el que estuve utilizando el plugin Sublime REPL, si recordáis, pues en esta ocasión no lo voy a utilizar, eso nos va a permitir trabajar ya"
+    },
+    {
+      "inicio": 436.0,
+      "fin": 451.1,
+      "texto": "directamente con lo que sería el área de trabajo de Sublime Text, la parte del texto, y poder guardar archivos Python, que aún no lo hemos visto, modificarlos, ejecutarlos, etcétera. Lo primero que debes hacer en Sublime"
+    },
+    {
+      "inicio": 451.1,
+      "fin": 467.1,
+      "texto": "para asegurarte de que estás eh trabajando en el lenguaje adecuado es ir a Tools, dentro de Tools Build System y asegurarte de que tienes seleccionado Python, no vaya a ser que alguno de vosotros, pues tenga Sublime de otras eh de otros cursos o de otros usos y esté trabajando en otro lenguaje, ¿no?"
+    },
+    {
+      "inicio": 467.2,
+      "fin": 482.9,
+      "texto": "Y una vez que hemos hecho esto, pues nada, lo único que hay que hacer es programar. Vamos a comenzar por ver la utilidad que tiene una función. Hemos dicho que la utilidad de la función es la reutilización de código. Eso ¿qué quiere decir? Nosotros hasta ahora hemos utilizado instrucciones muy sencillas,"
+    },
+    {
+      "inicio": 482.9,
+      "fin": 498.5,
+      "texto": "muy básicas. Hemos estado utilizando la función print. Y eso, por cierto, nos lleva a otro concepto. Dentro de lo que sería una función, tenemos las funciones y tenemos las funciones propias. Las funciones predefinidas son las que se"
+    },
+    {
+      "inicio": 498.5,
+      "fin": 514.8,
+      "texto": "nos proporcionan con el lenguaje de programación de turno, en este caso Python, como por ejemplo, la función print. Print es una función predefinida por el lenguaje, es decir, que ya viene con el lenguaje y que la tenemos a nuestra disposición para usarla cuando queramos. Y luego tenemos las funciones"
+    },
+    {
+      "inicio": 514.8,
+      "fin": 530.2,
+      "texto": "propias, que es de lo que estamos hablando en este vídeo y lo que vamos a aprender es crear tus propias funciones para utilizarlas en el futuro. Entonces, nosotros hasta ahora hemos utilizado esta función print para escribir mensajes, ¿no? Vamos a escribir, por ejemplo, lo siguiente, estamos"
+    },
+    {
+      "inicio": 530.2,
+      "fin": 547.2,
+      "texto": "aprendiendo eh Python, por ejemplo, ¿no? Bien, si tú quieres guardar este código en una carpeta para consultarlo, modificarlo, ejecutarlo en el futuro, lo único que hay que hacer es ir a file, dentro de file, save as, escoger la carpeta donde vas a guardar"
+    },
+    {
+      "inicio": 547.2,
+      "fin": 563.2,
+      "texto": "este archivo, yo concretamente, pues lo en documentos, dentro de documentos, documentos antiguos, esta es mi ruta, vosotros tendréis otro y aquí, pues ejercicios Python."
+    },
+    {
+      "inicio": 563.2,
+      "fin": 580.6,
+      "texto": "Eh, perdón, curso Python y ahora sí, ejercicios, ¿no? Bueno, pues aquí. Una vez que ya has llegado al directorio donde lo quieres guardar, pues lo único que hay que hacer es darle un nombre a este archivo, vamos a llamarle, por ejemplo, primeras funciones."
+    },
+    {
+      "inicio": 580.6,
+      "fin": 595.7,
+      "texto": "El nombre del archivo puede llevar espacios en blanco. Y muy importante, este hay que guardarlo con extensión {punto} p i. Esto le va a indicar a tu PC, a tu sistema que se trata de un archivo Python. Bueno, pues lo guardamos y ya está. Fíjate que nada más guardar,"
+    },
+    {
+      "inicio": 595.7,
+      "fin": 612.0,
+      "texto": "ya el editor Sublime Text, pues me colorea las funciones de un color, los strings de otro, etcétera, ¿no? Si queremos ejecutar este código para que imprima en consola este mensaje, pulsamos la combinación de teclas {control} b, o lo que es lo mismo,"
+    },
+    {
+      "inicio": 612.0,
+      "fin": 628.3,
+      "texto": "podemos irnos al menú Tools y dentro de Tools, Build. Y una vez que hemos hecho eso, pues fijaos cómo Python en la zona inferior nos abre, pues, una consola y nos eh imprime el mensaje, ¿no? Estamos aprendiendo Python. Bueno, pues, imaginaos que además de"
+    },
+    {
+      "inicio": 628.3,
+      "fin": 644.1,
+      "texto": "esta instrucción, pues, tenemos más, ¿no? Es decir, aquí tenemos eh voy a hacer un copia pega para no tener que escribir tanto. Tenemos otra instrucción que lo que hace, pues, es imprimir y otra más, ¿no? Es decir, tres print. Una nos dice, estamos aprendiendo Python, la otra nos"
+    },
+    {
+      "inicio": 644.1,
+      "fin": 660.1,
+      "texto": "dice, estamos aprendiendo instrucciones básicas, por ejemplo, y la otra, pues, eh nos va a decir lo siguiente, poco a poco iremos avanzando."
+    },
+    {
+      "inicio": 660.1,
+      "fin": 675.1,
+      "texto": "Bueno, pues, ya tenemos aquí tres instrucciones que imprimen, ¿no? En consola. Si pulsamos {control} b, pero ojo, primero hay que guardar, para guardar cambios antes de ejecutar, {control} s o file save, que es lo mismo, y después {control} b nuevamente, bueno, pues, fijaos cómo"
+    },
+    {
+      "inicio": 675.1,
+      "fin": 690.7,
+      "texto": "efectivamente eh el intérprete de Python realiza todas las tareas que le hemos especificado, es decir, que imprima tres Ahora, el planteamiento que yo os hago es lo siguiente, imaginaos que en un programa tú te ves en la necesidad de varias líneas de de"
+    },
+    {
+      "inicio": 690.7,
+      "fin": 707.5,
+      "texto": "que se ejecuten varias veces, ¿no? Imaginaos, ya sé que no tiene ningún sentido con estos programas que estamos haciendo todavía, pero imaginaos que necesitamos que esto se imprima cinco veces o que se ejecuten estas tres líneas cinco veces. Si no tuviéramos las funciones como"
+    },
+    {
+      "inicio": 707.5,
+      "fin": 722.5,
+      "texto": "estructura de programación, para que esto se ejecute cinco veces, o lo metemos en un bucle, que sería otra opción, o bien podemos copiar estas cinco veces, ¿no? Una vez que hemos hecho esto, si"
+    },
+    {
+      "inicio": 722.5,
+      "fin": 738.3,
+      "texto": "guardamos cambios y volvemos a ejecutar con control B, vemos cómo efectivamente, pues, se imprimen cinco veces estas instrucciones. Bueno, pues, esto es lo que evita el tema de la función, lo que nos puede evitar una función. Una función lo que nos permite es esta"
+    },
+    {
+      "inicio": 738.3,
+      "fin": 754.7,
+      "texto": "estructura que se repite, este código que se repite, meterlo dentro de una y después, si en el futuro necesitamos que esto se ejecute cinco veces, llamar a esa función cinco veces. Y si necesitamos que se ejecute 500 veces,"
+    },
+    {
+      "inicio": 754.7,
+      "fin": 771.0,
+      "texto": "pues, llamar a la función 500 veces. Eso siempre será menos código que tener que escribir todo lo que lleva la función dentro 500 veces. Además, el uso de una función lleva otras ventajas añadidas que de momento no se entenderán, como por ejemplo, que pueden responder a eventos, que se"
+    },
+    {
+      "inicio": 771.0,
+      "fin": 787.4,
+      "texto": "pueden llamar desde otros eh programas o archivos, en fin. Pero la principal utilidad, reutilización de código. ¿Cómo podemos hacer que este código esté dentro de una función y que se ejecute las veces que lo deseemos cuando nosotros queramos?"
+    },
+    {
+      "inicio": 787.4,
+      "fin": 802.5,
+      "texto": "Bueno, pues, de momento nos sobrarían las cuatro copias que hemos hecho y lo único que hay que hacer es meter este bloque de código dentro de una función. Y eso lo haríamos de la siguiente forma. Nos podemos ir hacia arriba, hacer un poco de hueco, fijaos que en"
+    },
+    {
+      "inicio": 802.5,
+      "fin": 819.3,
+      "texto": "Sublime, pues, eh manejándolo eh exactamente igual que un documento de Word, por ejemplo, ¿no? Con las flechas del teclado, que es algo que me habéis preguntado también algunos de vosotros, y dándole al enter, pues podéis hacer lo que queráis. Hemos visto que para definir o crear una función, primero es la palabra reservada"
+    },
+    {
+      "inicio": 819.3,
+      "fin": 835.5,
+      "texto": "def. A continuación, nombre que le queremos dar a la función. Vamos a llamar a esta función, por ejemplo, mensaje, por llamarlo de alguna A continuación iban los paréntesis de parámetros. Y a continuación iban dos puntos. También hemos mencionado que"
+    },
+    {
+      "inicio": 835.5,
+      "fin": 851.8,
+      "texto": "estos paréntesis pueden llevar o no parámetros o argumentos, que viene a ser lo mismo. De momento no van a llevar. Y luego, el código que va a formar parte de la función tiene que ir indentado, es decir, con una pequeña sangría. Entonces, bueno, aquí jugando con la tecla suprimir y jugando con las flechas"
+    },
+    {
+      "inicio": 851.8,
+      "fin": 869.4,
+      "texto": "y jugando con el tabulador, podemos hacer, como podéis ver, que estas líneas estén indentadas. Una vez que hemos hecho esto, le damos al enter y si queremos salir de la función, lo único que hay que hacer es, utilizando la tecla de borrar, colocar el cursor al mismo nivel"
+    },
+    {
+      "inicio": 869.4,
+      "fin": 886.7,
+      "texto": "que la función. Eso hará que lo siguiente que escribamos ya no forme parte de la función. Entonces, ahora mismo ya hemos creado nuestra primera función. Aquí la tenéis. Se llama Hay que decir una cosa muy importante. Una función nunca va a realizar su"
+    },
+    {
+      "inicio": 886.7,
+      "fin": 901.7,
+      "texto": "trabajo, su cometido, su tarea, hasta que esa función no es llamada. Luego entonces, si yo ahora guardo cambios, control S, y le digo control V, aquí, como podéis ver, no imprime absolutamente nada. ¿Por qué? Pues porque en este programa la función"
+    },
+    {
+      "inicio": 901.7,
+      "fin": 917.6,
+      "texto": "mensaje no es llamada nunca. Hasta que no se llame, no ejecutará su trabajo. ¿Cómo llamar a una función? Lo hemos visto anteriormente en el PowerPoint de Simplemente escribiendo el nombre de la función y los parámetros. En este caso"
+    },
+    {
+      "inicio": 917.6,
+      "fin": 938.4,
+      "texto": "será mensaje y los paréntesis de los parámetros. Guardamos cambios, control S, ejecutamos, control B. Y ahora fíjate cómo efectivamente pues la función ha hecho su trabajo. Esto sería la declaración de la función."
+    },
+    {
+      "inicio": 938.4,
+      "fin": 956.9,
+      "texto": "Y esta línea que tenemos aquí sería la llamada a la función. Y las líneas que aparecen indentadas, pues sería el cuerpo de la función."
+    },
+    {
+      "inicio": 956.9,
+      "fin": 972.0,
+      "texto": "Creo que de momento, pues es sencillo. Si tú estás creando un programa complejo, no es el caso, y necesitas que esta función realice su trabajo varias veces, pues cuando lo necesites la vuelves a llamar. Puedes llamar a una"
+    },
+    {
+      "inicio": 972.0,
+      "fin": 987.0,
+      "texto": "función las veces que lo desees, es decir, si yo más adelante en el código, pues escribo de nuevo mensaje y más adelante en el código, escribo de nuevo pues lo que estoy haciendo es llamar tres veces a la función. Entre estas llamadas puede haber cientos de líneas"
+    },
+    {
+      "inicio": 987.0,
+      "fin": 1003.4,
+      "texto": "de código que nada tienen que ver con la Hay que señalar también que el flujo de ejecución de un programa siempre va de arriba abajo, excepto cuando se encuentre con funciones y bucles. Eso quiere decir que el flujo de ejecución, el intérprete de Python, va a llegar"
+    },
+    {
+      "inicio": 1003.4,
+      "fin": 1019.4,
+      "texto": "tarde o temprano a esta línea y aquí, pues va a ver que hay que llamar a la función. Localizará la función y ejecutará su código. Y después continuará el flujo de ejecución hacia abajo con las posibles líneas que pudiera haber a continuación. Se encontrará de nuevo con la llamada y"
+    },
+    {
+      "inicio": 1019.4,
+      "fin": 1035.3,
+      "texto": "volverá a ejecutar la función. La función hará su trabajo. Si nosotros guardamos y volvemos a ejecutar con control B, pues fijaos cómo en la zona inferior del editor, pues esta función ha hecho su trabajo tres veces. Una,"
+    },
+    {
+      "inicio": 1037.0,
+      "fin": 1052.2,
+      "texto": "y tres. ¿Por qué? Pues porque hemos llamado a la tres veces. Para finalizar el vídeo, vamos a colocar, por ejemplo, alguna instrucción entre llamada y llamada, por ejemplo, en la línea 12, voy a colocar aquí una"
+    },
+    {
+      "inicio": 1052.2,
+      "fin": 1069.2,
+      "texto": "instrucción, un print, pues, ¿qué podemos decir, por ejemplo, código fuera de función, por poner un ejemplo, ¿no? Guardamos cambios, control S, ejecutamos con control B y ahora nos vamos a encontrar que entre la segunda y"
+    },
+    {
+      "inicio": 1069.2,
+      "fin": 1084.8,
+      "texto": "la tercera llamada va a haber una línea que se va a ejecutar y que no forma parte de esa función. Entonces, si echamos un vistazo, pues esa línea en la consola a ese resultado que tenemos ahí."
+    },
+    {
+      "inicio": 1084.8,
+      "fin": 1099.0,
+      "texto": "Así que, bueno, vamos a dejar este vídeo en el punto en el que nos encontramos y ya en el próximo vídeo veremos cómo hacer que una función reciba parámetros, cómo pasarle esos parámetros o documentos en la llamada, qué utilidad puede tener el tema de los parámetros,"
+    },
+    {
+      "inicio": 1100.2,
+      "fin": 1107.1,
+      "texto": "Os digo lo de siempre, os invito a que permanezcáis atentos a la próxima entrega, hasta entonces, yo"
+    }
+  ]
+}

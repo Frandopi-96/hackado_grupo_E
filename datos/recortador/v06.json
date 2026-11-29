@@ -1,0 +1,62 @@
+{
+  "resumen": "En este vídeo se introduce el concepto de bucle en programación: qué son, para qué sirven y por qué evitan copiar y pegar código. Se explican los dos tipos de bucles, determinados e indeterminados, y el flujo de ejecución. Después se centra en el bucle for de Python, su sintaxis y su funcionamiento con listas, viendo que la variable del bucle toma cada valor del elemento recorrido.",
+  "conceptos": [
+    "bucle",
+    "bucle determinado",
+    "bucle indeterminado",
+    "bucle for",
+    "sintaxis del bucle for",
+    "variable de bucle",
+    "cuerpo del bucle",
+    "identación"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Qué son los bucles y para qué sirven",
+      "inicio_s": 0,
+      "fin_s": 315,
+      "resumen": "Se presenta la utilidad de los bucles: repetir una o varias líneas de código. Se muestra que copiar y pegar no es eficiente cuando se necesitan muchas repeticiones o un bloque grande de código.",
+      "id": "v06-f1"
+    },
+    {
+      "titulo": "Tipos de bucles y flujo de ejecución",
+      "inicio_s": 315,
+      "fin_s": 556,
+      "resumen": "Se distinguen los bucles determinados, que repiten un número conocido de veces, de los indeterminados, cuyo número de repeticiones depende de la ejecución. También se explica el flujo de ejecución y el bucle infinito.",
+      "id": "v06-f2"
+    },
+    {
+      "titulo": "Sintaxis del bucle for",
+      "inicio_s": 556,
+      "fin_s": 735,
+      "resumen": "Se presenta la sintaxis del bucle for en Python: la palabra reservada for, una variable, la palabra in, el elemento a recorrer y dos puntos. El cuerpo del bucle debe ir identado.",
+      "id": "v06-f3"
+    },
+    {
+      "titulo": "Ejemplo: el bucle repite según la longitud",
+      "inicio_s": 735,
+      "fin_s": 916,
+      "resumen": "Con una lista de números y otra de estaciones se comprueba que el bucle for ejecuta su cuerpo tantas veces como elementos tenga el elemento recorrido, no según los valores de la lista.",
+      "id": "v06-f4"
+    },
+    {
+      "titulo": "La variable del bucle toma cada valor",
+      "inicio_s": 916,
+      "fin_s": 1097,
+      "resumen": "Se explica el funcionamiento interno del bucle for: en cada vuelta, la variable i toma el siguiente elemento del elemento recorrido. Si se imprime i, se ven los valores de la lista. El nombre de la variable puede ser cualquiera.",
+      "id": "v06-f5"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 5988,
+    "tokens_salida": 11367,
+    "latencia_ms": 33897,
+    "coste_usd": 0.013212,
+    "simulado": false
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "video_id": "v01",
+  "origen": "youtube",
+  "duracion_s": 904,
+  "segmentos": [
+    {
+      "inicio": 1.2,
+      "fin": 16.9,
+      "texto": "Hola qué tal Bienvenidos a todos a la segunda entrega de este curso de programación en python en el que vamos a comenzar ya a introducirnos en Este lenguaje de programación en este vídeo concretamente vamos a hablar de la historia de python Quién creó Este lenguaje cuándo lo creó Por qué le"
+    },
+    {
+      "inicio": 16.9,
+      "fin": 33.6,
+      "texto": "surgió la necesidad de crear Este lenguaje de programación la evolución que ha tenido el lenguaje desde que se creó hasta nuestros días y por supuesto Tenemos que hablar de las características que tiene Este lenguaje de programación Esto es algo que hago con todos los cursos de programación en sus comienzos Yo creo que es importante"
+    },
+    {
+      "inicio": 33.6,
+      "fin": 49.3,
+      "texto": "antes de ponernos manos a la obra y aicar código saber si nos encontramos ante un lenguaje de programación que es débilmente tipado fuertemente tipado si es orientado a objetos o no lo es si es interpretado si es compilado bueno pues todo este tipo de cosas son muy"
+    },
+    {
+      "inicio": 49.3,
+      "fin": 66.1,
+      "texto": "importantes de conocer antes de ponerte a trabajar vamos a hablar también de los requisitos que debe tener nuestro ordenador a nivel de Hardware para poder programar y trabajar con python y proceder os a la instalación de todo lo necesario para poder comenzar a trabajar descubriremos cuando descarguemos el"
+    },
+    {
+      "inicio": 66.1,
+      "fin": 82.3,
+      "texto": "paquete de python que este paquete además de la librerías etcétera se acompaña de una consola con la que se pueden hacer cosas muy interesantes no obstante si quieres crear un proyecto serio y un proyecto grande pues para trabajar más cómodo vas a tener que"
+    },
+    {
+      "inicio": 82.4,
+      "fin": 99.0,
+      "texto": "utilizar un entorno de desarrollo un ID y hablaremos también de esto de los diferentes ids que podemos utilizar para programar en pyon como podéis observar en este vídeo no vamos a picar todavía ni una sola línea de código lo haremos probablemente en el siguiente lo digo para todas aquellas"
+    },
+    {
+      "inicio": 99.0,
+      "fin": 115.3,
+      "texto": "personas que son un poco impacientes y que quieren ponerse rápidamente a programar Pues que se salten Este vídeo y que en el siguiente ya podemos comenzar a a ponernos manos a la obra bien pues hablemos de las características de Este lenguaje de"
+    },
+    {
+      "inicio": 115.3,
+      "fin": 131.5,
+      "texto": "programación lo primero que tenemos que decir es quién lo ha inventado Y cuándo lo hizo no lo inventó un holandés que se llama guido van rossum a comienzo de los años 90 o a finales de los 80 no quizás la idea la concibió a finales de los 80 pero hasta comienzos de los 90 pues no"
+    },
+    {
+      "inicio": 131.5,
+      "fin": 146.9,
+      "texto": "pudo eh digamos fabricar Este lenguaje de programación porque lo hacía en sus ratos libres le pasa lo mismo que a mí con los vídeos no entonces pues y la cosa iba más o menos despacio guido van rossum trabajaba por aquella época con un sistema operativo que se llamaba amo"
+    },
+    {
+      "inicio": 146.9,
+      "fin": 163.5,
+      "texto": "Eva y tenía un problema porque había una interfaz de usuario que se utilizaba por aquella época que se llamaba born shell y esta interfaz de usuario pues se integraba bastante mal con el sistema operativo am moeva que era el"
+    },
+    {
+      "inicio": 163.5,
+      "fin": 180.1,
+      "texto": "que él manejaba y decidió para solventar este problema de integración de la interfaz con el sistema operativo inventar un lenguaje de programación que comunicara a los dos de una forma más fluida y este fue el motivo por el que creó python el nombre de python pues me imagino que sabréis que viene del inglés"
+    },
+    {
+      "inicio": 180.1,
+      "fin": 195.5,
+      "texto": "piton no la serpiente piton de hecho el logotipo de python pues responde a lo que sería a ver si puedo retroceder hacia atrás este el logotipo pues son dos serpientes piton formando también como una especie de yin y yang no como"
+    },
+    {
+      "inicio": 195.5,
+      "fin": 211.3,
+      "texto": "el logotipo del yin y el yangan pero son dos serpientes Pero bueno el nombre del lenguaje no viene realmente de la serpiente sino que viene de el gusto de guido Van rossum por el grupo cómico python le gustaba el grupo y decidió"
+    },
+    {
+      "inicio": 211.3,
+      "fin": 228.9,
+      "texto": "pues el nombre de ahí no la primera característica importante que podemos señalar de python es que se trata de un lenguaje no de alto nivel sino de muy alto nivel eso qué quiere decir Bueno pues tenemos lenguajes de alto nivel y de bajo nivel y luego pues"
+    },
+    {
+      "inicio": 228.9,
+      "fin": 244.6,
+      "texto": "entre medias Pues hay otros lenguajes de programación no pero son dos grandes categorías bajo nivel y alto nivel un lenguaje de programación de bajo nivel es aquel cuya sintaxis se aseme más a lo que es el código máquina que maneja un ordenador es decir los unos y los ceros"
+    },
+    {
+      "inicio": 244.6,
+      "fin": 260.8,
+      "texto": "que a otra cosa mientras que un lenguaje de alto nivel es aquel lenguaje de programación que se asemeja más al texto de un lenguaje natural inglés español etcétera etcétera que a lo que sería el lenguaje máquina que maneja el ordenador no quiere decir que un lenguaje de bajo"
+    },
+    {
+      "inicio": 260.8,
+      "fin": 277.5,
+      "texto": "nivel sea de unos y ceros no sino de algo que se encuentra próximo a esa sintaxis a ese aspecto python es un lenguaje de tan alto nivel que hay muchas personas que dicen que si sabes inglés ya sabes programar en python porque descubriremos"
+    },
+    {
+      "inicio": 277.5,
+      "fin": 292.7,
+      "texto": "que muchas veces la sintaxis de Este lenguaje de programación se trata casi no del todo pero casi de frases escritas en inglés con lo cual una persona que no tenga ni idea de programación tú le pones delante de un programa python y"
+    },
+    {
+      "inicio": 292.7,
+      "fin": 309.6,
+      "texto": "más o menos leyendo si sabe inglés conocerá O podrá deducir qué es lo que hace más o menos ese lenguaje Además de que es un lenguaje de muy alto nivel tiene una gramática muy sencilla Clara y muy legible Qué quiere decir esto Pues que python prescinde de todos"
+    },
+    {
+      "inicio": 309.6,
+      "fin": 325.1,
+      "texto": "aquellos símbolos y de todos aquellos tips Por decirlo de alguna forma que tienen otros lenguajes de programación por ejemplo python prescinde de los puntos y comas al final de cada sentencia no y cosas por el estilo con lo cual se hace muy"
+    },
+    {
+      "inicio": 325.1,
+      "fin": 341.5,
+      "texto": "sencillo sobre todo para aquellas personas que no están acostumbradas a trabajar o acostum vas a programar Mejor dicho no Bueno también tiene un tipado Dinámico y fuerte un tipado fuerte quiere decir que el lenguaje en cuestión distingue de una manera muy clara lo que"
+    },
+    {
+      "inicio": 341.5,
+      "fin": 357.5,
+      "texto": "es una variable por ejemplo de tipo entero a una variable de tipo Stream es decir hace una distinción muy clara entre los diferentes tipos que puede tener una variable esto por ejemplo en php no es eh tan claro es decir el tipado de php no es tan fuerte para"
+    },
+    {
+      "inicio": 357.5,
+      "fin": 373.9,
+      "texto": "aquellos que conozcáis php sin embargo para python y otros lenguajes de programación Como por ejemplo Java sí que es un tipado fuerte hace una distinción muy clara y si pretendes utilizar una variable de un tipo cuando debe ser de otro va a dar un error por este tipado fuerte también se"
+    },
+    {
+      "inicio": 373.9,
+      "fin": 389.9,
+      "texto": "dice que el tipado es Dinámico Eso quiere decir que se establece el tipo de forma dinámica o en tiempo de ejecución para aquellos que tenéis conocimientos por ejemplo en Java o en c+ má me imagino que sabréis que hay que declarar el tipo de la variable antes de ejecutar"
+    },
+    {
+      "inicio": 390.0,
+      "fin": 406.0,
+      "texto": "el programa eso en python no es necesario la distinción es que si hay que declarar la variable antes de ejecutar el programa es un tipado estático mientras que si eh el lenguaje de programación establece el tipo durante la ejecución del"
+    },
+    {
+      "inicio": 406.0,
+      "fin": 422.8,
+      "texto": "programa es un tipado Dinámico también hay que señalar que Este lenguaje es orientado a objetos aquellos que venís de otros lenguajes de programación que son orientados a objetos sabéis ya Qué quiere decir esto pero aquellos que estáis comenzando este curso desde cero y no sepáis Qué quiere"
+    },
+    {
+      "inicio": 422.8,
+      "fin": 437.9,
+      "texto": "decir esto de orientado a objetos pues es algo que normalmente cuesta un poquito de entender sobre todo para aquellas personas que vienen de lenguajes de programación que no son orientados a objetos bueno hablaremos en este curso de Qué significa el paradigma de la orientación a objetos en el mundo"
+    },
+    {
+      "inicio": 437.9,
+      "fin": 453.4,
+      "texto": "de la programación Y bueno pues tenemos que tratar todo lo que implica que un lenguaje sea orientado a objetos Como por ejemplo de que es un constructor Qué es la sobrecarga de constructores python múltiple es decir una clase puede"
+    },
+    {
+      "inicio": 453.4,
+      "fin": 469.2,
+      "texto": "heredar de varias clases a la vez y luego pues tenemos que hablar también de términos como encapsulación interfaces polimorfismo y muchas otras cosas relacionado con el tema de orientado a objetos python es Open source yo creo"
+    },
+    {
+      "inicio": 469.2,
+      "fin": 486.6,
+      "texto": "que todos sabemos lo que significa que sea Open source o código abierto y si no lo sabéis pues lo buscáis en Google y enseguida Vais a obtener la respuesta no y os lo van a explicar de forma Clara es fácil de aprender Bueno pues esto es una característica que deriva de todo lo que hemos explicado anteriormente si tiene una gramática sencilla si es muy legible"
+    },
+    {
+      "inicio": 486.6,
+      "fin": 503.1,
+      "texto": "porque quien sabe inglés sabe leer un programa en python si prescinde de elementos engorrosos de otros lenguajes de programación Pues eso conlleva que es fácil de aprender la curva de aprendizaje de python es bastante más llana que otros lenguajes de programación eso eh nos lleva también a"
+    },
+    {
+      "inicio": 503.1,
+      "fin": 521.0,
+      "texto": "que Este lenguaje de programación se utilice muchísimo para introducir a personas novatas en el mundo de la programación hoy en día es muy frecuente que si te vas a apuntar a una academia a aprender un lenguaje de programación que no sea python comiencen a enseñarte Este lenguaje de programación porque es fácil"
+    },
+    {
+      "inicio": 521.0,
+      "fin": 539.5,
+      "texto": "de aprender no entonces la curva de aprendizaje de otros lenguajes es más suave Si antes has aprendido Pues un lenguaje como python tiene una librería estándar muy amplia es decir se nos proporciona por defecto ya toda una serie de clases librerías etcétera para"
+    },
+    {
+      "inicio": 539.5,
+      "fin": 555.9,
+      "texto": "realizar diferentes tareas con Este lenguaje de programación es un lenguaje de programación interpretado con algún Matiz hablaremos de esto a lo largo del curso y luego pues una característica muy importante es que es versátil es decir nos sirve para crear cualquier"
+    },
+    {
+      "inicio": 555.9,
+      "fin": 571.6,
+      "texto": "tipo de aplicación es algo parecido por ejemplo a lo que le sucede a Java también con matices no porque cada lenguaje de programación se adapta mejor para crear según Qué cosas es decir hay lenguajes de programación que son muy para crear aplicaciones de escritorio y"
+    },
+    {
+      "inicio": 571.6,
+      "fin": 587.4,
+      "texto": "a lo mejor no tanto para crear aplicaciones web y viceversa Bueno pues Este lenguaje de programación es capaz de crear tanto aplicaciones de escritorio como aplicaciones de servidor como aplicaciones web de ahí su versatilidad una característica muy importante y que no viene mencionada en"
+    },
+    {
+      "inicio": 587.4,
+      "fin": 602.6,
+      "texto": "este guion que he hecho es que es multiplataforma Es decir podemos utilizar Este lenguaje de programación podemos ejecutar programas creados en python tanto en Windows como en Linux como en Mac y como en muchas otras"
+    },
+    {
+      "inicio": 602.6,
+      "fin": 618.2,
+      "texto": "plataformas Y bueno pues dicho Todo esto vamos a comenzar ya por la instalación de python de sus librerías y de las herramientas básicas para comenzar a trabajar Bueno pues para instalar todo lo necesario y empezar a trabajar con python hemos de ir a la página web que"
+    },
+    {
+      "inicio": 618.2,
+      "fin": 633.3,
+      "texto": "veis en pantalla downloads y allí Bueno pues nos vamos a encontrar con dos botones de descarga uno corresponde a la última versión de python y otro pues a una versión anterior la"
+    },
+    {
+      "inicio": 633.3,
+      "fin": 649.1,
+      "texto": "2.7 entonces bueno yo voy a empezar a trabajar con la 3.6 que es la última en el momento de grabar Este vídeo y cuando comienzo un curso de programación y me descargo algún software siempre surgen las mismas preguntas no y es Qué hago yo"
+    },
+    {
+      "inicio": 649.2,
+      "fin": 666.2,
+      "texto": "ahora que no encuentro esta versión Bueno pues instálate la última no hay ningún problema me imagino que si estás viendo Este vídeo varios meses después de que lo he grabado yo pues no será la 36 será la 38 la 39 la 40 Bueno pues instálate esa versión No creo que ocurra nada Y si te surge algún problema que"
+    },
+    {
+      "inicio": 666.2,
+      "fin": 681.7,
+      "texto": "esto también es muy común decirme Oye me he empezado a instalar el software y resulta que me sale este mensaje de error pues yo Ahí poco puedo ayudar porque no conozco tu ordenador quién sabe lo que tienes instalado que causa conflicto con python o vaye usted a saber no los requerimientos mínimos que"
+    },
+    {
+      "inicio": 681.7,
+      "fin": 698.3,
+      "texto": "se necesita para poder trabajar con python y que yo he leído por ahí es un mínimo de 2 gb de ram y eh un espacio en disco al menos de 10 GB y no no he visto ninguna especificación más al respecto ni de procesadores ni nada por el estilo si tenéis como mínimo"
+    },
+    {
+      "inicio": 698.3,
+      "fin": 714.0,
+      "texto": "estas dos cosas pues se supone que podéis empezar a trabajar con python el instalador de python cuando está en ejecución si en al equipo le falta alguna librería lo que hace es intentar descargarla él directamente lo digo porque es probable que el proceso de"
+    },
+    {
+      "inicio": 714.0,
+      "fin": 729.2,
+      "texto": "instalación que voy a mostrar yo en pantalla sea algo diferente al vuestro porque os falte alguna librería o me falte an a mí entonces pues a lo mejor se puede alargar el proceso de instalación aquellos que no estéis trabajando como yo bajo Windows y vayáis a trabajar bajo Linux Max Mac etcétera"
+    },
+    {
+      "inicio": 729.2,
+      "fin": 744.5,
+      "texto": "Bueno pues aquí tenéis los links correspondientes para encontrar el instalador de otros sistemas operativos Bueno pues voy a pulsar en Descargar 3.6.0 y comienza el proceso de instalación comienza el proceso de"
+    },
+    {
+      "inicio": 744.6,
+      "fin": 760.3,
+      "texto": "descarga Mejor dicho una vez que ha terminado de Descargar el paquete pues ejecutamos y lo único que hay que hacer es seguir el el asistente importante en el primer paso de la instalación decirle que agregue python a el pth no esto"
+    },
+    {
+      "inicio": 760.3,
+      "fin": 776.5,
+      "texto": "sirve para que podamos encontrar o podamos trabajar con python desde la consola independientemente del lugar donde nos encontremos independientemente del directorio donde nos encontremos en ese momento Bueno pues activamos la opción de agregar eh python al path y"
+    },
+    {
+      "inicio": 776.5,
+      "fin": 793.8,
+      "texto": "pulsamos donde dice install Now bien pues ya ha concluido el proceso de instalación Hemos llegado a la pantalla final de este proceso y sale un mensaje diciendo desactivar el límite de longitud del pth que trae Windows por defecto que es de 260 caracteres"
+    },
+    {
+      "inicio": 793.8,
+      "fin": 809.4,
+      "texto": "Entonces debería de ser suficiente con este límite que nos marca Windows de 260 caracteres para trabajar con un p por ejemplo desde una ventana de shell Pero bueno si queréis desactivar el path length limit pues"
+    },
+    {
+      "inicio": 809.4,
+      "fin": 824.7,
+      "texto": "una vez que hemos hecho esto pues junto con todos los programas que tengáis instalados en vuestro ordenador debería de haberse instalado Pues todo este paquete de python Y bueno pues ahora cuando lo encuentre veremos un poquito qué es lo que trae No aquí"
+    },
+    {
+      "inicio": 824.7,
+      "fin": 841.2,
+      "texto": "está lo más importante además de las librerías es que trae un idle que llama él que es el el entorno de desarrollo que trae el python eh Por defecto si lo abrís descubriréis que no es Ni más ni menos que una ventana de"
+    },
+    {
+      "inicio": 841.2,
+      "fin": 858.2,
+      "texto": "shell una especie de consola para comenzar a a trabajar en cuanto a los entornos de desarrollo que podemos utilizar para trabajar con python pues son muchos y muy numerosos no podemos destacar por ejemplo eclipse se puede trabajar con eclipse y python podemos"
+    },
+    {
+      "inicio": 858.2,
+      "fin": 873.3,
+      "texto": "destacar también por ejemplo notepad Plus Plus Y bueno pues yo en este curso voy a utilizar Sublime text 3 para trabajar con python Pero bueno podéis utilizar el entorno de desarrollo"
+    },
+    {
+      "inicio": 873.3,
+      "fin": 889.1,
+      "texto": "que queráis y que más se adecúe se adapte a vuestras características todos los que acabo de escribir estos tres son gratuitos los hay también de pago y también hay muchos otros gratuitos que son igual de buenos no Y bueno pues dicho esto vamos a dejar el vídeo en el"
+    },
+    {
+      "inicio": 889.1,
+      "fin": 904.2,
+      "texto": "punto en el que nos encontramos y ya en el próximo comenzaremos a programar nos meteremos en harina como se suele decir así que os digo lo de siempre os invito a que permanezca atentos a la próxima entrega hasta entonces que os vaya bien"
+    }
+  ]
+}

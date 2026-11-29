@@ -1,0 +1,137 @@
+{
+  "video_id": "v07",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v07-f1": {
+      "enunciado": "¿En qué índice está el primer elemento de una lista?",
+      "opciones": [
+        "1",
+        "0",
+        "-1",
+        "Depende de la lista"
+      ],
+      "correcta": 1,
+      "explicacion": "Los índices de las listas empiezan en 0."
+    },
+    "v07-f2": {
+      "enunciado": "colores = ['rojo', 'verde', 'azul']. ¿Qué es colores[-1]?",
+      "opciones": [
+        "'rojo'",
+        "'azul'",
+        "Error",
+        "'verde'"
+      ],
+      "correcta": 1,
+      "explicacion": "Los índices negativos cuentan desde el final: -1 es el último."
+    },
+    "v07-f3": {
+      "enunciado": "nums = [10, 20, 30, 40]. ¿Qué es nums[1:3]?",
+      "opciones": [
+        "[10, 20, 30]",
+        "[20, 30]",
+        "[20, 30, 40]",
+        "[10, 20]"
+      ],
+      "correcta": 1,
+      "explicacion": "En una porción el inicio se incluye y el fin no: posiciones 1 y 2."
+    },
+    "v07-f4": {
+      "enunciado": "¿Qué hace lista.append('x')?",
+      "opciones": [
+        "Añade 'x' al principio",
+        "Añade 'x' al final",
+        "Sustituye el último elemento",
+        "Borra 'x'"
+      ],
+      "correcta": 1,
+      "explicacion": "append añade al final; insert añade en una posición concreta."
+    },
+    "v07-f5": {
+      "enunciado": "¿Qué devuelve 'pera' in ['manzana', 'pera']?",
+      "opciones": [
+        "1",
+        "True",
+        "'pera'",
+        "False"
+      ],
+      "correcta": 1,
+      "explicacion": "in comprueba si el elemento está en la lista y devuelve True o False."
+    },
+    "v07-f6": {
+      "enunciado": "¿Qué es [1, 2] * 2?",
+      "opciones": [
+        "[2, 4]",
+        "[1, 2, 1, 2]",
+        "[1, 2, 2]",
+        "Error"
+      ],
+      "correcta": 1,
+      "explicacion": "Con listas, * repite la lista las veces indicadas."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "letras = ['a', 'b', 'c']; letras.insert(1, 'x'). ¿Cómo queda?",
+      "opciones": [
+        "['x', 'a', 'b', 'c']",
+        "['a', 'x', 'b', 'c']",
+        "['a', 'b', 'x', 'c']",
+        "['a', 'b', 'c', 'x']"
+      ],
+      "correcta": 1,
+      "explicacion": "insert(1, 'x') coloca 'x' en la posición 1 y desplaza el resto."
+    },
+    {
+      "enunciado": "¿Qué diferencia hay entre remove y pop?",
+      "opciones": [
+        "Ninguna",
+        "remove borra por valor; pop quita por posición (el último si no indicas)",
+        "remove borra el último; pop borra por valor",
+        "pop vacía la lista"
+      ],
+      "correcta": 1,
+      "explicacion": "remove('x') busca el valor; pop() quita el último elemento y lo devuelve."
+    },
+    {
+      "enunciado": "nums = [5, 6, 7]. ¿Qué es nums[:2]?",
+      "opciones": [
+        "[5, 6]",
+        "[6, 7]",
+        "[5, 6, 7]",
+        "[7]"
+      ],
+      "correcta": 0,
+      "explicacion": "Sin inicio, la porción empieza en 0 y llega hasta antes del 2."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "Índice",
+      "explicacion": "Posición de un elemento en la lista. Empieza en 0; -1 es el último.",
+      "pregunta": "¿Qué índice tiene el tercer elemento?",
+      "respuesta": "2."
+    },
+    {
+      "concepto": "Porción [a:b]",
+      "explicacion": "Trozo de la lista desde a (incluido) hasta b (excluido).",
+      "pregunta": "¿Incluye [1:3] la posición 3?",
+      "respuesta": "No."
+    },
+    {
+      "concepto": "append e insert",
+      "explicacion": "append añade al final; insert(i, x) añade x en la posición i.",
+      "pregunta": "¿Cómo añades al final?",
+      "respuesta": "lista.append(x)."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Crea una lista con tres tareas pendientes, añade una cuarta al final, quita la primera y muestra la lista resultante.",
+    "criterios": [
+      "Crea la lista con corchetes",
+      "Añade un elemento con append",
+      "Quita un elemento con remove o pop",
+      "Muestra la lista con print"
+    ],
+    "solucion_referencia": "tareas = ['estudiar', 'comprar', 'limpiar']\ntareas.append('llamar')\ntareas.remove('estudiar')\nprint(tareas)"
+  }
+}

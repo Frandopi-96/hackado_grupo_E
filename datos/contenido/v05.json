@@ -1,0 +1,114 @@
+{
+  "video_id": "v05",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v05-f1": {
+      "enunciado": "¿Cuándo se ejecuta el bloque else?",
+      "opciones": [
+        "Siempre",
+        "Cuando la condición del if es falsa",
+        "Cuando la condición del if es verdadera",
+        "Antes del if"
+      ],
+      "correcta": 1,
+      "explicacion": "else significa «y si no»: se ejecuta solo cuando no se cumple la condición de su if."
+    },
+    "v05-f2": {
+      "enunciado": "¿Cuál de estas afirmaciones es correcta?",
+      "opciones": [
+        "Todo if necesita un else",
+        "Un else necesita su if, pero un if puede ir sin else",
+        "Un else puede ir solo",
+        "if y else deben ir en la misma línea"
+      ],
+      "correcta": 1,
+      "explicacion": "El else es opcional, pero nunca puede aparecer sin un if delante."
+    },
+    "v05-f3": {
+      "enunciado": "Hay dos if seguidos y luego un else. ¿Con qué if va el else?",
+      "opciones": [
+        "Con el primero",
+        "Con el más cercano, el segundo",
+        "Con los dos",
+        "Con ninguno: da error"
+      ],
+      "correcta": 1,
+      "explicacion": "El else se empareja con el if inmediatamente anterior; por eso con varios if el resultado puede sorprender."
+    },
+    "v05-f4": {
+      "enunciado": "nota = 4. ¿Qué imprime?  if nota < 5: print('Suspenso')  elif nota < 7: print('Aprobado')  else: print('Notable')",
+      "opciones": [
+        "Suspenso",
+        "Aprobado",
+        "Suspenso y Aprobado",
+        "Notable"
+      ],
+      "correcta": 0,
+      "explicacion": "Con elif, en cuanto se cumple una condición se ejecuta su bloque y se salta el resto."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Qué ventaja tiene elif frente a varios if seguidos?",
+      "opciones": [
+        "Ninguna",
+        "Forma un único bloque: solo se ejecuta la primera condición que se cumpla",
+        "Se ejecutan todas las condiciones verdaderas",
+        "Permite no usar sangría"
+      ],
+      "correcta": 1,
+      "explicacion": "Las condiciones con elif son excluyentes; con varios if se evalúan todas por separado."
+    },
+    {
+      "enunciado": "x = 8. ¿Qué imprime?  if x > 10: print('A')  elif x > 5: print('B')  else: print('C')",
+      "opciones": [
+        "A",
+        "B",
+        "C",
+        "B y C"
+      ],
+      "correcta": 1,
+      "explicacion": "8 no es mayor que 10, pero sí que 5: se imprime B y se salta el else."
+    },
+    {
+      "enunciado": "¿Cuántos else puede tener un bloque if-elif?",
+      "opciones": [
+        "Ninguno",
+        "Como mucho uno, al final",
+        "Uno por cada elif",
+        "Los que quieras"
+      ],
+      "correcta": 1,
+      "explicacion": "El else es el caso por defecto: como mucho uno y siempre al final."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "else",
+      "explicacion": "Bloque que se ejecuta cuando no se cumple la condición del if.",
+      "pregunta": "¿Es obligatorio el else?",
+      "respuesta": "No."
+    },
+    {
+      "concepto": "elif",
+      "explicacion": "«Si no, si...»: añade otra condición al mismo bloque if.",
+      "pregunta": "¿Cuántas condiciones se ejecutan en un if-elif?",
+      "respuesta": "Solo la primera que se cumple."
+    },
+    {
+      "concepto": "Emparejamiento",
+      "explicacion": "Un else va siempre con el if más cercano que tiene encima.",
+      "pregunta": "¿Con qué if va un else?",
+      "respuesta": "Con el más cercano."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Escribe un programa que pida una nota del 0 al 10 y muestre «Suspenso» (menos de 5), «Aprobado» (de 5 a 6), «Notable» (7 u 8) o «Sobresaliente» (9 o 10).",
+    "criterios": [
+      "Convierte la nota a número con int()",
+      "Usa if, elif y else en un único bloque",
+      "Las condiciones cubren los cuatro tramos sin solaparse"
+    ],
+    "solucion_referencia": "nota = int(input('Nota: '))\nif nota < 5:\n    print('Suspenso')\nelif nota < 7:\n    print('Aprobado')\nelif nota < 9:\n    print('Notable')\nelse:\n    print('Sobresaliente')"
+  }
+}

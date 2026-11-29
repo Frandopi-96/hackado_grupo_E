@@ -1,0 +1,62 @@
+{
+  "resumen": "En este vídeo se introducen los conceptos básicos de Python: los tipos de datos (numéricos, textos y booleanos), los operadores (aritméticos, de comparación, lógicos, de asignación y especiales) y las variables. Se explica cómo declarar variables, que el tipo lo define el contenido y no el contenedor, y se muestran ejemplos prácticos con la consola de Python, incluyendo las funciones type() y print() y el condicional if.",
+  "conceptos": [
+    "tipos de datos",
+    "operadores aritméticos",
+    "operadores de comparación",
+    "variables",
+    "función type()",
+    "función print()",
+    "condicional if",
+    "asignación vs comparación"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Tipos de datos en Python",
+      "inicio_s": 0,
+      "fin_s": 221,
+      "resumen": "Se presentan los tres tipos de datos fundamentales de Python: numéricos (enteros, decimales y complejos), textos y booleanos. También se menciona que los textos pueden usar comillas simples, dobles o triples.",
+      "id": "v03-f1"
+    },
+    {
+      "titulo": "Operadores y definición de variable",
+      "inicio_s": 221,
+      "fin_s": 452,
+      "resumen": "Se enumeran las cinco categorías de operadores en Python: aritméticos, comparación, lógicos, asignación y especiales. Después se define qué es una variable: un espacio en memoria que almacena un valor que puede cambiar durante la ejecución del programa.",
+      "id": "v03-f2"
+    },
+    {
+      "titulo": "Operadores aritméticos en la consola",
+      "inicio_s": 452,
+      "fin_s": 721,
+      "resumen": "Usando Sublime Text con Python REPL, se muestra cómo usar la consola como calculadora. Se explican los operadores módulo (%), exponente (**) y división entera (//) con ejemplos como 10 % 3, 5 ** 3 y 9 // 2.",
+      "id": "v03-f3"
+    },
+    {
+      "titulo": "Variables y función type()",
+      "inicio_s": 721,
+      "fin_s": 993,
+      "resumen": "Se explica cómo declarar variables con nombres válidos: letras, cifras y subrayado, sin empezar por cifra. En Python el tipo lo establece el contenido, no el contenedor, y todo es un objeto. La función type() devuelve el tipo de la variable.",
+      "id": "v03-f4"
+    },
+    {
+      "titulo": "Comparación y condicional if",
+      "inicio_s": 993,
+      "fin_s": 1286,
+      "resumen": "Se muestra el uso de operadores de comparación con un condicional if/else. Se distingue entre el operador de asignación (=) y el de comparación (==).",
+      "id": "v03-f5"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 2,
+    "tokens_entrada": 12856,
+    "tokens_salida": 24807,
+    "latencia_ms": 76587,
+    "coste_usd": 0.028736,
+    "simulado": false
+  }
+}

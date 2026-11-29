@@ -1,0 +1,136 @@
+{
+  "video_id": "v04",
+  "autor": "Contenido de ejemplo escrito por el equipo el 27/11/2026 para la demo. Sustituir por el contenido del creador del curso.",
+  "preguntas": {
+    "v04-f1": {
+      "enunciado": "¿Qué hace un condicional if con el flujo de ejecución?",
+      "opciones": [
+        "Lo detiene para siempre",
+        "Ejecuta un bloque solo si se cumple una condición",
+        "Repite un bloque varias veces",
+        "Ejecuta el programa de abajo arriba"
+      ],
+      "correcta": 1,
+      "explicacion": "El flujo normal va de arriba abajo; el if decide si un bloque se ejecuta o se salta."
+    },
+    "v04-f2": {
+      "enunciado": "¿Qué operador significa «distinto de»?",
+      "opciones": [
+        "<>",
+        "!=",
+        "=!",
+        "=/="
+      ],
+      "correcta": 1,
+      "explicacion": "En Python, != comprueba si dos valores son distintos."
+    },
+    "v04-f3": {
+      "enunciado": "¿Cómo sabe Python qué instrucciones están dentro del if?",
+      "opciones": [
+        "Porque van entre llaves",
+        "Porque están sangradas debajo del if",
+        "Porque terminan en punto y coma",
+        "Porque van en la misma línea"
+      ],
+      "correcta": 1,
+      "explicacion": "Las líneas sangradas debajo de los dos puntos forman el bloque del if."
+    },
+    "v04-f4": {
+      "enunciado": "¿Qué hace la función input()?",
+      "opciones": [
+        "Muestra un resultado",
+        "Espera a que el usuario escriba algo por teclado",
+        "Convierte un texto en número",
+        "Termina el programa"
+      ],
+      "correcta": 1,
+      "explicacion": "input() detiene el programa hasta que el usuario escribe un dato y pulsa Intro."
+    },
+    "v04-f5": {
+      "enunciado": "nota = input() y el usuario escribe 7. ¿Por qué falla if nota > 5:?",
+      "opciones": [
+        "Porque 7 es mayor que 5",
+        "Porque input() devuelve un texto y se compara con un número",
+        "Porque falta el else",
+        "Porque > no existe en Python"
+      ],
+      "correcta": 1,
+      "explicacion": "input() siempre devuelve texto. Hay que convertirlo: nota = int(input())."
+    },
+    "v04-f6": {
+      "enunciado": "¿Qué es el ámbito de una variable?",
+      "opciones": [
+        "Su valor",
+        "La parte del programa desde la que se puede usar",
+        "Su tipo de dato",
+        "Su nombre"
+      ],
+      "correcta": 1,
+      "explicacion": "Una variable solo es accesible dentro del bloque en el que se declara."
+    }
+  },
+  "test_previo": [
+    {
+      "enunciado": "¿Qué imprime este código?  nota = 4  if nota >= 5: print('Aprobado')",
+      "opciones": [
+        "Aprobado",
+        "Nada",
+        "Error",
+        "4"
+      ],
+      "correcta": 1,
+      "explicacion": "La condición 4 >= 5 es falsa, así que el bloque no se ejecuta y no se imprime nada."
+    },
+    {
+      "enunciado": "¿Cómo pides un número entero al usuario?",
+      "opciones": [
+        "n = input(int)",
+        "n = int(input())",
+        "n = input()",
+        "n = number(input())"
+      ],
+      "correcta": 1,
+      "explicacion": "input() devuelve texto; int() lo convierte en número entero."
+    },
+    {
+      "enunciado": "¿Qué devuelve 5 != 5?",
+      "opciones": [
+        "True",
+        "False",
+        "5",
+        "Error"
+      ],
+      "correcta": 1,
+      "explicacion": "5 es igual a 5, así que «distinto de» es falso."
+    }
+  ],
+  "tarjetas": [
+    {
+      "concepto": "if",
+      "explicacion": "Ejecuta un bloque solo si la condición es verdadera. Lleva dos puntos y sangría.",
+      "pregunta": "¿Qué va después de la condición del if?",
+      "respuesta": "Dos puntos (:)."
+    },
+    {
+      "concepto": "input()",
+      "explicacion": "Lee lo que escribe el usuario. Siempre devuelve un texto.",
+      "pregunta": "¿Qué tipo de dato devuelve input()?",
+      "respuesta": "Un texto (str)."
+    },
+    {
+      "concepto": "int()",
+      "explicacion": "Convierte un texto con un número en un número entero.",
+      "pregunta": "¿Cómo conviertes '7' en 7?",
+      "respuesta": "int('7')."
+    }
+  ],
+  "mini_reto": {
+    "enunciado": "Escribe un programa que pida al usuario su edad y, si es mayor o igual que 18, muestre «Puedes votar».",
+    "criterios": [
+      "Usa input() para pedir la edad",
+      "Convierte la edad a número con int()",
+      "Usa un if con la condición >= 18"
+    ],
+    "solucion_referencia": "edad = int(input('¿Cuántos años tienes? '))\nif edad >= 18:\n    print('Puedes votar')"
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "video_id": "v07",
+  "origen": "youtube",
+  "duracion_s": 1477,
+  "segmentos": [
+    {
+      "inicio": 1.4,
+      "fin": 17.7,
+      "texto": "Hola qué tal Bienvenidos a todos a otra entrega de este curso de programación en python en el que nos encontramos dando nuestros primeros pasos estamos viendo cuestiones básicas de Este lenguaje de programación en el vídeo anterior Vimos una estructura fundamental que es la función Para qué sirve cuál es la"
+    },
+    {
+      "inicio": 17.7,
+      "fin": 34.0,
+      "texto": "sintaxis y Seguiremos trabajando con las funciones a lo largo del curso y profundizaremos en su uso pero ahora nos toca abordar otra estructura fundamental no solamente en python sino en la mayoría de los lenguajes de programación Y esa estructura es la lista vamos a ver"
+    },
+    {
+      "inicio": 34.0,
+      "fin": 50.4,
+      "texto": "en este vídeo Qué son las listas aquellos que vengáis de otros lenguajes de programación Bueno pues deciros que las listas en python es el equivalente a los array los arreglos los vectores en otros lenguajes no O por lo menos si no es exactamente el equivalente sí que son"
+    },
+    {
+      "inicio": 50.4,
+      "fin": 66.0,
+      "texto": "muy muy parecidos y la utilidad es la misma aquellos que no tengáis conocimientos previos de programación y os introducí por primera vez en este concepto de la lista ar Ray etcétera Bueno pues deciros que las listas en python son unas estructuras de datos que"
+    },
+    {
+      "inicio": 66.0,
+      "fin": 81.6,
+      "texto": "nos permiten almacenar varios valores es como si fuera un grupo de variables no es que lo sea es para que lo entendáis no Mientras que una variable nos permite almacenar un único valor en la memoria del ordenador Bueno pues una lista nos"
+    },
+    {
+      "inicio": 81.6,
+      "fin": 98.1,
+      "texto": "permitiría A diferencia de las variables almacenar en la memoria del ordenador varios valores es decir cuando nosotros creamos una lista y internamente lo que estamos haciendo es reservar varios espacios en la memoria del ordenador para almacenar"
+    },
+    {
+      "inicio": 98.1,
+      "fin": 113.9,
+      "texto": "valores pero que funcionan como una unidad es como si una variable fuera un cajón y un una lista fuera una estantería por hacer un símil no con la real son unas estructuras de programación muy utilizadas a la hora de"
+    },
+    {
+      "inicio": 113.9,
+      "fin": 129.2,
+      "texto": "crear aplicaciónes si es fundamental conocer su uso aquellos que tengáis conocimientos en otros lenguajes sí que conviene que veáis las diferencias que existen entre las listas de python y los array de otros lenguajes por ejemplo las listas en python nos permiten guardar"
+    },
+    {
+      "inicio": 129.2,
+      "fin": 144.8,
+      "texto": "diferentes tipos de valores Esto no es así en todos los lenguajes de programación por ejemplo una array en Java no permite que guardes diferentes tipos de valores y también otra característica muy importante que tienen las listas de python y no los arr"
+    },
+    {
+      "inicio": 144.8,
+      "fin": 161.8,
+      "texto": "arreglos de otros lenguajes de programación es que las listas se pueden expandir dinámicamente lo cual es bastante cómodo en otros lenguajes Como por ejemplo Java tienes que recurrir a otras estructuras si quieres poder hacer esto porque la ra no te lo permite bueno Cuál es la sintaxis que tiene una lista"
+    },
+    {
+      "inicio": 161.8,
+      "fin": 177.4,
+      "texto": "en python muy sencillo como todo en python la sintaxis es nombre que le quieras dar a tu lista y las reglas que hay que seguir para dar nombre a una lista son las mismas que podemos seguir a la hora de dar nombre a una variable y de esto ya hemos hablado"
+    },
+    {
+      "inicio": 177.4,
+      "fin": 193.0,
+      "texto": "anteriormente signo igual y a continuación entre corchetes Pues los elementos que forman parte de esa lista separados por comas una lista puede tener ningún elemento lo que sería una lista vacía un elemento o cientos de"
+    },
+    {
+      "inicio": 193.0,
+      "fin": 210.7,
+      "texto": "elementos en el caso de que tengas varios pues tendrás que separarlos con sus correspondientes comas como una lista En definitiva lo que nos permite es almacenar pues varios valores como he dicho anteriormente esos valores que forman parte de la lista deben estar identificados y"
+    },
+    {
+      "inicio": 210.7,
+      "fin": 227.2,
+      "texto": "para que esto sea posible eh recurrimos A lo que se llama un índice que no es Ni más ni menos que la posición del elemento dentro de la lista Este es el elemento uno el elemento 2s y el elemento TR pero no hay que confundir el número de elementos que tenemos"
+    },
+    {
+      "inicio": 227.2,
+      "fin": 245.0,
+      "texto": "dentro de una lista con su índice o posición porque una particularidad de las listas también de los arr los arreglos los vectores en otros lenguajes es que siempre se comienza a numerar el primer elemento de la lista con el índice oposición cer0 es decir en este"
+    },
+    {
+      "inicio": 245.0,
+      "fin": 261.4,
+      "texto": "sencillo ejemplo que tenemos en pantalla Elm 1 sería el primer elemento que forma parte de esta lista pero su posición es la posición cero porque siempre se comienza a numerar desde la posición cer0 de tal forma que el primer elemento sería elemento con índice cer0 el"
+    },
+    {
+      "inicio": 261.4,
+      "fin": 276.7,
+      "texto": "siguiente índice uno el siguiente el siguiente índice dos y así sucesivamente Bueno pues una vez que hemos visto la sintaxis básica de las listas vamos a ver sobre la práctica Pues cómo crear declarar una lista y"
+    },
+    {
+      "inicio": 276.8,
+      "fin": 292.4,
+      "texto": "cómo hacer diferentes operaciones con las listas Como por ejemplo agregar nuevos elementos de forma dinámica eliminar elementos acceder a un elemento en concreto basándonos en su índice etcétera Así que vamos a ello para ver todas estas cuestiones"
+    },
+    {
+      "inicio": 292.4,
+      "fin": 307.7,
+      "texto": "pues vamos a abrir Sublime nuestro editor y lo primero que voy a hacer va a ser guardar este archivo no es de me imagino que si habéis abierto sublime y no lo tocaste desde el último vídeo que hicimos en este curso Sublime tiene"
+    },
+    {
+      "inicio": 307.7,
+      "fin": 323.3,
+      "texto": "la característica de que abre por defecto Pues el último archivo con el que estuviste trabajando en ese caso pues puedes pulsar en file New file para que te abra otra pestaña o bien puedes cerrar la pestaña que te acaba de abrir python el caso es que una vez que tengas"
+    },
+    {
+      "inicio": 323.3,
+      "fin": 338.6,
+      "texto": "una pestaña nueva pues yo voy a guardar el documento como primera acción es decir file save as y ahora pues voy a la carpeta donde estoy almacenando todas estas cuestiones que la tengo en el escritorio se llama concretamente python"
+    },
+    {
+      "inicio": 338.6,
+      "fin": 354.8,
+      "texto": "y es aquí donde voy a guardar este archivo voy a llamarle por listas pii y Bueno pues una vez que ya hemos guardado nuestro archivo vamos a comenzar a ver cómo se crea una lista"
+    },
+    {
+      "inicio": 354.8,
+      "fin": 370.6,
+      "texto": "cómo declarar una lista hemos visto anteriormente que debemos darle un nombre Bueno pues podemos llamar esta lista por ejemplo mi lista o como queramos a continuación signo igual abrimos corchetes y entre estos corchetes irían los valores que queremos almacenar dentro de esta lista separados"
+    },
+    {
+      "inicio": 370.6,
+      "fin": 386.7,
+      "texto": "por comas voy a comenzar por almacenar una serie de nombres Los nombres son de tipo texto y los textos deben ir entrecomillados como hemos hablado anteriormente ya en el curso luego entonces por ejemplo María coma"
+    },
+    {
+      "inicio": 386.7,
+      "fin": 404.2,
+      "texto": "Pepe vamos a escribirlo bien coma Marta coma Y por último por ejemplo Antonio esto que acabo de hacer es una lista que tiene cuatro elementos que va desde el índice c hasta el índice 3 María sería el elemento correspondiente"
+    },
+    {
+      "inicio": 404.2,
+      "fin": 420.2,
+      "texto": "al índice cer0 o el elemento que está en la posición cer Pepe índice 1 Marta índice 2 Antonio índice 3 si nosotros queremos imprimir esta Lista pues lo que debemos hacer es utilizar la función print y cuando se trata de imprimir un"
+    },
+    {
+      "inicio": 420.2,
+      "fin": 437.4,
+      "texto": "elemento en concreto podemos Acceder al índice pero cuando queremos imprimir la lista completa La sintaxis sería la siguiente mi lista abrimos corchete dos puntos cerramos corchete y cerramos el paréntesis si guardamos cambios con control S y pulsamos control V vemos que"
+    },
+    {
+      "inicio": 437.4,
+      "fin": 453.2,
+      "texto": "nos da un precioso error porque he escrito el nombre de la lista mal la l de mi lista va en mayúscula vuelvo a guardar cambios vuelvo a ejecutar con control v y ahora sí pues como podéis observar tengo la lista en la consola Si queremos acceder a un elemento en"
+    },
+    {
+      "inicio": 453.2,
+      "fin": 469.2,
+      "texto": "concreto pues lo único que hay que hacer es escribir el nombre de la lista y entre corchetes el índice de ese elemento es decir si queremos acceder por ejemplo al elemento que está en la posición dos que es el elemento tres No pues lo único que habrá que hacer es entre corchetes escribir pues Cuál es la"
+    },
+    {
+      "inicio": 469.2,
+      "fin": 484.5,
+      "texto": "posición a la que queremos acceder guardo cambios control S control v y aquí pues como podéis ver estamos accediendo al elemento que está en el índice o posición dos si intentas acceder a un índice que no existe en tu lista se va a generar lo"
+    },
+    {
+      "inicio": 484.5,
+      "fin": 501.6,
+      "texto": "que se conoce como una excepción que es lo que hemos visto anteriormente más o menos no un error no hablaremos a lo largo del curso de las excepciones por ejemplo en esta Lista pues tenemos índice 0 1 2 3 si intento Acceder al cuatro al 5co al 6 etcétera Pues nos va a dar un error Por ejemplo si yo intento"
+    },
+    {
+      "inicio": 501.6,
+      "fin": 519.4,
+      "texto": "Acceder al índice 7 control S control B pues se genera lo que se llama una excepción o error porque no existe este índice además si os fijáis en la descripción de la excepción o error nos está diciendo que hay un error de índice Index error list Index out of Range es"
+    },
+    {
+      "inicio": 519.4,
+      "fin": 536.3,
+      "texto": "decir está fuera de Rango no existe viendo esto Alguien podría pensar que si nos da por escribir un índice negativo también daría error no porque hemos dicho que esto va desde cer0 hasta tres en este caso en concreto en esta lista en concreto con lo cual accediendo"
+    },
+    {
+      "inicio": 536.3,
+      "fin": 552.1,
+      "texto": "al si nos da error accediendo al -2 quizás nos da error Bueno pues python tiene una particularidad cuando introducimos índices negativos dentro de una lista y es que le da la vuelta es decir cuando introducimos un índice negativo empieza a contar ese índice"
+    },
+    {
+      "inicio": 552.1,
+      "fin": 568.3,
+      "texto": "desde el final con lo cual si yo por ejemplo pongo mi lista os2 pues estaríamos accediendo a el elemento Marta si guardo cambios y ejecuto nuevamente con control B pues ahí como podéis observar es justo lo que hace"
+    },
+    {
+      "inicio": 568.3,
+      "fin": 584.3,
+      "texto": "Pero cuando empieza a contar desde el final no empieza a contar desde cero no sino que directamente empezaría a contar -1 Antonio en este caso men2 Marta men 3 Pepe no si yo pongo aquí por ejemplo os3 guardo ejecuto Pues ahora mismo estamos accediendo a p Bueno pues es una"
+    },
+    {
+      "inicio": 584.3,
+      "fin": 601.6,
+      "texto": "particularidad comportamiento que tienen las listas de python cuando tengamos listas muy largas pues es muy probable que necesitemos acceder a lo que se conoce como porción lista Qué es una porción de lista Bueno pues acceder no a toda la lista sino a"
+    },
+    {
+      "inicio": 601.6,
+      "fin": 616.6,
+      "texto": "un trozo a una porción de esa lista la lista que tenemos ahora nosotros en pantalla es muy corta con lo cual esto puede parecer que carece de utilidad en este caso en concreto no pero por ejemplo para que veáis Cuál es la sintaxis si nosotros le decimos"
+    },
+    {
+      "inicio": 616.6,
+      "fin": 631.8,
+      "texto": "02.3 lo que le estamos diciendo con esto es que debe acceder a los tres primeros elementos lo que hace es imprimir índice cero es decir el primer índice lo incluye después sería el segundo índice"
+    },
+    {
+      "inicio": 631.8,
+      "fin": 649.2,
+      "texto": "dos y el tercer índice tres quedando excluido el último índice es decir el cero sería inclusive el tres sería exclusive si guardamos cambios y ejecutamos pues vemos como efectivamente Esto es así no índice 0 1 y 2s dejando"
+    },
+    {
+      "inicio": 649.2,
+      "fin": 664.6,
+      "texto": "el tres excluido Bueno pues esto es acceder a una porción hay nomenclaturas abreviadas cuando queremos trabajar con porciones por ejemplo imaginemos que queremos eh acceder a los eh A lo mismo no a los tres primeros elementos pero queremos"
+    },
+    {
+      "inicio": 664.6,
+      "fin": 680.9,
+      "texto": "escribirlo de una forma más abreviada bueno Pues si prescinde del cero python sobreentiende al omitir el primer índice que se trata del cero de tal forma que si guardamos aquí me sale que compre el Sublime bueno guardamos ejecuto pues"
+    },
+    {
+      "inicio": 681.0,
+      "fin": 697.6,
+      "texto": "vemos como efectivamente el resultado es el mismo si le dijéramos los dos primeros guardo ejecuto Pues los dos primeros no y bueno todos los ejemplos que he hecho comienzan desde el índice cero pero que sepáis que si yo le digo por ejemplo en este caso 1 2 pues lo que"
+    },
+    {
+      "inicio": 697.6,
+      "fin": 713.1,
+      "texto": "le estoy diciendo es que guardando acceda al primer elemento índice 1 y deja excluido el segundo que sería el dos no con lo cual dejaría excluida a Marta Porque Marta es 0 1 2 Marta es el"
+    },
+    {
+      "inicio": 713.1,
+      "fin": 728.3,
+      "texto": "2 con lo cual imprime imprime Perdón solamente Pep si le digo 13 guardo ejecuto pues me imprime desde el índice un hasta el TR exclusive es decir hasta Marta no Bueno pues es la forma de trabajar con porciones hay otra"
+    },
+    {
+      "inicio": 728.3,
+      "fin": 745.7,
+      "texto": "nomenclatura más sin querer abrumar con todas estas formas diferentes que tenemos de acceder a una porción Pero bueno Yo creo que es interesante por si alguna vez lo veis en algún libro tutorial no que es al revés no si nosotros Le ponemos el primer índice y prescindimos de el segundo índice pues"
+    },
+    {
+      "inicio": 745.7,
+      "fin": 762.3,
+      "texto": "lo que le estamos diciendo en este caso es que debe acceder a los dos os elementos si guardamos y ejecutamos vemos como Efectivamente es así accede a los dos últimos Porque es desde el elemento con índice dos hasta el final no Es decir desde Marta porque"
+    },
+    {
+      "inicio": 762.3,
+      "fin": 778.5,
+      "texto": "es la que tiene el índice dos hasta el final en este caso pues solamente tiene un elemento más En definitiva estaríamos accediendo a los dos últimos pero si nuestra lista tuviese más elementos a continuación Pues con esta nomenclatura le estaríamos diciendo que queremos acceder desde el que tiene índice dos"
+    },
+    {
+      "inicio": 778.6,
+      "fin": 794.6,
+      "texto": "hasta el final Eso quiere decir que si yo le digo por ejemplo tres guardo cambios y cuando vaya a ejecutar debe imprimir solamente uno que es Antonia no y así es Y si le digo uno pues desde el uno hasta el final guardo ejecuto y como podéis ver así"
+    },
+    {
+      "inicio": 794.6,
+      "fin": 810.4,
+      "texto": "es para agregar elementos a una lista en python pues eh debemos utilizar la instrucción o la función appen es decir nombre de la lista punto appen abrimos paréntesis"
+    },
+    {
+      "inicio": 810.4,
+      "fin": 827.3,
+      "texto": "y a continuación el elemento que queremos agregar Por ejemplo si queremos agregar otra persona más a nuestra Lista pues escribimos el nombre entre paréntesis y con eso accedemos luego podemos decirle que imprima mi lista sin indicar índice ninguno para que la imprima por completo guardamos"
+    },
+    {
+      "inicio": 827.3,
+      "fin": 843.6,
+      "texto": "ejecutamos y vemos como efectivamente pues imprime esa lista con el elemento que acabamos de agregar appen appen agrega el elemento al final de la lista como podéis ver pero a lo mejor deseas que este elemento nuevo Pues no sea agregado al final sino que sea agregado"
+    },
+    {
+      "inicio": 843.6,
+      "fin": 858.7,
+      "texto": "en un punto intermedio si quieres que lo agregue en un punto intermedio appen no nos sirve tenemos que utilizar otra función que es la función insert es decir en vez de mi lista pun happen mi lista insert y esta función insert nos"
+    },
+    {
+      "inicio": 858.8,
+      "fin": 875.7,
+      "texto": "pide dos argumentos por un lado eh la persona o el elemento Mejor dicho que queremos introducir Pero antes nos pide como primer argumento la la posición o índice es decir con esta función estamos diciendo que en el índice dos nos debe"
+    },
+    {
+      "inicio": 875.7,
+      "fin": 892.6,
+      "texto": "de incluir este elemento de tal forma que ahora cuando ejecutemos el programa e imprima la lista observaremos que Sandra se encuentra entre Pepe y Marta que es donde estaría la posición dos guardamos cambios control S ejecutamos y vemos como efectivamente en el resultado"
+    },
+    {
+      "inicio": 892.6,
+      "fin": 908.4,
+      "texto": "Pues así es Y si lo que quieres es agregar varios el a una lista a continuación no un elemento como hemos hecho antes sino varios pues lo que podemos hacer es utilizar la función extend es decir mi"
+    },
+    {
+      "inicio": 908.4,
+      "fin": 923.7,
+      "texto": "lista pun extend abrimos paréntesis y entre corchetes los elementos que queremos agregar Realmente es como si concatenando uniendo otra lista no porque aquí al incluir los corchetes"
+    },
+    {
+      "inicio": 923.7,
+      "fin": 940.4,
+      "texto": "Realmente es como si se tratara de otra lista pero En definitiva Bueno pues tendríamos resultado la lista original Pues con otra lista concatenada por ejemplo Aquí vamos a poner pues Sandra coma"
+    },
+    {
+      "inicio": 940.4,
+      "fin": 957.7,
+      "texto": "Ana coma y Lucía eh entre comillas que se trata de texto no guardamos cambios ejecutamos y vemos como al decirle que imprima la lista pues lo que hace es imprimir pues la lista original más los elementos que"
+    },
+    {
+      "inicio": 957.7,
+      "fin": 973.9,
+      "texto": "acabamos de agregar a continuación extend otra función muy útil a la hora de trabajar con listas que ahora pues vais eh No le Vais a ver utilidad ninguna no porque todavía no estamos haciendo nada realmente interesante solo estamos aprendiendo sintaxis pero cuando"
+    },
+    {
+      "inicio": 973.9,
+      "fin": 988.9,
+      "texto": "Comencemos a hacer cosas interesantes es muy probable que necesitemos que eh En nuestro programa de python nos devuelva el índice de un elemento dentro de una lista es como preguntarle Oye En qué índice está Marta En qué índice está Antonio no para que lo entendáis có"
+    },
+    {
+      "inicio": 989.0,
+      "fin": 1004.9,
+      "texto": "conseguimos esto pues con la función Index si nosotros le decimos por ejemplo print milista punto Index y a continuación Pues el elemento del que queremos saber el índice esto tiene sentido como podéis imaginaros con listas muy muy grandes no y en"
+    },
+    {
+      "inicio": 1004.9,
+      "fin": 1024.2,
+      "texto": "escenarios muy concretos por ejemplo Antonio pues guardo cambios ejecuto y me dice que Antonio pues se encuentra en el índice tres y así es No porque este sería el 0 1 2 3 y después del extens 4 5 y 6 si yo le digo por ejemplo Ana Pues debe devolver el índice eh 3 cu 5"
+    },
+    {
+      "inicio": 1024.2,
+      "fin": 1040.5,
+      "texto": "no guardo ejecuto y efectivamente Así es una pregunta que puede surgir es si en una lista puede haber varios elementos iguales en posiciones diferentes por supuesto que sí es decir si yo por ejemplo sustituyo eh Antonio por María"
+    },
+    {
+      "inicio": 1040.5,
+      "fin": 1055.8,
+      "texto": "Pues ahora nos encontramos con que María está en dos posiciones diferentes no en ese caso cuando le preguntemos por el índice siempre nos va a devolver el índice del primer elemento que se encuentra dentro de la lista es decir si"
+    },
+    {
+      "inicio": 1055.8,
+      "fin": 1071.9,
+      "texto": "yo aquí le digo mil lista Index María me va a devolver un cero si yo guardo y actualizo ejecuto pues efectivamente Así es no siempre el primer elemento otra función que nos puede resultar muy útil a la hora de crear"
+    },
+    {
+      "inicio": 1071.9,
+      "fin": 1087.5,
+      "texto": "programas en python es comprobar si un elemento se encuentra o no se encuentra en una lista imagina miramos que tenemos una lista muy grande de elementos y Necesitamos saber a la hora de elaborar un programa si un elemento se encuentra Bueno pues hay una función que es la"
+    },
+    {
+      "inicio": 1087.5,
+      "fin": 1106.0,
+      "texto": "función in que nos devuelve true es decir verdadero si se encuentra el elemento y false si no se encuentra por ejemplo si yo aquí le digo in mi lista Bueno pues lo estoy diciendo"
+    },
+    {
+      "inicio": 1106.0,
+      "fin": 1123.1,
+      "texto": "Oye imprime true o false verdad o falso si este elemento se encuentra en la lista evidentemente se encuentra con lo cual debería de imprimir en consola un true guardamos ejecutamos true sin embargo si nosotros cambiamos el elemento a buscar Pues nos devuelve"
+    },
+    {
+      "inicio": 1123.1,
+      "fin": 1139.2,
+      "texto": "false porque no se encuentra Entonces esto es muy útil la función in estamos trabajando todo el rato con el mismo tipo de datos no y una de las características importante y potente que tienen las listas de python es que pueden almacenar diferentes tipos de"
+    },
+    {
+      "inicio": 1139.2,
+      "fin": 1156.3,
+      "texto": "datos Y aquí estoy almacenando solamente textos no Bueno pues para que veáis que se puede hacer perfectamente voy a sustituir el segundo elemento por el número cinco el tercer elemento por el valor booleano true y el cuarto elemento por ejemplo pues por un valor decimal"
+    },
+    {
+      "inicio": 1156.4,
+      "fin": 1172.5,
+      "texto": "78.3 Bueno pues esto sigue funcionando Exactamente igual tenemos por un lado textos tenemos por otro lado números enteros por otro lado tenemos números decimales y también tenemos buano Entonces esto es perfectamente posible"
+    },
+    {
+      "inicio": 1172.5,
+      "fin": 1189.0,
+      "texto": "en python si nosotros después de esto le decimos que acceda por ejemplo al elemento dos debería de imprimir al elemento uno Perdón debería de imprimir un cco si quiero imprimir el cinco si le digo dos imprimirá true es decir si le digo mi lista por ejemplo de"
+    },
+    {
+      "inicio": 1189.0,
+      "fin": 1205.4,
+      "texto": "uno guardo cambios ejecuto e imprime el c si le digo dos imprimirá true Y bueno pues así con el de elemento otra operación importante que vamos a necesitar utilizar a la hora de"
+    },
+    {
+      "inicio": 1205.4,
+      "fin": 1222.5,
+      "texto": "trabajar con listas es la eliminación de elementos para eliminar elementos se utiliza la función remove y es muy sencillo antes de imprimir Cualquier cosa pues lo único que hay que hacer es indicar el elemento que quieres eliminar Por ejemplo si de esta lista queremos eliminar el elemento Ana pues lo único"
+    },
+    {
+      "inicio": 1222.5,
+      "fin": 1238.7,
+      "texto": "que hay que hacer es escribir el nombre de la lista punto remove que es la función que elimina un elemento y luego pues el elemento que quieres eliminar hemos dicho Ana pues Ana no si yo ahora le digo que imprima la lista completa guardo cambios ejecuto pues vemos como"
+    },
+    {
+      "inicio": 1238.7,
+      "fin": 1254.7,
+      "texto": "imprime toda la lista Pero Ana no se encuentra ha ido entre comillas porque quiero eliminar un elemento de texto No si en vez de un elemento de texto le digo que quiero eliminar este elemento el cinco pues va a imprimir toda la lista sin ese elemento el número cinco"
+    },
+    {
+      "inicio": 1254.7,
+      "fin": 1271.0,
+      "texto": "guardo cambios ejecuto y efectivamente Pues así es ahora el que falta es el cinco así de sencillo igual que hemos visto que contamos con la función append para agregar un elemento a la lista en último lugar algo que se utiliza bastante Pues"
+    },
+    {
+      "inicio": 1271.0,
+      "fin": 1286.1,
+      "texto": "también nos veremos a veces en la necesidad de eliminar el último elemento agregado a una lista para realizar esta acción utilizamos la función pop esta función elimina el último elemento de una lista en este caso pues estará"
+    },
+    {
+      "inicio": 1286.2,
+      "fin": 1301.6,
+      "texto": "eliminando Lucía si guardamos cambios y ejecutamos pues vemos como efectivamente es y para terminar pues vamos a ver un operador que podemos utilizar con las listas que va a hacer algo muy parecido"
+    },
+    {
+      "inicio": 1301.6,
+      "fin": 1317.7,
+      "texto": "a extend pero no Exactamente lo mismo extend como hemos visto lo que hace es agregar a mi lista la lista original La primera lista que he definido en mi programa otra lista u otros elementos de tal forma que al final cuando el flujo"
+    },
+    {
+      "inicio": 1317.7,
+      "fin": 1333.1,
+      "texto": "de ejecución del programa eh sale de la segunda línea pues se encuentra con que tiene una lista de siete elementos en este caso no Bueno pues eh Hay un operador que ya hemos visto que es el operador suma que lo que hace es sumar"
+    },
+    {
+      "inicio": 1333.1,
+      "fin": 1349.1,
+      "texto": "listas pero sumar listas diferentes vamos a hacer un ejemplo para que se entienda voy a eliminar esta instrucción Bueno voy a eliminarlo todo para que no haya confusión tenemos una primera lista con los elementos que veis en pantalla que se llama mi lista imaginaos que en algún punto"
+    },
+    {
+      "inicio": 1349.1,
+      "fin": 1366.8,
+      "texto": "del programa creamos una segunda lista que podemos llamar por ejemplo mi lista 2 o como queramos llamarla No y esa segunda Lista pues está compuesta de una serie de elementos por ejemplo Sandra Y Lucía por ejemplo No ahora mismo tenemos"
+    },
+    {
+      "inicio": 1366.8,
+      "fin": 1382.5,
+      "texto": "dos listas en nuestro programa Si queremos unir esas dos listas podemos hacer lo siguiente podemos crear una tercera lista y decir que estac lista es igual a la primera lista"
+    },
+    {
+      "inicio": 1382.6,
+      "fin": 1395.6,
+      "texto": "más la segunda lista entonces En definitiva ahora que tenemos tres listas y la tercera es el resultado de unir las dos anteriores es decir el operador suma cuando se trabaja con listas funciona"
+    },
+    {
+      "inicio": 1398.3,
+      "fin": 1413.7,
+      "texto": "concatenados listas si yo ahora le digo imprime la lista tres lista tres con la sintaxis que ya hemos visto bueno pues lo que va a hacer guardo cambios actualizo pues es"
+    },
+    {
+      "inicio": 1413.7,
+      "fin": 1429.5,
+      "texto": "imprimir la lista tres que como veis es la suma de las dos anteriores Y bueno pues para finalizar vamos a ver otro operador ya que estamos con los operadores que bueno pues también hace sus cosas aunque con este operador cuesta ver la utilidad un poco"
+    },
+    {
+      "inicio": 1429.5,
+      "fin": 1445.0,
+      "texto": "más no voy a eliminar estas dos listas me quedo con la primera y es el operador multiplicación no el asterisco el asterisco cuando trabajamos con listas pues funciona a modo de repetidor si le ponemos por ejemplo asterisco 3 lo que va a hacer es repetir"
+    },
+    {
+      "inicio": 1445.0,
+      "fin": 1461.5,
+      "texto": "esta lista tres veces de tal forma que si le digo imprímeme mi lista guardo cambios ejecuto y aquí tenéis la lista pues tres veces ahí la tenéis Bueno pues es el repetidor bueno pues yo creo que tenemos las herramientas básicas por lo menos"
+    },
+    {
+      "inicio": 1461.5,
+      "fin": 1476.6,
+      "texto": "para poder trabajar en este curso con las listas vamos a dejar este vídeo en el punto en el que nos encontramos y digo lo de siempre os invito a que permanezca atentos a la próxima entrega hasta entonces que os vaya bien"
+    }
+  ]
+}

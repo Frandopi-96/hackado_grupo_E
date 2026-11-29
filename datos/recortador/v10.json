@@ -1,0 +1,63 @@
+{
+  "resumen": "En este vídeo se introduce el concepto de función en Python: qué son, para qué sirven y cómo se definen. Se explica la sintaxis con def, la indentación y el return opcional, además de cómo ejecutar una función llamándola por su nombre. También se muestra cómo guardar y ejecutar un archivo .py en Sublime Text y se crea la primera función con varias llamadas.",
+  "conceptos": [
+    "función",
+    "reutilización de código",
+    "def",
+    "indentación",
+    "return",
+    "parámetros y argumentos",
+    "llamada a función",
+    "funciones predefinidas y propias",
+    "flujo de ejecución"
+  ],
+  "nivel": "basico",
+  "fragmentos": [
+    {
+      "titulo": "Qué son y para qué sirven las funciones",
+      "inicio_s": 0,
+      "fin_s": 228,
+      "resumen": "Se presenta la función como un bloque de código con una tarea concreta. Su principal ventaja es reutilizar código, y puede devolver valores o recibir parámetros; en Python, dentro de una clase también se llama método.",
+      "id": "v10-f1"
+    },
+    {
+      "titulo": "Sintaxis y ejecución de funciones",
+      "inicio_s": 228,
+      "fin_s": 372,
+      "resumen": "Una función se define con la palabra reservada def, el nombre, paréntesis para parámetros, dos puntos y un cuerpo indentado. El return es opcional y sirve para devolver un valor. Para ejecutarla se escribe su nombre con paréntesis.",
+      "id": "v10-f2"
+    },
+    {
+      "titulo": "Guardar y ejecutar un archivo Python",
+      "inicio_s": 372,
+      "fin_s": 588,
+      "resumen": "Se explica cómo preparar Sublime Text con el sistema de compilación Python, guardar un archivo con extensión .py y ejecutarlo con Ctrl+B. También se distingue entre funciones predefinidas, como print, y funciones propias.",
+      "id": "v10-f3"
+    },
+    {
+      "titulo": "Repetir código sin copiarlo",
+      "inicio_s": 588,
+      "fin_s": 828,
+      "resumen": "Se muestra un programa con tres print y se plantea repetirlo cinco veces. Copiar el bloque es una solución, pero las funciones permiten escribir el código una vez y llamarlo cuando haga falta, evitando duplicar líneas.",
+      "id": "v10-f4"
+    },
+    {
+      "titulo": "Crear y llamar una función",
+      "inicio_s": 828,
+      "fin_s": 1107,
+      "resumen": "Se crea la función mensaje con def, se explica que el cuerpo debe ir indentado y que la función no hace nada hasta que se llama. También se muestra el flujo de ejecución de arriba abajo y cómo intercalar código entre llamadas.",
+      "id": "v10-f5"
+    }
+  ],
+  "generado": "deepseek-v4-flash-0731",
+  "revisado": false,
+  "metricas": {
+    "modelo": "deepseek-v4-flash-0731",
+    "llamadas": 1,
+    "tokens_entrada": 5895,
+    "tokens_salida": 11640,
+    "latencia_ms": 36944,
+    "coste_usd": 0.01342,
+    "simulado": false
+  }
+}
