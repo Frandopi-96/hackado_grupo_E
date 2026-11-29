@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from . import auth, perfil, videos
+from . import auth, hu2, perfil, videos
 from .db import conectar, crear_tablas
 from .ia.router import router as router_ia
 from .ia.router import router_catalogo
@@ -30,6 +30,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(perfil.router)
+app.include_router(hu2.router)
 app.include_router(videos.router)
 app.include_router(router_ia)
 app.include_router(router_catalogo)

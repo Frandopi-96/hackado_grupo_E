@@ -32,6 +32,25 @@ CREATE TABLE IF NOT EXISTS perfil (
     actualizado_en     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS inscripcion (
+    alumno_id     UUID NOT NULL REFERENCES alumno(id) ON DELETE CASCADE,
+    curso_id      TEXT NOT NULL,
+    progreso      INTEGER NOT NULL DEFAULT 0 CHECK (progreso BETWEEN 0 AND 100),
+    inscrito_en   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (alumno_id, curso_id)
+);
+
+CREATE TABLE IF NOT EXISTS itinerario (
+    alumno_id          UUID NOT NULL,
+    curso_id           TEXT NOT NULL,
+    perfil_fingerprint TEXT NOT NULL,
+    sesiones           JSONB NOT NULL,
+    creado_en          TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (alumno_id, curso_id),
+    FOREIGN KEY (alumno_id, curso_id)
+        REFERENCES inscripcion(alumno_id, curso_id) ON DELETE CASCADE
+);
+
 -- Vídeos completados (HU4: aprobando el test previo; HU3/HU6: viéndolo).
 -- La montaña (HU6) puede calcular el progreso a partir de esta tabla.
 CREATE TABLE IF NOT EXISTS video_completado (

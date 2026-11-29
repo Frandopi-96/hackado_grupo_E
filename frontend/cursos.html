@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/css/academy.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/hu2/servicio.js"></script>
+  <title>Mis cursos · 480 Academy</title>
+</head>
+<body>
+  <div x-data="pantallaCursos()" x-init="iniciar()">
+    <header class="hu2-site-header">
+      <div class="hu2-shell hu2-site-header__inner">
+        <span class="hu2-brand">480 <span>ACADEMY</span></span>
+        <button type="button" class="hu2-signout" @click="salir()" :disabled="cerrandoSesion"
+                x-text="cerrandoSesion ? 'Cerrando…' : 'Cerrar sesión'"></button>
+      </div>
+    </header>
+    <main>
+      <section class="hu2-hero" aria-labelledby="titulo-pantalla">
+        <div class="hu2-shell hu2-hero__inner">
+          <p class="hu2-kicker">Tu aprendizaje</p>
+          <h1 id="titulo-pantalla">Mis cursos</h1>
+          <p class="hu2-hero__lead">Continúa aprendiendo o explora el curso disponible.</p>
+          <p class="hu2-demo-note">Catálogo inicial: Introducción a Python en cuatro módulos.</p>
+        </div>
+      </section>
+
+      <div class="hu2-shell hu2-content">
+        <p x-cloak x-show="errorSalida" x-text="errorSalida" role="alert" class="academy-inline-error hu2-signout-error"></p>
+        <p x-cloak x-show="errorInscripcion" x-text="errorInscripcion" role="alert" class="academy-inline-error hu2-signout-error"></p>
+        <div x-show="cargando" role="status" class="hu2-state">
+          <p class="hu2-loading">Cargando cursos…</p>
+        </div>
+        <div x-cloak x-show="error" class="hu2-state hu2-state--error" role="alert">
+          <p x-text="error"></p>
+          <button type="button" @click="iniciar()" class="hu2-button hu2-button--secondary">Reintentar</button>
+        </div>
+
+        <div x-cloak x-show="!cargando && !error">
+          <section class="hu2-section" aria-labelledby="titulo-inscritos">
+            <div class="hu2-section__heading"><h2 id="titulo-inscritos">Inscritos</h2><span class="hu2-section__rule" aria-hidden="true"></span></div>
+            <p x-show="cursos.inscritos.length === 0" class="hu2-empty">Todavía no estás inscrito en ningún curso.</p>
+            <template x-for="curso in cursos.inscritos" :key="curso.id">
+              <article class="hu2-course hu2-course--enrolled">
+                <div>
+                  <h3 class="hu2-course__title" x-text="curso.titulo"></h3>
+                  <p class="hu2-course__description" x-text="curso.descripcion"></p>
+                </div>
+                <div class="hu2-course__side">
+                  <div class="hu2-progress">
+                    <p class="hu2-progress__label" x-text="`Progreso: ${curso.progreso}%`"></p>
+                    <div class="hu2-progress__track" role="progressbar" :aria-valuenow="curso.progreso" aria-valuemin="0" aria-valuemax="100" :aria-label="`Progreso de ${curso.titulo}`">
+                      <div class="hu2-progress__fill" :style="`width: ${curso.progreso}%`"></div>
+                    </div>
+                  </div>
+                  <a href="/itinerario.html" class="hu2-button">Ver itinerario</a>
+                </div>
+              </article>
+            </template>
+          </section>
+
+          <section class="hu2-section" aria-labelledby="titulo-disponibles">
+            <div class="hu2-section__heading"><h2 id="titulo-disponibles">Disponibles</h2><span class="hu2-section__rule" aria-hidden="true"></span></div>
+            <p x-show="cursos.disponibles.length === 0" class="hu2-empty">No hay más cursos disponibles por ahora.</p>
+            <template x-for="curso in cursos.disponibles" :key="curso.id">
+              <article class="hu2-course hu2-course--available">
+                <div>
+                  <h3 class="hu2-course__title" x-text="curso.titulo"></h3>
+                  <p class="hu2-course__description" x-text="curso.descripcion"></p>
+                  <p class="hu2-course__meta" x-text="`${curso.modulos.length} módulos`"></p>
+                </div>
+                <div class="hu2-course__side">
+                  <button type="button" @click="inscribir(curso.id)" :disabled="inscribiendo" class="hu2-button"
+                          x-text="inscribiendo ? 'Inscribiendo…' : 'Inscribirme'"></button>
+                </div>
+              </article>
+            </template>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    function pantallaCursos() {
+      return {
+        cargando: true, error: '', errorSalida: '', errorInscripcion: '',
+        cerrandoSesion: false, inscribiendo: false,
+        cursos: { inscritos: [], disponibles: [] },
+        async iniciar() {
+          this.cargando = true;
+          this.error = '';
+          const r = await HU2Servicio.perfil();
+          if (r.status === 401) { location.href = '/login.html'; return; }
+          if (r.status === 404) { location.href = '/formulario.html'; return; }
+          if (!r.ok) { this.error = r.error; this.cargando = false; return; }
+          const lista = await HU2Servicio.cursos();
+          if (lista.status === 401) { location.href = '/login.html'; return; }
+          if (!lista.ok) { this.error = lista.error; this.cargando = false; return; }
+          this.cursos = lista.datos;
+          this.cargando = false;
+        },
+        async inscribir(cursoId) {
+          if (this.inscribiendo) return;
+          this.inscribiendo = true;
+          this.errorInscripcion = '';
+          const r = await HU2Servicio.inscribir(cursoId);
+          if (r.status === 401) { location.href = '/login.html'; return; }
+          if (!r.ok) {
+            this.errorInscripcion = r.error;
+            this.inscribiendo = false;
+            return;
+          }
+          const lista = await HU2Servicio.cursos();
+          if (lista.status === 401) { location.href = '/login.html'; return; }
+          if (!lista.ok) this.errorInscripcion = lista.error;
+          else this.cursos = lista.datos;
+          this.inscribiendo = false;
+        },
+        async salir() {
+          if (this.cerrandoSesion) return;
+          this.cerrandoSesion = true;
+          this.errorSalida = '';
+          const r = await api('/auth/logout', { metodo: 'POST' });
+          if (!r.ok) {
+            this.errorSalida = r.error;
+            this.cerrandoSesion = false;
+            return;
+          }
+          location.href = '/login.html';
+        },
+      };
+    }
+  </script>
+</body>
+</html>
