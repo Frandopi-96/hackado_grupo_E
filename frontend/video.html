@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    /* Colores y tipografía de docs/DESIGN.md */
+    @theme {
+      --color-marca-oscuro: #1F2222;
+      --color-marca-verde: #39FE90;
+      --color-marca-cian: #1CF9FC;
+      --color-marca-rojo: #FF4950;
+      --color-gris-claro: #D0D5D2;
+      --color-superficie: #2A2E2E;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
+  <title>Vídeo · 480 Academy</title>
+</head>
+<body class="bg-marca-oscuro text-white font-sans min-h-dvh">
+  <!-- HU4: resumen del vídeo y test previo para saltarlo. El reproductor es provisional hasta la HU3. -->
+  <main class="max-w-md mx-auto min-h-dvh flex flex-col px-6 py-8" x-data="video()" x-init="cargar()">
+    <a href="/itinerario.html" class="text-marca-cian py-2 self-start">← Volver</a>
+    <p x-show="error" x-text="error" role="alert" class="text-marca-rojo mt-4"></p>
+
+    <template x-if="v">
+      <div class="flex flex-col flex-1">
+        <h1 class="text-[28px] font-bold leading-tight mt-4" x-text="v.titulo"></h1>
+        <p x-show="v.completado" class="mt-2 inline-flex self-start rounded bg-marca-verde/15 text-marca-verde px-3 py-1 text-sm font-medium">✓ Vídeo completado</p>
+
+        <!-- Resumen previo -->
+        <section x-show="fase === 'resumen'" class="flex flex-col flex-1 mt-6">
+          <h2 class="text-sm font-medium text-marca-cian">De qué trata</h2>
+          <p class="text-gris-claro mt-2 leading-relaxed" x-text="v.resumen"></p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <template x-for="c in v.conceptos" :key="c">
+              <span class="rounded bg-superficie px-3 py-1 text-sm" x-text="c"></span>
+            </template>
+          </div>
+          <div class="mt-auto flex flex-col gap-3 pt-8">
+            <button type="button" x-show="v.tiene_test && !v.completado" @click="empezarTest"
+                    class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg">Ya lo sé: hacer el test</button>
+            <button type="button" @click="fase = 'video'"
+                    class="h-14 rounded border border-gris-claro/30">Ver el vídeo</button>
+          </div>
+        </section>
+
+        <!-- Test previo: una pregunta por pantalla -->
+        <section x-show="fase === 'test'" class="flex flex-col flex-1 mt-6">
+          <p class="text-sm font-medium text-marca-cian" x-text="`Pregunta ${paso + 1} de ${preguntas.length}`"></p>
+          <template x-for="(p, i) in preguntas" :key="i">
+            <div x-show="paso === i" class="mt-4">
+              <h2 class="text-[22px] font-bold leading-snug" x-text="p.enunciado"></h2>
+              <div class="flex flex-col gap-3 mt-6">
+                <template x-for="(o, j) in p.opciones" :key="j">
+                  <button type="button" @click="respuestas[i] = j"
+                          class="min-h-14 px-4 rounded text-left text-base border transition-colors"
+                          :class="respuestas[i] === j ? 'bg-marca-verde text-marca-oscuro border-marca-verde font-medium' : 'bg-superficie border-gris-claro/30'"
+                          :aria-pressed="respuestas[i] === j" x-text="o"></button>
+                </template>
+              </div>
+            </div>
+          </template>
+          <div class="flex gap-3 pt-6 mt-auto">
+            <button type="button" x-show="paso > 0" @click="paso--"
+                    class="h-14 px-5 rounded border border-gris-claro/30 text-gris-claro">Atrás</button>
+            <button type="button" @click="siguiente" :disabled="respuestas[paso] === null || enviando"
+                    class="h-14 flex-1 rounded bg-marca-verde text-marca-oscuro font-bold text-lg disabled:opacity-40"
+                    x-text="paso < preguntas.length - 1 ? 'Siguiente' : (enviando ? 'Corrigiendo…' : 'Corregir')"></button>
+          </div>
+        </section>
+
+        <!-- Resultado -->
+        <section x-show="fase === 'resultado'" class="flex flex-col flex-1 mt-6">
+          <template x-if="resultado">
+            <div class="flex flex-col flex-1">
+              <h2 class="text-[22px] font-bold" :class="resultado.aprobado ? 'text-marca-verde' : 'text-marca-rojo'"
+                  x-text="resultado.aprobado ? '¡Aprobado! Vídeo completado' : 'Todavía no'"></h2>
+              <p class="text-gris-claro mt-2" x-text="`Has acertado ${resultado.aciertos} de ${resultado.total}. Necesitas ${resultado.aciertos_para_aprobar}.`"></p>
+              <ol class="flex flex-col gap-3 mt-6">
+                <template x-for="(p, i) in preguntas" :key="i">
+                  <li class="rounded bg-superficie p-4">
+                    <p class="font-medium"><span x-text="resultado.acertadas[i] ? '✓' : '✗'" :class="resultado.acertadas[i] ? 'text-marca-verde' : 'text-marca-rojo'"></span> <span x-text="p.enunciado"></span></p>
+                    <p x-show="resultado.explicaciones" class="text-gris-claro text-sm mt-2" x-text="resultado.explicaciones && resultado.explicaciones[i]"></p>
+                  </li>
+                </template>
+              </ol>
+              <p x-show="!resultado.aprobado" class="text-gris-claro mt-4">Mira el vídeo y vuelve a intentarlo cuando quieras.</p>
+              <div class="mt-auto flex flex-col gap-3 pt-8">
+                <button type="button" x-show="!resultado.aprobado" @click="fase = 'video'"
+                        class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg">Ver el vídeo</button>
+                <button type="button" x-show="!resultado.aprobado" @click="empezarTest"
+                        class="h-14 rounded border border-gris-claro/30">Volver a intentarlo</button>
+                <a x-show="resultado.aprobado" href="/itinerario.html"
+                   class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg flex items-center justify-center">Continuar</a>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <!-- Reproductor provisional (lo sustituye la pantalla de la HU3) -->
+        <section x-show="fase === 'video'" class="flex flex-col flex-1 mt-6">
+          <div class="aspect-video w-full rounded overflow-hidden bg-black">
+            <template x-if="fase === 'video' && v.youtube_id">
+              <iframe class="w-full h-full" :src="`https://www.youtube-nocookie.com/embed/${v.youtube_id}`"
+                      title="Vídeo del curso" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </template>
+          </div>
+          <div class="mt-auto flex flex-col gap-3 pt-8">
+            <button type="button" x-show="v.tiene_test && !v.completado" @click="empezarTest"
+                    class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg">Hacer el test</button>
+            <button type="button" @click="fase = 'resumen'" class="h-14 rounded border border-gris-claro/30">Volver al resumen</button>
+          </div>
+        </section>
+      </div>
+    </template>
+  </main>
+  <script>
+    function video() {
+      const id = new URLSearchParams(location.search).get("v") || "";
+      return {
+        v: null, fase: "resumen", preguntas: [], respuestas: [], paso: 0,
+        resultado: null, error: "", enviando: false,
+        async cargar() {
+          const r = await api("/videos/" + encodeURIComponent(id));
+          if (r.status === 401) { location.href = "/login.html"; return; }
+          if (r.ok) this.v = r.datos; else this.error = r.error;
+        },
+        async empezarTest() {
+          this.error = "";
+          const r = await api("/videos/" + encodeURIComponent(id) + "/test");
+          if (!r.ok) { this.error = r.error; return; }
+          this.preguntas = r.datos.preguntas;
+          this.respuestas = this.preguntas.map(() => null);
+          this.paso = 0;
+          this.resultado = null;
+          this.fase = "test";
+        },
+        async siguiente() {
+          if (this.paso < this.preguntas.length - 1) { this.paso++; return; }
+          this.enviando = true;
+          const r = await api("/videos/" + encodeURIComponent(id) + "/test",
+                              { metodo: "POST", datos: { respuestas: this.respuestas } });
+          this.enviando = false;
+          if (!r.ok) { this.error = r.error; return; }
+          this.resultado = r.datos;
+          if (r.datos.aprobado) { this.v.completado = true; this.v.completado_via = "test"; }
+          this.fase = "resultado";
+        },
+      };
+    }
+  </script>
+</body>
+</html>

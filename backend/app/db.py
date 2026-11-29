@@ -31,6 +31,16 @@ CREATE TABLE IF NOT EXISTS perfil (
     por_empresa        BOOLEAN NOT NULL,
     actualizado_en     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Vídeos completados (HU4: aprobando el test previo; HU3/HU6: viéndolo).
+-- La montaña (HU6) puede calcular el progreso a partir de esta tabla.
+CREATE TABLE IF NOT EXISTS video_completado (
+    alumno_id     UUID NOT NULL REFERENCES alumno(id) ON DELETE CASCADE,
+    video_id      TEXT NOT NULL,
+    via           TEXT NOT NULL CHECK (via IN ('test', 'video')),
+    completado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (alumno_id, video_id)
+);
 """
 
 
