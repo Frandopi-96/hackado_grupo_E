@@ -24,7 +24,7 @@
     <p x-cloak x-show="error" x-text="error" role="alert" class="rounded-xl bg-[#d64545] p-3"></p>
 
     <section x-cloak x-show="!cargando && certificados.length === 0" class="rounded-2xl bg-[#2a2e2e] p-5 flex flex-col gap-3">
-      <p class="text-[#D0D5D2]">Cuando completes todos los vídeos del curso podrás obtener tu certificado verificable.</p>
+      <p class="text-[#D0D5D2]">Cuando apruebes el test final del curso podrás obtener tu certificado verificable.</p>
       <button type="button" @click="emitir()" :disabled="emitiendo"
               class="rounded-xl bg-[#39FE90] text-[#1F2222] font-bold py-3 min-h-12"
               x-text="emitiendo ? 'Emitiendo…' : 'Obtener mi certificado'"></button>

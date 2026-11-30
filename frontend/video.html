@@ -259,7 +259,7 @@
                   </div>
                   <div class="vid-actions">
                     <button type="button" x-show="v.mini_reto" class="hu2-button" @click="abrirReto()" x-text="`Hacer el reto del módulo ${v.modulo_id}`"></button>
-                    <p x-show="v.mini_reto" class="vid-small">Es obligatorio: el módulo se completa al aprobarlo.</p>
+                    <p x-show="v.mini_reto" class="vid-small">Es obligatorio: el módulo se completa al aprobarlo y terminar sus vídeos (los opcionales no hacen falta).</p>
                     <a href="/montana.html" class="hu2-button hu2-button--secondary">Volver a la montaña</a>
                   </div>
                 </div>
@@ -334,7 +334,7 @@
                 <p class="vid-small">Para completar el módulo hay que aprobarlo (nota 5 o más). Puedes intentarlo las veces que quieras. El profesor IA no está disponible mientras haces el reto.</p>
                 <div class="vid-actions">
                   <button type="button" class="hu2-button" @click="corregirReto()" :disabled="!respuestaReto.trim() || corrigiendo"
-                          x-text="corrigiendo ? 'Corrigiendo…' : 'Corregir'"></button>
+                          x-text="corrigiendo ? 'La IA está corrigiendo… puede tardar unos segundos' : 'Corregir'"></button>
                   <button type="button" class="hu2-button hu2-button--secondary" @click="salirReto()" x-text="correccion?.modulo_completado ? 'Volver' : 'Hacerlo más tarde'"></button>
                 </div>
 
@@ -372,7 +372,7 @@
         </div>
 
         <!-- Profesor IA (HU5) -->
-        <button type="button" x-show="fase === 'inicio' || (fase === 'leccion' && actual?.tipo === 'video')" class="vid-fab" @click="abrirDuda()" aria-haspopup="dialog">
+        <button type="button" x-show="fase === 'leccion' && actual?.tipo === 'video'" class="vid-fab" @click="abrirDuda()" aria-haspopup="dialog">
           <span aria-hidden="true">?</span> Tengo una duda
         </button>
         <div x-cloak x-show="chat" class="vid-sheet-backdrop" @click.self="chat = false" @keydown.escape="chat = false">

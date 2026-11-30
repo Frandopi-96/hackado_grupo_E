@@ -23,6 +23,11 @@
       },
 
       elegir(i, j) { this.respuestas[i] = j; },
+
+      // Salir sin entregarlo: se cierra en el servidor para que el Profesor vuelva a responder.
+      alSalir() {
+        if (this.preguntas.length && !this.resultado) navigator.sendBeacon?.('/api/ia/evaluacion/cerrar');
+      },
       get completo() { return this.respuestas.length > 0 && this.respuestas.every(r => r !== null); },
       get respondidas() { return this.respuestas.filter(r => r !== null).length; },
 

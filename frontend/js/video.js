@@ -76,6 +76,9 @@
       },
 
       async cargar() {
+        // Si quedó abierto un test o un reto de antes (se salió sin terminarlo), se cierra: si no,
+        // el Profesor diría que estás en un examen. Si ahora se abre uno, se vuelve a abrir.
+        await api('/ia/evaluacion/cerrar', { metodo: 'POST' });
         const [r, cat] = await Promise.all([api('/videos/' + encodeURIComponent(id)), api('/catalogo')]);
         this.cargando = false;
         if (r.status === 401) { location.href = '/login.html'; return; }
@@ -228,6 +231,9 @@
       // Si cierra la página a mitad de una sección, también cuenta.
       alSalir() {
         if (this.fase === 'leccion' && this.actual?.tipo === 'video' && this.local) this.reportarSeccion(this.actual.i, false, true);
+        // Si sale con el reto abierto (enlace «Mi montaña», atrás, cerrar la pestaña…), se cierra en
+        // el servidor: si no, el Profesor no respondería hasta que caducase (45 min).
+        if ((this.fase === 'reto' && !this.correccion?.ok) || this.fase === 'test') navigator.sendBeacon?.('/api/ia/evaluacion/cerrar');
       },
       teclado(e) {
         if (this.fase !== 'leccion' || this.actual?.tipo !== 'video' || !this.local || this.chat) return;
