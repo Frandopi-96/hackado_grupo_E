@@ -14,3 +14,10 @@ httpx==0.29.0
 python-dotenv==1.2.4
 spacy==3.8.18
 es_core_news_md @ https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl
+
+# Certificados verificables (firma Ed25519 como JWT, PDF con QR). Probadas el 30/11/2026.
+PyJWT==2.15.1
+cryptography==50.0.2
+qrcode==8.2
+fpdf2==2.9.0
+pillow==13.0.0

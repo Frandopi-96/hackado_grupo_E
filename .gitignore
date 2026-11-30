@@ -39,3 +39,5 @@ datos/revision/
 /frontend/AGENTS.md
 # Vídeos descargados para la demo local (no se suben: no son nuestros)
 frontend/videos/
+# Claves de firma de los certificados (la privada nunca se sube)
+claves/

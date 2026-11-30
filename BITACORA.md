@@ -155,3 +155,31 @@
 ### Problemas y ajustes
 
 - **Los tests en Docker escribían en la base de datos de la demo** (alumnos de prueba en el panel del tutor). Ahora se pasan en una pila aparte (`docker compose -p app`).
+
+---
+
+## Lunes 30/11/2026 (Hackatón · Certificados verificables)
+
+### Quién hizo qué
+
+- **Ricardo (con Claude Code):**
+    - Certificados verificables para empresas: JWT firmado con Ed25519 (EdDSA), PDF con QR, página `/verificar` (verde o rojo), ruta corta `/verificar/{id}`, JSON en `/api/verificar` para integraciones, clave pública en `/.well-known/certificados-pubkey` y lista de revocación (columna `revocado`).
+    - Pantalla `certificados.html` con «Descargar PDF» y «Añadir a LinkedIn». Script `scripts/demo_certificado.py` para la demo.
+    - 11 tests nuevos: 235 tests pasan en Docker.
+
+### Decisiones
+
+- **Convive con `docs/CERTIFICADO.md`:** aquel es el certificado visual para compartir (PNG con el montañista); este es el que una empresa verifica con la firma. Comparten el formato del código (`XXXX-XXXX`).
+- **Criterio para emitir:** test final aprobado (HU10). Como solo se puede abrir con todos los módulos completados, aprobarlo implica haber completado el curso. Se configura en `CRITERIOS`, en `backend/app/certificados.py`. Hasta el merge con main se exigían todos los vídeos, porque aún no existía el test final.
+- **Datos del certificado:** solo id, nombre, curso y fecha de emisión (destacada en el PDF y en la página). Sin horas, nota, empresa, porcentaje visto ni caducidad.
+- **QR del PDF:** apunta a la URL corta `/verificar/{id}` para que se escanee con facilidad. La URL larga `?t=<JWT>` se mantiene para enseñar la manipulación.
+- **Acceso:** botón «Mis certificados» en `cursos.html`, la pantalla a la que lleva el login.
+- **Privacidad:** solo emite el propio alumno, con sesión, y nunca a menores. El JWT va firmado pero no cifrado: quien tenga el QR o el enlace ve el nombre y el curso, que es justo lo que hay que verificar. Nada pasa por la IA. El PDF solo lo descarga su alumno.
+- **Claves:** `scripts/generar_claves_certificado.py` las crea en `claves/` (en `.gitignore`); docker-compose monta la carpeta en solo lectura. Cambiarlas invalida todos los certificados emitidos.
+- **Emisión automática al acabar el curso:** se deja fuera por ahora.
+
+### Problemas y ajustes
+
+- **`uv` no está instalado en este equipo:** `uv.lock` queda sin actualizar con las dependencias nuevas, y el linter no se ha pasado. Que alguien con `uv` ejecute `cd backend && uv sync` y `scripts/verificar.py`.
+- **`BASE_URL` es fija:** la URL de trycloudflare cambia en cada arranque, así que hay que actualizar `.env` y recrear el backend antes de la demo.
+- **El túnel cloudflared no conecta desde la red de clase:** bloquea el puerto 7844 (UDP y TCP), que es el que usa cloudflared. Hay que conectar el portátil al hotspot del móvil o usar la IP local en la misma wifi.

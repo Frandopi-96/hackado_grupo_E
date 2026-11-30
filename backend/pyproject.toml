@@ -17,6 +17,11 @@ dependencies = [
     "python-dotenv==1.2.4",
     "spacy==3.8.18",
     "es-core-news-md",
+    "PyJWT==2.15.1",
+    "cryptography==50.0.2",
+    "qrcode==8.2",
+    "fpdf2==2.9.0",
+    "pillow==13.0.0",
 ]
 
 [project.optional-dependencies]

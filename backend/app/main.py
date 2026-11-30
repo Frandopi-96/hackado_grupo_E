@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from . import actividad, auth, evaluacion, hu2, perfil, progreso, tutor, videos
+from . import actividad, auth, certificados, evaluacion, hu2, perfil, progreso, tutor, videos
 from .db import conectar, crear_tablas
 from .ia.router import router as router_ia
 from .ia.router import router_catalogo
@@ -36,6 +36,7 @@ app.include_router(progreso.router)
 app.include_router(evaluacion.router)
 app.include_router(actividad.router)
 app.include_router(tutor.router)
+app.include_router(certificados.router)
 app.include_router(router_ia)
 app.include_router(router_catalogo)
 
