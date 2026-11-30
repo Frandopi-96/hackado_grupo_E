@@ -66,6 +66,7 @@ def entorno(tmp_path, monkeypatch):
     catalogo.recargar()
     cliente.reiniciar_cortacircuitos()
     router._informes.clear()
+    router._lecturas.clear()
     yield
     catalogo.recargar()
 

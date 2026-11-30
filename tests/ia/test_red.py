@@ -447,3 +447,131 @@ async def test_el_plan_b_del_examinador_tiene_la_misma_forma(monkeypatch):
     monkeypatch.setattr(cliente, "completar_json", falla)
     r = await examinador.corregir(examinador.PeticionExaminador(alumno_id="pb", video_id="v01", respuesta="Se ejecuta línea a línea."))
     assert r["ok"] is False and r["nota"] is None and r["aprobado"] is False and r["criterios"] == []
+
+
+# ---------- Cuánto ve cada alumno y qué se salta ----------
+
+def _ev(tipo, fid, valor):
+    return {"tipo": tipo, "video_id": fid.split("-")[0], "fragmento_id": fid, "valor": valor}
+
+
+def test_el_analizador_distingue_quien_ve_y_quien_se_salta():
+    # Ve entera la primera sección; la segunda se la salta (adelantando) y luego falla su pregunta.
+    almacen.registrar_eventos("ve", [_ev("fragmento_visto", "v01-f1", 1.0), _ev("respuesta_fragmento", "v01-f1", 1)])
+    almacen.registrar_eventos("salta", [
+        _ev("fragmento_visto", "v01-f1", 0.2), _ev("salto_video", "v01-f1", 0.8), _ev("respuesta_fragmento", "v01-f1", 0),
+        _ev("fragmento_visto", "v01-f2", 0.1), _ev("salto_video", "v01-f2", 0.9), _ev("respuesta_fragmento", "v01-f2", 0),
+        _ev("salto_video", "v01-f1", 1), _ev("salto_video", "v01-f2", 1)])
+    ve, salta = analizador.construir_semana("ve"), analizador.construir_semana("salta")
+    assert (ve.secciones_terminadas, ve.visto_medio_pct, ve.saltos_video, ve.salta_y_falla) == (1, 100, 0, 0)
+    assert salta.visto_medio_pct == 15 and salta.saltos_video == 4 and salta.salta_y_falla == 2
+    _, motivos = analizador.alertas(salta, date.today())
+    assert any("Se salta 4 de 4 secciones" in m for m in motivos)
+    assert any("luego falla" in m for m in motivos)
+    assert analizador.alertas(ve, date.today())[1] == []
+
+
+def test_saltar_y_acertar_no_es_motivo_de_alerta():
+    """Quien se salta algo que ya sabe (y acierta la pregunta) no preocupa."""
+    almacen.registrar_eventos("sabe", [_ev("salto_video", "v01-f1", 1), _ev("respuesta_fragmento", "v01-f1", 1)])
+    semana = analizador.construir_semana("sabe")
+    assert semana.salta_y_falla == 0 and analizador.alertas(semana, date.today())[1] == []
+
+
+def test_el_analisis_de_contenido_recoge_las_secciones_que_se_saltan():
+    for i in range(3):
+        almacen.registrar_eventos(f"s{i}", [_ev("fragmento_visto", "v01-f2", 0.3), _ev("salto_video", "v01-f2", 0.7)])
+    datos = analizador.agregar_contenido()
+    fila = next(f for f in datos["fragmentos"] if f["fragmento_id"] == "v01-f2")
+    assert fila["saltos"] == 3 and fila["visto_medio_pct"] == 30
+
+
+def test_la_api_acepta_lo_que_se_ve_de_cada_seccion(api_con_sesion):
+    api = api_con_sesion
+    r = api.post("/api/ia/eventos", json={"eventos": [_ev("fragmento_visto", "v01-f1", 0.42)]})
+    assert r.status_code == 200
+    assert api.post("/api/ia/eventos", json={"eventos": [_ev("fragmento_visto", "v01-f1", 1.5)]}).status_code == 422
+
+
+def test_la_analitica_del_tutor_agrega_sin_identificar_a_nadie(api, monkeypatch):
+    almacen.registrar_eventos("x1", [_ev("fragmento_visto", "v01-f1", 0.5), _ev("salto_video", "v01-f1", 0.5),
+                                     _ev("respuesta_fragmento", "v01-f1", 0)])
+    almacen.registrar_eventos("x2", [_ev("fragmento_visto", "v01-f1", 1.0), _ev("respuesta_fragmento", "v01-f1", 1)])
+    monkeypatch.setenv("IA_TOKEN_TUTOR", "secreto-de-prueba")
+    assert api.get("/api/ia/tutor/analitica").status_code in (401, 403)       # sin token, cerrado
+    datos = api.get("/api/ia/tutor/analitica", headers=TUTOR).json()
+    v01 = next(v for v in datos["videos"] if v["id"] == "v01")
+    s1 = v01["secciones"][0]
+    assert (s1["visto_medio_pct"], s1["saltos"], s1["fallo_pct"], s1["respondieron"]) == (75, 1, 50, 2)
+    assert datos["kpis"]["activos_7d"] == 2 and datos["kpis"]["aciertos_pct"] == 50
+    assert datos["diario"][-1]["activos"] == 2 and len(datos["diario"]) == 14
+    assert "x1" not in json.dumps(datos) and "x2" not in json.dumps(datos)
+
+
+# ---------- Analizador: lectura de las gráficas del panel ----------
+
+def _grupo_con_datos():
+    """6 alumnos: la sección v01-f2 apenas se ve y v01 se falla mucho."""
+    for i in range(6):
+        almacen.registrar_eventos(f"x{i}", [
+            _ev("fragmento_visto", "v01-f1", 0.9), _ev("fragmento_visto", "v01-f2", 0.3),
+            _ev("salto_video", "v01-f2", 0.6), _ev("respuesta_fragmento", "v01-f1", 1 if i < 2 else 0)])
+
+
+def test_la_lectura_de_las_graficas_es_solo_para_tutores(api, monkeypatch):
+    monkeypatch.setenv("IA_TOKEN_TUTOR", "secreto-de-prueba")
+    assert api.get("/api/ia/tutor/analitica/lectura").status_code in (401, 403)
+
+
+def test_con_pocos_datos_la_lectura_sale_de_las_reglas_sin_llamar_a_la_ia(api, monkeypatch, capturar_mensajes):
+    monkeypatch.setenv("IA_TOKEN_TUTOR", "secreto-de-prueba")
+    r = api.get("/api/ia/tutor/analitica/lectura", headers=TUTOR).json()
+    assert r["origen"] == "reglas" and capturar_mensajes == []
+
+
+def test_la_ia_lee_las_graficas_del_grupo_sin_ids_y_se_guarda_en_cache(api, monkeypatch, capturar_mensajes):
+    _grupo_con_datos()
+    monkeypatch.setenv("IA_TOKEN_TUTOR", "secreto-de-prueba")
+    r = api.get("/api/ia/tutor/analitica/lectura", headers=TUTOR).json()
+    assert r["origen"] == "ia" and r["lecturas"] and r["acciones"]
+    assert len(capturar_mensajes) == 1
+    assert not any(f"x{i}" in capturar_mensajes[0] for i in range(6))          # ni un id de alumno
+    assert "v01-f2" in json.dumps(r["enviado_ia"])                             # la sección que menos se ve
+    api.get("/api/ia/tutor/analitica/lectura", headers=TUTOR)
+    assert len(capturar_mensajes) == 1                                         # la segunda, de la caché
+
+
+def test_la_lectura_no_admite_referencias_ni_porcentajes_inventados():
+    from app.ia import analitica
+    _grupo_con_datos()
+    datos = analitica.para_ia(analitica.calcular())
+    buena = analizador.SalidaPanel(lecturas=[{"grafica": "retencion", "texto": "Solo se ve el 30 % de v01-f2.",
+                                              "ref": "v01-f2"}], acciones=["Revisar la sección"], resumen="ok")
+    assert analizador._validar_panel(buena, datos) == []
+    ref_mala = buena.model_copy(update={"lecturas": [buena.lecturas[0].model_copy(update={"ref": "v09-f9"})]})
+    assert analizador._validar_panel(ref_mala, datos)
+    pct_malo = buena.model_copy(update={"lecturas": [buena.lecturas[0].model_copy(update={"texto": "Solo el 12 %."})]})
+    assert analizador._validar_panel(pct_malo, datos)
+
+
+async def test_si_la_ia_falla_la_lectura_sale_de_las_reglas(monkeypatch):
+    from app.ia import analitica
+    _grupo_con_datos()
+
+    async def falla(*_a, **_k):
+        raise cliente.ErrorIA("caída")
+    monkeypatch.setattr(cliente, "completar_json", falla)
+    r = await analizador.lectura_panel(analitica.para_ia(analitica.calcular()))
+    assert r["origen"] == "reglas" and r["lecturas"]
+    assert any("v01-f2" == lectura["ref"] for lectura in r["lecturas"])
+
+
+async def test_el_informe_devuelve_que_alias_es_cada_alumno_y_no_se_repiten_entre_lotes(capturar_mensajes):
+    """La IA escribe «A3» en sus textos; el panel del tutor lo cambia por el nombre. Con más de
+    un lote, los alias no pueden repetirse o «A1» sería ambiguo en el resumen del grupo."""
+    n = analizador.TAM_LOTE + 2
+    alumnos = [analizador.SemanaAlumno(alumno_id=f"uuid-{i}", ultima_actividad=date(2026, 11, 25)) for i in range(n)]
+    r = await analizador.informe(alumnos, date(2026, 11, 26))
+    assert r["alias"] == {f"A{i + 1}": f"uuid-{i}" for i in range(n)}
+    assert {f["alias"] for f in r["fichas"]} == set(r["alias"])
+    assert all(f"uuid-{i}" not in m for m in capturar_mensajes for i in range(n))   # a la IA, solo alias

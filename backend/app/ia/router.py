@@ -24,12 +24,12 @@ from pydantic import BaseModel, Field
 
 from ..auth import alumno_actual
 from ..perfil import leer_perfil
-from . import almacen, catalogo, config, formulario, privacidad
+from . import almacen, analitica, catalogo, config, formulario, privacidad
 from .agentes import analizador, examinador, profesor, selector
 from .prompts import cargar
 
 router = APIRouter(prefix="/api/ia", tags=["IA"])
-AGENTES_DE_TEXTO = ("selector", "profesor", "examinador", "analizador", "recortador", "analizador_grupo", "analizador_contenido")
+AGENTES_DE_TEXTO = ("selector", "profesor", "examinador", "analizador", "recortador", "analizador_grupo", "analizador_contenido", "analizador_panel")
 router_catalogo = APIRouter(prefix="/api/catalogo", tags=["Catálogo"])
 
 
@@ -77,13 +77,17 @@ def probar_filtro(t: TextoFiltro) -> dict:
 
 @router_catalogo.get("")
 def catalogo_publico() -> dict:
-    """Catálogo tal y como lo descarga la PWA: sin las soluciones de los mini retos (si
-    llegaran al móvil, el alumno podría copiarlas)."""
+    """Catálogo tal y como lo descarga la PWA: sin las soluciones de los mini retos ni las
+    respuestas del test previo (si llegaran al móvil, el alumno podría copiarlas). El test
+    previo se corrige en el servidor (/api/videos/{id}/test)."""
     datos = copy.deepcopy(catalogo.catalogo())
     for m in datos["modulos"]:
         for v in m["videos"]:
             if v.get("mini_reto"):
                 v["mini_reto"].pop("solucion_referencia", None)
+            for p in v.get("test_previo") or []:
+                p.pop("correcta", None)
+                p.pop("explicacion", None)
     return datos
 
 
@@ -176,10 +180,12 @@ def cupos(alumno: dict = Depends(alumno_actual)) -> dict:
 
 class Evento(BaseModel):
     """Lo que la PWA sabe y la IA necesita para el Analizador."""
-    tipo: Literal["respuesta_fragmento", "salto_video", "tarjeta", "video_completado", "test_previo"]
+    tipo: Literal["respuesta_fragmento", "fragmento_visto", "salto_video", "tarjeta", "video_completado", "test_previo"]
     video_id: str = Field(max_length=40)
     fragmento_id: str | None = Field(default=None, max_length=60)
-    valor: float = Field(default=1, ge=0, le=1)   # 1 = acierto / aprobado, 0 = fallo
+    # 1 = acierto / aprobado, 0 = fallo. En fragmento_visto, la parte de la sección que vio de verdad;
+    # en salto_video, la parte que se saltó (botón, barra, teclado…).
+    valor: float = Field(default=1, ge=0, le=1)
 
 
 class Eventos(BaseModel):
@@ -230,6 +236,29 @@ async def informe_semanal(hoy: date | None = None, regenerar: bool = False) -> d
         _informes.clear()
         _informes[dia] = await analizador.informe(alumnos, hoy)
     return _informes[dia]
+
+
+@router.get("/tutor/analitica", dependencies=[Depends(solo_tutor)])
+def ver_analitica(dias: int = 14, alumno_id: str | None = None) -> dict:
+    """Cifras y series para las gráficas del panel del tutor, del grupo o de un alumno.
+    Código, sin IA: instantáneo y gratis."""
+    return analitica.calcular(dias=max(7, min(dias, 60)), alumno_id=alumno_id)
+
+
+_lecturas: dict[tuple[date, int], dict] = {}   # una lectura al día por periodo: recargar no paga otra vez
+
+
+@router.get("/tutor/analitica/lectura", dependencies=[Depends(solo_tutor)])
+async def leer_graficas(dias: int = 14, regenerar: bool = False) -> dict:
+    """El Analizador interpreta las gráficas del grupo (nunca la ficha de un alumno).
+    Bajo demanda y en caché diaria; sin datos suficientes o si la IA falla, reglas de código."""
+    dias = max(7, min(dias, 60))
+    clave = (date.today(), dias)
+    if regenerar or clave not in _lecturas:
+        datos = analitica.para_ia(analitica.calcular(dias=dias))
+        _lecturas.clear()
+        _lecturas[clave] = await analizador.lectura_panel(datos)
+    return _lecturas[clave]
 
 
 @router.get("/tutor/alertas", dependencies=[Depends(solo_tutor)])

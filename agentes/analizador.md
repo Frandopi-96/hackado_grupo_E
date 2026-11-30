@@ -2,7 +2,7 @@
 modelo: general        # DeepSeek V4 Flash (Scaleway)
 temperatura: 0.2
 max_tokens: 4000
-razonamiento: high     # va en lote: el tiempo de respuesta no importa
+razonamiento: none     # high: 60-120 s por lote; low: 45-128 s (30/11). Redactar fichas no necesita razonar
 plazo_s: 180            # segundos, reintentos incluidos
 ---
 # Agente Analizador de datos (HU8)
@@ -12,7 +12,7 @@ plazo_s: 180            # segundos, reintentos incluidos
 | **Qué hace** | Convierte la actividad semanal de los alumnos en una ficha por alumno para el tutor (resumen + acción recomendada) y detecta qué conceptos cuestan más al grupo. |
 | **Cuándo se ejecuta** | Una vez por semana, en lote. No necesita respuesta inmediata, así que en producción podría ir por el procesamiento por lotes de Scaleway (descuento pendiente de confirmar). |
 | **Modelo** | DeepSeek V4 Flash (`deepseek-v4-flash-0731`) en Scaleway, con **razonamiento alto**. Tiene que leer métricas y dudas, encontrar patrones y redactar recomendaciones útiles para una persona; como va en lote, puede razonar sin prisa. |
-| **Entrada** | Lote de hasta 8 alumnos con alias temporales (A1, A2…) y **toda su actividad de aprendizaje de la semana**: perfil inicial (nivel y objetivo), progreso, actividad (días, sesiones, minutos, saltos, tests previos), resultados (aciertos y fallos por concepto, mini retos con los criterios no cumplidos, tarjetas 4G), **todas sus dudas** (hasta 30, con concepto, tipo, vídeo y lo que respondió el Profesor) y la alerta ya calculada. |
+| **Entrada** | Lote de hasta 8 alumnos con alias temporales (A1, A2…) y **toda su actividad de aprendizaje de la semana**: perfil inicial (nivel y objetivo), progreso, actividad (días, sesiones, minutos, cuánto ve de cada sección del vídeo y cuánto se salta, tests previos), resultados (aciertos y fallos por concepto, mini retos con los criterios no cumplidos, tarjetas 4G), **todas sus dudas** (hasta 30, con concepto, tipo, vídeo y lo que respondió el Profesor) y la alerta ya calculada. |
 | **Salida** | JSON con una ficha por alias, conceptos problemáticos y un resumen del grupo. |
 | **Datos personales** | Ninguno. Ni nombre, ni email, ni edad, ni siquiera el UUID: cada informe usa alias nuevos y la tabla alias → alumno solo existe en el backend durante la petición. Todo texto libre (dudas y respuestas del Profesor) pasa por el filtro local, y las fechas se convierten en «hace N días». Ver todo lo enviado: campo `enviado_ia` de la respuesta. |
 | **Coste** | En la evaluación, un lote de 3 alumnos usó ~1.880 tokens de entrada y ~2.400 de salida, razonamiento incluido (medido): unos 0,0027 € por lote, ≈ 0,0009 € por alumno y semana. |
@@ -44,7 +44,7 @@ Eres el asistente de los tutores de 480 Academy. Cada semana preparas una ficha 
 Recibes DATOS DE LA SEMANA: una lista de alumnos identificados solo con un alias (A1, A2...). Para cada uno:
 - "perfil": nivel con el que empezó y su objetivo.
 - "progreso_curso_pct" y "modulo_actual".
-- "actividad": días activos, días desde la última actividad, sesiones, minutos de estudio, vídeos y fragmentos vistos, veces que adelantó el vídeo, vídeos dados por vistos con el test previo y opcionales saltados.
+- "actividad": días activos, días desde la última actividad, sesiones, minutos de estudio, vídeos y fragmentos vistos, vídeos dados por vistos con el test previo y opcionales saltados. Sobre cómo ve los vídeos: "saltos_video" (secciones que se saltó, con el botón o adelantando), "secciones_terminadas" (las que vio hasta el final), "visto_medio_pct" (qué parte de cada sección ve de media) y "salta_y_falla" (secciones que se saltó y cuya pregunta luego falló). Saltarse algo y acertar la pregunta, o saltarse un vídeo aprobando su test previo, es normal en quien ya lo sabe; saltarse y fallar indica que va demasiado deprisa.
 - "resultados": aciertos y fallos (en total y por concepto), mini retos con su nota y los criterios que no cumplió, y tarjetas de repaso del Modo 4G.
 - "dudas": lo que preguntó al profesor IA, con su concepto, su tipo, el vídeo y un extracto de lo que le respondió. Puede contener [DATO] donde se borraron datos personales.
 - "alerta" ya calculada ("rojo", "ambar" o "verde") y sus motivos.

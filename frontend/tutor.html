@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/academy.css">
+  <link rel="stylesheet" href="/css/tutor.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/tutor.js"></script>
+  <title>Panel del tutor · 480 Academy</title>
+</head>
+<body>
+  <!-- Vista del tutor (HU8): analítica del curso (código, al momento) e informe del Analizador (IA). -->
+  <div x-data="panelTutor()" x-init="iniciar()" @mousemove.window="moverTip($event)">
+    <header class="hu2-site-header">
+      <div class="hu2-shell hu2-site-header__inner">
+        <span class="hu2-brand">480 <span>ACADEMY</span></span>
+        <span class="hu2-header-context">Panel del tutor</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="tut-hero">
+        <div class="hu2-shell">
+          <p class="hu2-kicker">Introducción a Python</p>
+          <h1 x-text="alumnoSel ? nombre(alumnoSel) : 'Tu grupo'"></h1>
+          <p class="tut-hero__lead" x-show="analitica && !alumnoSel" x-text="analitica ? `${analitica.kpis.alumnos} alumnos · ${analitica.kpis.activos_7d} activos esta semana` : ''"></p>
+          <p class="tut-hero__lead" x-show="alumnoSel">Estadísticas de un alumno · últimos 14 días</p>
+          <div class="tut-toolbar" x-show="token">
+            <nav class="tut-tabs" role="tablist" aria-label="Secciones del panel">
+              <button type="button" role="tab" :aria-selected="pestana === 'analitica'" @click="pestana = 'analitica'">Analítica</button>
+              <button type="button" role="tab" :aria-selected="pestana === 'informe'" @click="abrirInforme()">Informe IA</button>
+            </nav>
+            <label class="tut-picker" x-show="pestana === 'analitica'">
+              <span>Ver</span>
+              <select x-model="alumnoSel" @change="cargarAnalitica()" aria-label="Alumno">
+                <option value="">Todo el grupo</option>
+                <template x-for="a in alumnos" :key="a.id"><option :value="a.id" x-text="a.nombre"></option></template>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <div class="hu2-shell tut-content">
+        <form x-show="!token" class="academy-form-panel academy-form tut-login" @submit.prevent="entrar()">
+          <label class="academy-field" for="tut-token">Clave de tutor
+            <input id="tut-token" class="academy-input" type="password" x-model="clave" autocomplete="off">
+          </label>
+          <button class="hu2-button" type="submit" :disabled="!clave">Entrar</button>
+        </form>
+        <p x-cloak x-show="error" class="academy-inline-error" role="alert" x-text="error"></p>
+
+        <!-- ================= ANALÍTICA ================= -->
+        <template x-if="token && pestana === 'analitica'">
+          <div>
+            <div x-show="!analitica" class="hu2-state" role="status"><p class="hu2-loading">Calculando…</p></div>
+            <template x-if="analitica">
+              <div class="tut-grid">
+                <!-- Ficha del alumno elegido (reglas del código, sin IA) -->
+                <template x-if="analitica.ficha">
+                  <section class="tut-panel tut-panel--wide tut-ficha" :class="`tut-ficha--${analitica.ficha.alerta}`">
+                    <div class="tut-panel__head">
+                      <div><h2>Situación</h2><p x-text="`Módulo ${analitica.ficha.modulo_actual} · ${analitica.ficha.videos_completados} vídeos completados · ${analitica.ficha.dias_activos} días activo esta semana`"></p></div>
+                      <span class="tut-badge" x-text="nombreAlerta[analitica.ficha.alerta]"></span>
+                    </div>
+                    <ul x-show="analitica.ficha.motivos.length" class="tut-reasons"><template x-for="m in analitica.ficha.motivos" :key="m"><li x-text="m"></li></template></ul>
+                    <p x-show="!analitica.ficha.motivos.length" class="tut-ok">Va bien: ninguna señal de alerta esta semana.</p>
+                    <div class="tut-ficha__nums">
+                      <div><strong x-text="analitica.ficha.saltos_video"></strong><span>secciones saltadas</span></div>
+                      <div><strong x-text="analitica.ficha.salta_y_falla"></strong><span>se salta y luego falla</span></div>
+                      <div><strong x-text="analitica.ficha.tests_previos_aprobados"></strong><span>vídeos con test previo</span></div>
+                      <div><strong x-text="analitica.ficha.tarjetas_repasadas"></strong><span>tarjetas repasadas</span></div>
+                    </div>
+                    <template x-if="analitica.ficha.dudas.length">
+                      <div class="tut-dudas">
+                        <p class="tut-subhead">SUS DUDAS AL PROFESOR</p>
+                        <template x-for="(d, k) in analitica.ficha.dudas" :key="k">
+                          <p class="tut-quote"><span x-text="d.texto"></span> <span class="tut-meta" x-text="`· ${d.video}${d.concepto && d.concepto !== 'ninguno' ? ' · ' + d.concepto : ''}`"></span></p>
+                        </template>
+                      </div>
+                    </template>
+                  </section>
+                </template>
+
+                <!-- Cifras clave -->
+                <section class="tut-kpis" aria-label="Cifras clave">
+                  <div class="kpi" x-show="!alumnoSel"><span class="kpi__label">Alumnos activos</span><strong x-text="`${analitica.kpis.activos_7d}/${analitica.kpis.alumnos}`"></strong><span class="kpi__sub">últimos 7 días</span></div>
+                  <div class="kpi"><span class="kpi__label">Aciertos</span><strong x-text="pct(analitica.kpis.aciertos_pct)"></strong><span class="kpi__sub">preguntas de las secciones</span></div>
+                  <div class="kpi"><span class="kpi__label">Vídeo visto</span><strong x-text="pct(analitica.kpis.visto_medio_pct)"></strong><span class="kpi__sub">de cada sección, de media</span></div>
+                  <div class="kpi"><span class="kpi__label">Dudas al profesor</span><strong x-text="analitica.kpis.dudas_7d"></strong><span class="kpi__sub">últimos 7 días</span></div>
+                  <div class="kpi"><span class="kpi__label">Nota de los retos</span><strong x-text="analitica.kpis.nota_media_reto ?? '—'"></strong><span class="kpi__sub">media sobre 10</span></div>
+                  <div class="kpi" x-show="!alumnoSel"><span class="kpi__label">Gasto en IA</span><strong x-text="`${analitica.kpis.gasto_ia_eur_7d.toFixed(3)} €`"></strong><span class="kpi__sub">últimos 7 días</span></div>
+                </section>
+
+                <!-- El Analizador (IA) lee las gráficas: bajo demanda y en caché diaria -->
+                <section class="tut-panel tut-panel--wide tut-lectura" x-show="!alumnoSel" aria-live="polite">
+                  <div class="tut-panel__head">
+                    <h2>Qué dicen estas gráficas</h2>
+                    <p>El Analizador lee las cifras del grupo, nunca las de un alumno</p>
+                  </div>
+                  <template x-if="!lectura">
+                    <button type="button" class="hu2-button tut-lectura__boton" :disabled="cargandoLectura" @click="cargarLectura()"
+                            x-text="cargandoLectura ? 'Leyendo las gráficas…' : 'Interpretar con IA'"></button>
+                  </template>
+                  <template x-if="lectura">
+                    <div class="tut-lectura__cuerpo">
+                      <p class="tut-lectura__resumen"><span class="tut-origen" :class="`tut-origen--${lectura.origen}`" x-text="lectura.origen === 'ia' ? 'IA' : 'Reglas'"></span> <span x-text="lectura.resumen"></span></p>
+                      <ul class="tut-lectura__lista">
+                        <template x-for="(l, k) in lectura.lecturas" :key="k">
+                          <li><strong x-text="nombreGrafica[l.grafica]"></strong> <span x-text="l.texto"></span></li>
+                        </template>
+                      </ul>
+                      <template x-if="lectura.acciones.length">
+                        <div><h3 class="tut-lectura__sub">Qué hacer esta semana</h3>
+                          <ol class="tut-lectura__acciones"><template x-for="(a, k) in lectura.acciones" :key="k"><li x-text="a"></li></template></ol></div>
+                      </template>
+                      <div class="tut-lectura__pie">
+                        <button type="button" class="hu2-text-action" :disabled="cargandoLectura" @click="cargarLectura(true)">Regenerar</button>
+                        <details x-show="lectura.enviado_ia"><summary>Ver lo enviado a la IA</summary><pre class="tut-enviado" x-text="JSON.stringify(lectura.enviado_ia, null, 2)"></pre></details>
+                      </div>
+                    </div>
+                  </template>
+                </section>
+
+                <!-- Alertas del grupo -->
+                <section class="tut-panel tut-panel--wide" x-show="!alumnoSel">
+                  <div class="tut-panel__head"><h2>Estado del grupo</h2><p>Alertas calculadas con las reglas del código</p></div>
+                  <div class="stack" role="img" :aria-label="`${analitica.alertas.rojo} en rojo, ${analitica.alertas.ambar} en ámbar, ${analitica.alertas.verde} en verde`">
+                    <template x-for="c in ['rojo', 'ambar', 'verde']" :key="c">
+                      <div class="stack__seg" :class="`stack__seg--${c}`" x-show="analitica.alertas[c]" :style="`flex-grow: ${analitica.alertas[c]}`"
+                           @mouseenter="tip(`${nombreAlerta[c]}: ${analitica.alertas[c]} alumnos`)" @mouseleave="tipOff()"></div>
+                    </template>
+                  </div>
+                  <ul class="legend">
+                    <template x-for="c in ['rojo', 'ambar', 'verde']" :key="c">
+                      <li><i :class="`dot dot--${c}`"></i><span x-text="nombreAlerta[c]"></span><strong x-text="analitica.alertas[c]"></strong></li>
+                    </template>
+                  </ul>
+                  <div x-show="alertas.length" class="tut-alerts">
+                    <p class="tut-subhead" x-text="`${alertas.length} ${alertas.length === 1 ? 'aviso pendiente' : 'avisos pendientes'} del profesor IA`"></p>
+                    <template x-for="a in alertas" :key="a.id">
+                      <article class="tut-alert">
+                        <div>
+                          <p class="tut-alert__title" x-text="`${nombre(a.alumno_id)}: ${a.motivo}`"></p>
+                          <p x-show="a.duda" class="tut-quote" x-text="a.duda"></p>
+                          <p class="tut-meta" x-text="fecha(a.momento)"></p>
+                        </div>
+                        <div class="tut-alert__btns">
+                          <button type="button" class="hu2-button hu2-button--secondary" @click="alumnoSel = a.alumno_id; cargarAnalitica()">Ver alumno</button>
+                          <button type="button" class="hu2-button hu2-button--secondary" @click="atender(a)">Atendida</button>
+                        </div>
+                      </article>
+                    </template>
+                  </div>
+                </section>
+
+                <!-- Actividad diaria -->
+                <section class="tut-panel tut-panel--wide">
+                  <div class="tut-panel__head"><h2 x-text="alumnoSel ? 'Días que ha estudiado' : 'Alumnos activos por día'"></h2><p x-text="`Últimos ${analitica.diario.length} días`"></p></div>
+                  <div class="bars" role="img" :aria-label="`Actividad por día; hoy ${analitica.diario[analitica.diario.length - 1].activos}`">
+                    <div class="bars__axis"><span x-text="maxActivos"></span><span>0</span></div>
+                    <div class="bars__plot">
+                      <template x-for="(d, k) in analitica.diario" :key="d.dia">
+                        <div class="bars__col" @mouseenter="tip(`<strong>${fechaCorta(d.dia)}</strong><br>${alumnoSel ? (d.activos ? 'Estudió' : 'No estudió') : d.activos + ' alumnos activos'}<br>${d.dudas} dudas al profesor`)" @mouseleave="tipOff()">
+                          <span class="bars__bar" :class="k === analitica.diario.length - 1 && 'bars__bar--hoy'" :style="`height: ${d.activos / maxActivos * 100}%`"></span>
+                          <span class="bars__x" x-text="k % 2 === analitica.diario.length % 2 || k === analitica.diario.length - 1 ? diaSemana(d.dia) : ''"></span>
+                        </div>
+                      </template>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Retención por sección -->
+                <section class="tut-panel tut-panel--wide">
+                  <div class="tut-panel__head">
+                    <div><h2>Retención por sección</h2><p>Qué parte de cada sección del vídeo se ve de verdad, y cuántas veces se salta</p></div>
+                    <select class="academy-input tut-select" x-model="videoId" aria-label="Vídeo">
+                      <template x-for="v in analitica.videos" :key="v.id"><option :value="v.id" x-text="`${v.titulo}${v.respondieron || v.saltos ? '' : ' (sin datos)'}`"></option></template>
+                    </select>
+                  </div>
+                  <template x-if="video">
+                    <div class="ret">
+                      <template x-for="(s, k) in video.secciones" :key="s.id">
+                        <div class="ret__row" @mouseenter="tip(`<strong>${s.titulo}</strong><br>Se ve el ${pct(s.visto_medio_pct)} · ${s.vieron} reproducciones<br>${s.saltos} saltos · ${s.dudas} dudas<br>Fallo en la pregunta: ${pct(s.fallo_pct)} de ${s.respondieron}`)" @mouseleave="tipOff()">
+                          <span class="ret__label"><b x-text="k + 1"></b><span x-text="s.titulo"></span></span>
+                          <span class="ret__track"><span class="ret__fill" :style="`width: ${s.visto_medio_pct ?? 0}%`"></span></span>
+                          <span class="ret__val" x-text="pct(s.visto_medio_pct)"></span>
+                          <span class="ret__skip" x-text="s.saltos ? `${s.saltos} saltos` : ''"></span>
+                        </div>
+                      </template>
+                      <p class="tut-note" x-show="peorSeccion" x-text="peorSeccion"></p>
+                    </div>
+                  </template>
+                </section>
+
+                <!-- Fallo por vídeo -->
+                <section class="tut-panel">
+                  <div class="tut-panel__head"><h2>Dónde se falla más</h2><p>Porcentaje de fallo en las preguntas de cada vídeo</p></div>
+                  <p x-show="!videosConFallo.length" class="tut-empty">Aún no hay respuestas.</p>
+                  <div class="hbars">
+                    <template x-for="v in videosConFallo" :key="v.id">
+                      <div class="hbars__row" @mouseenter="tip(`<strong>${v.titulo}</strong><br>Fallo ${v.fallo_pct} % de ${v.respondieron} respuestas<br>${v.dudas} dudas · nota reto ${v.nota_media_reto ?? '—'}`)" @mouseleave="tipOff()" @click="videoId = v.id">
+                        <span class="hbars__label" x-text="v.titulo"></span>
+                        <span class="hbars__track"><span class="hbars__fill" :class="v.fallo_pct >= 50 && 'hbars__fill--alto'" :style="`width: ${v.fallo_pct}%`"></span></span>
+                        <span class="hbars__val" x-text="`${v.fallo_pct} %`"></span>
+                      </div>
+                    </template>
+                  </div>
+                </section>
+
+                <!-- Conceptos con dudas -->
+                <section class="tut-panel">
+                  <div class="tut-panel__head"><h2>Qué preguntan al profesor</h2><p>Conceptos de las dudas de los últimos 14 días</p></div>
+                  <p x-show="!analitica.conceptos_dudas.length" class="tut-empty">Aún no hay dudas.</p>
+                  <div class="hbars">
+                    <template x-for="c in analitica.conceptos_dudas" :key="c.concepto">
+                      <div class="hbars__row" @mouseenter="tip(`${c.dudas} dudas sobre ${c.concepto}`)" @mouseleave="tipOff()">
+                        <span class="hbars__label hbars__label--code" x-text="c.concepto"></span>
+                        <span class="hbars__track"><span class="hbars__fill" :style="`width: ${c.dudas / maxDudas * 100}%`"></span></span>
+                        <span class="hbars__val" x-text="c.dudas"></span>
+                      </div>
+                    </template>
+                  </div>
+                </section>
+
+                <!-- Tabla (vista accesible con todos los datos) -->
+                <section class="tut-panel tut-panel--wide">
+                  <details>
+                    <summary><h2>Todos los datos por vídeo</h2></summary>
+                    <div class="tbl-wrap">
+                      <table class="tbl">
+                        <thead><tr><th>Vídeo</th><th>Visto</th><th>Saltos</th><th>Fallo</th><th>Dudas</th><th>Reto</th><th>Test previo</th></tr></thead>
+                        <tbody>
+                          <template x-for="v in analitica.videos" :key="v.id">
+                            <tr><td x-text="v.titulo"></td><td x-text="pct(v.visto_medio_pct)"></td><td x-text="v.saltos"></td><td x-text="pct(v.fallo_pct)"></td><td x-text="v.dudas"></td><td x-text="v.nota_media_reto ?? '—'"></td><td x-text="v.tests_previos_aprobados"></td></tr>
+                          </template>
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                </section>
+              </div>
+            </template>
+          </div>
+        </template>
+
+        <!-- ================= INFORME DEL ANALIZADOR (IA) ================= -->
+        <template x-if="token && pestana === 'informe'">
+          <div>
+            <div x-show="cargandoInforme" class="hu2-state" role="status"><p class="hu2-loading">El Analizador está preparando el informe…</p></div>
+            <template x-if="informe && !cargandoInforme">
+              <div>
+                <section class="tut-summary">
+                  <p class="tut-subhead">RESUMEN DEL GRUPO · ANALIZADOR IA</p>
+                  <p class="tut-summary__text" x-text="conNombres(informe.resumen_grupo)"></p>
+                  <h2 class="tut-h3">Prioridades para esta semana</h2>
+                  <ol class="tut-list"><template x-for="p in informe.prioridades" :key="p"><li x-text="conNombres(p)"></li></template></ol>
+                  <p class="tut-privacy">La IA solo ha visto alias y datos de estudio: nunca nombres, emails ni identificadores. Los nombres los pone este panel, que solo ve el tutor.</p>
+                </section>
+
+                <section class="hu2-section">
+                  <div class="hu2-section__heading"><h2>Fichas por alumno</h2><span class="hu2-section__rule" aria-hidden="true"></span></div>
+                  <div class="tut-cards">
+                    <template x-for="f in fichasOrdenadas" :key="f.alumno_id">
+                      <article class="tut-card" :class="`tut-card--${f.alerta}`">
+                        <div class="tut-card__top">
+                          <h3 x-text="nombre(f.alumno_id)"></h3>
+                          <span class="tut-badge" x-text="nombreAlerta[f.alerta]"></span>
+                        </div>
+                        <p class="tut-metrics" x-text="`Módulo ${f.metricas.modulo_actual} · ${f.metricas.videos_completados} vídeos · ${f.metricas.aciertos}/${f.metricas.aciertos + f.metricas.fallos} aciertos · ${f.metricas.dias_activos} días activo`"></p>
+                        <div class="tut-watch">
+                          <div class="tut-watch__bar"><span :style="`width: ${f.metricas.visto_medio_pct ?? 0}%`"></span></div>
+                          <p x-text="f.metricas.visto_medio_pct === null || f.metricas.visto_medio_pct === undefined ? 'Aún no ha visto ninguna sección en el reproductor' : `Ve el ${f.metricas.visto_medio_pct} % de cada sección · se ha saltado ${f.metricas.saltos_video} · ${f.metricas.tests_previos_aprobados} vídeos con test previo`"></p>
+                          <p x-show="f.metricas.salta_y_falla" class="tut-watch__warn" x-text="`Se salta y luego falla: ${f.metricas.salta_y_falla} secciones`"></p>
+                        </div>
+                        <ul x-show="f.motivos.length" class="tut-reasons"><template x-for="m in f.motivos" :key="m"><li x-text="m"></li></template></ul>
+                        <p class="vid-text" x-text="conNombres(f.resumen)"></p>
+                        <p x-show="f.dificultades" class="tut-meta"><strong>Dificultades:</strong> <span x-text="conNombres(f.dificultades)"></span></p>
+                        <p class="tut-action"><strong>Qué hacer:</strong> <span x-text="conNombres(f.accion_tutor)"></span></p>
+                        <button type="button" class="hu2-text-action tut-ver" @click="verAlumno(f.alumno_id)">Ver sus estadísticas →</button>
+                      </article>
+                    </template>
+                  </div>
+                </section>
+
+                <section class="hu2-section">
+                  <div class="hu2-section__heading"><h2>Contenido que cuesta</h2><span class="hu2-section__rule" aria-hidden="true"></span></div>
+                  <p class="vid-text" x-text="informe.contenido.resumen"></p>
+                  <template x-for="fr in informe.contenido.fragmentos" :key="fr.fragmento_id">
+                    <article class="tut-card tut-card--contenido">
+                      <h3 x-text="fragmento(fr.fragmento_id)"></h3>
+                      <p class="tut-metrics" x-text="cifras(fr.fragmento_id)"></p>
+                      <p class="vid-text" x-text="fr.diagnostico"></p>
+                      <p class="tut-action"><strong>Qué revisar:</strong> <span x-text="fr.accion_creador"></span></p>
+                      <template x-for="q in fr.faq" :key="q.pregunta">
+                        <p class="tut-meta"><strong>FAQ (borrador):</strong> <span x-text="`${q.pregunta} → ${q.respuesta}`"></span></p>
+                      </template>
+                    </article>
+                  </template>
+                </section>
+
+                <div class="hu2-footer-actions">
+                  <button type="button" class="hu2-button" @click="cargarInforme(true)">Regenerar informe</button>
+                  <button type="button" class="hu2-text-action" @click="salir()">Salir</button>
+                </div>
+                <p class="tut-meta tut-cost" x-text="`Coste de este informe: ${(informe.metricas?.coste_eur || 0).toFixed(4)} € · ${informe.metricas?.llamadas || 0} llamadas a la IA${informe.metricas?.simulado ? ' (simulado)' : ''}`"></p>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+    </main>
+
+    <div x-cloak x-show="tipHtml" class="tip" :style="`left: ${tipX}px; top: ${tipY}px`" x-html="tipHtml" role="tooltip"></div>
+  </div>
+</body>
+</html>
