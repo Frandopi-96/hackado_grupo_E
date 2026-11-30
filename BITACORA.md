@@ -67,6 +67,7 @@
 
 - **Paco:** Subió la documentación y las imágenes al repositorio, creó con `gh` las 11 issues del backlog (con persona asignada, prioridad y estimación) y envió el enlace del repositorio a 480. Montó el esqueleto con Docker Compose (PR #12) y la HU1: registro, login y formulario inicial (PR #14). Las dos están fusionadas en `main`.
 - **Gabriel:** Empezó la capa de IA en la rama `feature/agentes-ia`: los agentes, sus instrucciones en `agentes/*.md`, el filtro de datos personales, los cupos y los tests. Sacó las transcripciones de los 12 vídeos de YouTube.
+- **David:** Creó la primera versión de `AGENTS.md`, con las instrucciones de trabajo para los agentes: contexto del proyecto, stack, separación de responsabilidades, pruebas, seguridad y flujo de colaboración.
 
 ### Problemas y ajustes
 
@@ -131,6 +132,12 @@
     - Revisó los PR #16 a #20 de Paco (ya fusionados) y recomendó aprobarlos todos, con dos mejoras para después: en la HU4, al suspender se ve qué preguntas se acertaron, así que cualquier test se aprueba en 4 intentos como mucho; y en el túnel, fijar la versión de la imagen de cloudflared.
     - HU6 (backend de la montaña): `GET /api/cursos/{curso_id}/progreso` y `POST /api/personaje/equipar`. El progreso no se guarda: se calcula a partir de `video_completado`, las recompensas de `datos/catalogo.json` y los módulos opcionales del itinerario, sin IA ni datos personales. Solo se guarda qué objetos tiene equipados cada alumno, y se borra con la cuenta.
     - 31 tests nuevos: 212 tests pasan en Docker. Pasó el contrato de los endpoints a David para conectar la pantalla de la montaña.
+
+- **David:**
+    - Implementó la HU2: catálogo de cursos, inscripción e itinerario personalizado, con sus contratos de API, persistencia y pruebas de backend y frontend.
+    - Unificó el diseño visual del registro, login, formulario, cursos e itinerario y actualizó `docs/DESIGN.md`.
+    - Desarrolló el prototipo frontend de la montaña y el montañista (HU6), con cuatro paradas, estados de los módulos, recompensas y objetos equipables.
+    - Preparó escenarios de demostración y pruebas de la montaña. La conexión con el backend real se realizó posteriormente.
 
 ### Problemas y ajustes
 
@@ -201,3 +208,17 @@
 
 - Actualizar `uv.lock` con `cd backend && uv sync` y pasar `scripts/verificar.py`, en un equipo con `uv`.
 - Emitir el certificado automáticamente al aprobar el test final. Ahora el alumno lo pide desde «Mis certificados».
+
+---
+
+## Lunes 30/11/2026 (Trabajo asíncrono · Pruebas y revisión)
+
+### Quién hizo qué
+
+- **David, con apoyo de Codex:**
+    - Revisó la web desplegada y contrastó su funcionamiento y navegación con el SPEC y la documentación del proyecto.
+    - Probó con una cuenta ficticia el registro, login, formulario, dos perfiles distintos, itinerarios, los 12 tests previos, profesor IA, tarjetas de repaso, progreso y recompensas.
+    - Comprobó la persistencia al recargar, el bloqueo del profesor durante los exámenes y el filtrado de datos personales ficticios antes de enviarlos a la IA.
+    - Revisó la interfaz en móvil, tablet y escritorio y clasificó las incidencias por prioridad.
+    - Añadió nueve casos de regresión en una corrección local del progreso. La verificación local dio 283 pruebas de backend aprobadas y una omitida, además de 57 pruebas de frontend aprobadas.
+    - Verificó la corrección en navegador a 375, 768 y 1440 píxeles, utilizando una pila Docker aislada con IA simulada.
