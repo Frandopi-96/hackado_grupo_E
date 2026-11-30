@@ -75,6 +75,21 @@ def _con_titulos(curso, sesiones: list[dict]) -> ItinerarioOut:
     )
 
 
+def _progreso_real(alumno: dict, conn: psycopg.Connection, curso_id: str) -> int:
+    """% del curso a partir de la montaña (HU6): cada módulo completado y el test final cuentan
+    lo mismo. inscripcion.progreso no lo actualizaba nadie y la barra se quedaba en 0 (30/11)."""
+    from . import progreso
+    from .ia import catalogo
+    try:
+        estado = progreso.calcular_para(alumno, conn, catalogo.curso(curso_id))
+    except Exception:
+        logger.warning("No se pudo calcular el progreso de %s", curso_id, exc_info=True)
+        return 0
+    pasos = len(estado["modulos"]) + 1
+    hechos = sum(m["estado"] == "completado" for m in estado["modulos"]) + bool(estado["test_final"]["aprobado"])
+    return round(100 * hechos / pasos)
+
+
 @router.get("", response_model=CursosOut)
 def listar_cursos(
     alumno: dict = Depends(alumno_actual),
@@ -83,7 +98,7 @@ def listar_cursos(
     filas = conn.execute(
         "SELECT curso_id, progreso FROM inscripcion WHERE alumno_id = %s", (alumno["id"],)
     ).fetchall()
-    inscritos = {fila["curso_id"]: fila["progreso"] for fila in filas}
+    inscritos = {fila["curso_id"]: _progreso_real(alumno, conn, fila["curso_id"]) for fila in filas}
     return CursosOut(
         inscritos=[CursoInscrito(**curso.model_dump(), progreso=inscritos[curso.id])
                    for curso in cursos_catalogo() if curso.id in inscritos],

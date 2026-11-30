@@ -216,3 +216,21 @@ def test_borrar_la_cuenta_borra_retos_y_test_final(client):
         for tabla in ("reto_modulo", "test_final"):
             n = conn.execute(f"SELECT count(*) AS n FROM {tabla} WHERE alumno_id = %s", (client.alumno_id,)).fetchone()["n"]
             assert n == 0, tabla
+
+
+def _progreso_en_mis_cursos(c) -> int:
+    datos = c.get("/api/cursos").json()
+    return next(x["progreso"] for x in datos["inscritos"] if x["id"] == CURSO)
+
+
+def test_la_barra_de_mis_cursos_sigue_el_progreso_real(client):
+    """Antes leía inscripcion.progreso, que nadie actualizaba: siempre 0 %."""
+    assert client.post("/api/perfil", json={"nivel": "algo", "intereses": ["web"], "objetivo": "curiosidad",
+                                            "disponibilidad_min": 15, "por_empresa": False}).status_code == 200
+    assert client.post(f"/api/cursos/{CURSO}/inscripciones").status_code in (200, 201)
+    assert _progreso_en_mis_cursos(client) == 0
+    _ver(client.alumno_id, _videos(1))
+    _reto(client, 1, _solucion(1))
+    assert _progreso_en_mis_cursos(client) == 20          # 1 de 5 pasos: 4 módulos y el test final
+    _completar_modulos(client)
+    assert _progreso_en_mis_cursos(client) == 80

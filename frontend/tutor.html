@@ -255,6 +255,7 @@
               <div>
                 <section class="tut-summary">
                   <p class="tut-subhead">RESUMEN DEL GRUPO · ANALIZADOR IA</p>
+                  <p x-show="informe.degradado" class="tut-aviso" role="status">La IA no ha podido redactar algunas fichas: tienen sus cifras y alertas, pero no el texto. <button type="button" class="hu2-text-action" @click="cargarInforme(true)" :disabled="cargandoInforme">Reintentar</button></p>
                   <p class="tut-summary__text" x-text="conNombres(informe.resumen_grupo)"></p>
                   <h2 class="tut-h3">Prioridades para esta semana</h2>
                   <ol class="tut-list"><template x-for="p in informe.prioridades" :key="p"><li x-text="conNombres(p)"></li></template></ol>
@@ -279,7 +280,7 @@
                         <ul x-show="f.motivos.length" class="tut-reasons"><template x-for="m in f.motivos" :key="m"><li x-text="m"></li></template></ul>
                         <p class="vid-text" x-text="conNombres(f.resumen)"></p>
                         <p x-show="f.dificultades" class="tut-meta"><strong>Dificultades:</strong> <span x-text="conNombres(f.dificultades)"></span></p>
-                        <p class="tut-action"><strong>Qué hacer:</strong> <span x-text="conNombres(f.accion_tutor)"></span></p>
+                        <p class="tut-action" x-show="f.accion_tutor"><strong>Qué hacer:</strong> <span x-text="conNombres(f.accion_tutor)"></span></p>
                         <button type="button" class="hu2-text-action tut-ver" @click="verAlumno(f.alumno_id)">Ver sus estadísticas →</button>
                       </article>
                     </template>

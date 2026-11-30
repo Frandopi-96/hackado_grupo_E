@@ -14,7 +14,7 @@
   <script src="/js/test-final.js"></script>
 </head>
 <body>
-  <div x-data="pantallaTestFinal()" x-init="iniciar()">
+  <div x-data="pantallaTestFinal()" x-init="iniciar()" @pagehide.window="alSalir()">
     <header class="hu2-site-header">
       <div class="hu2-shell hu2-site-header__inner">
         <a href="/montana.html" class="hu2-back"><span class="hu2-back__arrow" aria-hidden="true">←</span> Mi montaña</a>
@@ -77,7 +77,8 @@
           </ol>
           <p x-show="!resultado.aprobado" class="vid-small">Repasa los vídeos de las preguntas en rojo. Al repetirlo te tocarán otras preguntas.</p>
           <div class="vid-actions">
-            <a x-show="resultado.aprobado" href="/montana.html" class="hu2-button">Ver mi montaña en la cima</a>
+            <a x-show="resultado.aprobado" href="/certificados.html" class="hu2-button">Obtener mi certificado</a>
+            <a x-show="resultado.aprobado" href="/montana.html" class="hu2-button hu2-button--secondary">Ver mi montaña en la cima</a>
             <button type="button" x-show="!resultado.aprobado" class="hu2-button" @click="iniciar()">Repetir el test</button>
             <a x-show="!resultado.aprobado" href="/montana.html" class="hu2-button hu2-button--secondary">Volver a la montaña</a>
           </div>

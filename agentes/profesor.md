@@ -2,8 +2,8 @@
 modelo: general        # DeepSeek V4 Flash (Scaleway)
 temperatura: 0.3
 max_tokens: 450
-razonamiento: none     # tiene que responder en menos de 10 s
-plazo_s: 8              # segundos, reintentos incluidos
+razonamiento: none     # rápido: el alumno está estudiando
+plazo_s: 45             # segundos, reintentos incluidos. Era 8: el 30/11 Scaleway iba lento y caía al plan B. nginx espera 60 s
 ---
 # Agente Profesor particular (HU5)
 

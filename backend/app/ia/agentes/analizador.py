@@ -298,6 +298,7 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
     resumenes: list[str] = []
     enviado_ia: list[dict] = []  # transparencia para el tutor: exactamente lo que vio la IA
     alias_de: dict[str, str] = {}  # alias -> alumno_id, solo para el panel del tutor (nunca va a la IA)
+    degradado = False  # algún lote sin texto de la IA: el router no lo guarda en caché
 
     for inicio in range(0, len(alumnos), TAM_LOTE):
         lote = alumnos[inicio:inicio + TAM_LOTE]
@@ -329,6 +330,7 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
         except cliente.ErrorIA as e:
             log.warning("analizador: la IA ha fallado, se usa el plan B: %s", e)
             textos = {}  # sin IA, las fichas siguen teniendo métricas y alertas
+            degradado = True
 
         for alias, a in alias_a_alumno.items():
             nivel, motivos = calculadas[alias]
@@ -364,6 +366,7 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
         "contenido": contenido,
         "enviado_ia": enviado_ia,
         "alias": alias_de,
+        "degradado": degradado,
         "metricas": cliente.metricas(todas),
     }
 

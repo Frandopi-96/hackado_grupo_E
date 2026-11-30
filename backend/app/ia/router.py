@@ -233,8 +233,11 @@ async def informe_semanal(hoy: date | None = None, regenerar: bool = False) -> d
     dia = hoy or date.today()
     if regenerar or dia not in _informes:
         alumnos = [analizador.construir_semana(a, hoy) for a in almacen.alumnos_conocidos()]
+        informe = await analizador.informe(alumnos, hoy)
+        if informe.get("degradado"):
+            return informe  # incompleto (la IA falló en algún lote): no se guarda, el siguiente lo reintenta
         _informes.clear()
-        _informes[dia] = await analizador.informe(alumnos, hoy)
+        _informes[dia] = informe
     return _informes[dia]
 
 

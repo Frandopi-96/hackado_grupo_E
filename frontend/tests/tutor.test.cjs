@@ -58,3 +58,9 @@ test('en el informe, los alias que escribe la IA (A1, A2…) se cambian por el n
     assert.match(html, new RegExp(`conNombres\\(${campo.replace('.', '\\.')}\\)`), campo);
   }
 });
+
+test('el informe avisa si está incompleto y no enseña «Qué hacer:» vacío', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'tutor.html'), 'utf8');
+  assert.match(html, /x-show="informe\.degradado"/);
+  assert.match(html, /<p class="tut-action" x-show="f\.accion_tutor">/);
+});

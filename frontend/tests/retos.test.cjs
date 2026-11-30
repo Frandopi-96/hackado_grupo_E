@@ -92,3 +92,76 @@ test('con todos los módulos hechos, el siguiente paso es el test final', () => 
   assert.equal(p.textoSiguiente, 'Hacer el test final');
   assert.equal(p.urlSiguiente, '/test-final.html');
 });
+
+test('salir de la página con el reto abierto lo cierra en el servidor (el Profesor vuelve a responder)', () => {
+  const balizas = [];
+  const contexto = cargar(['js/video.js'], { navigator: { sendBeacon: (url) => { balizas.push(url); return true; } } });
+  const p = contexto.pantallaVideo();
+  p.fase = 'reto';
+  p.correccion = null;
+  p.alSalir();
+  assert.deepEqual(balizas, ['/api/ia/evaluacion/cerrar']);
+  balizas.length = 0;
+  p.fase = 'inicio';
+  p.alSalir();
+  assert.deepEqual(balizas, []);
+});
+
+test('la lección no dice que el reto basta para completar el módulo', () => {
+  const html = fs.readFileSync(path.join(frontend, 'video.html'), 'utf8');
+  assert.doesNotMatch(html, /el módulo se completa al aprobarlo\./);
+});
+
+// ---------- El Profesor solo se bloquea durante una evaluación de verdad ----------
+
+test('al abrir una lección se cierra cualquier evaluación que se quedara abierta', async () => {
+  const llamadas = [];
+  const contexto = cargar(['js/video.js'], {
+    document: { title: '' }, localStorage: { getItem: () => null, setItem: () => {} },
+    api: async (ruta, o = {}) => {
+      llamadas.push([ruta, o.metodo || 'GET']);
+      if (ruta === '/catalogo') return { ok: true, status: 200, datos: { curso: { id: 'python-intro' }, modulos: [] } };
+      return { ok: true, status: 200, datos: { id: 'v03', titulo: 'V3' } };
+    },
+  });
+  const p = contexto.pantallaVideo();
+  await p.cargar();
+  assert.deepEqual(plano(llamadas[0]), ['/ia/evaluacion/cerrar', 'POST']);
+});
+
+test('salir con el test previo a medias lo cierra en el servidor', () => {
+  const balizas = [];
+  const contexto = cargar(['js/video.js'], { navigator: { sendBeacon: (url) => { balizas.push(url); return true; } } });
+  const p = contexto.pantallaVideo();
+  p.fase = 'test';
+  p.alSalir();
+  assert.deepEqual(balizas, ['/api/ia/evaluacion/cerrar']);
+});
+
+test('salir del test final sin entregarlo lo cierra; después de entregarlo, no hace falta', () => {
+  const balizas = [];
+  const contexto = cargar(['js/test-final.js'], { navigator: { sendBeacon: (url) => { balizas.push(url); return true; } } });
+  const t = contexto.pantallaTestFinal();
+  t.preguntas = [{ enunciado: '¿?', opciones: ['a'] }];
+  t.alSalir();
+  assert.deepEqual(balizas, ['/api/ia/evaluacion/cerrar']);
+  balizas.length = 0;
+  t.resultado = { aprobado: false };
+  t.alSalir();
+  assert.deepEqual(balizas, []);
+});
+
+test('el Profesor solo se ofrece dentro de la lección, no en la portada del vídeo', () => {
+  const html = fs.readFileSync(path.join(frontend, 'video.html'), 'utf8');
+  const fab = html.match(/<button type="button" x-show="([^"]*)" class="vid-fab"/);
+  assert.ok(fab, 'falta el botón del Profesor');
+  assert.doesNotMatch(fab[1], /inicio/);
+  assert.match(fab[1], /fase === 'leccion'/);
+  assert.match(fs.readFileSync(path.join(frontend, 'test-final.html'), 'utf8'), /@pagehide\.window="alSalir\(\)"/);
+});
+
+test('al aprobar el test final se ofrece obtener el certificado', () => {
+  const html = fs.readFileSync(path.join(frontend, 'test-final.html'), 'utf8');
+  assert.match(html, /<a x-show="resultado\.aprobado" href="\/certificados\.html" class="hu2-button">Obtener mi certificado<\/a>/);
+  assert.match(fs.readFileSync(path.join(frontend, 'certificados.html'), 'utf8'), /Cuando apruebes el test final del curso/);
+});

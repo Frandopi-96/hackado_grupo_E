@@ -575,3 +575,46 @@ async def test_el_informe_devuelve_que_alias_es_cada_alumno_y_no_se_repiten_entr
     assert r["alias"] == {f"A{i + 1}": f"uuid-{i}" for i in range(n)}
     assert {f["alias"] for f in r["fichas"]} == set(r["alias"])
     assert all(f"uuid-{i}" not in m for m in capturar_mensajes for i in range(n))   # a la IA, solo alias
+
+
+
+async def test_un_informe_con_un_lote_fallido_se_marca_degradado_y_no_se_guarda_en_cache(api, monkeypatch, capturar_mensajes):
+    """Si la IA falla en un lote, las fichas salen sin texto: no puede quedarse así todo el día."""
+    almacen.registrar_eventos("x1", [_ev("respuesta_fragmento", "v01-f1", 0)])
+    original = cliente.completar_json
+
+    async def falla_el_lote(ficha, *a, **k):
+        if ficha.nombre == "analizador":
+            raise cliente.ErrorIA("caída")
+        return await original(ficha, *a, **k)
+    monkeypatch.setattr(cliente, "completar_json", falla_el_lote)
+    monkeypatch.setenv("IA_TOKEN_TUTOR", "secreto-de-prueba")
+    r = api.get("/api/ia/tutor/informe", headers=TUTOR).json()
+    assert r["degradado"] is True and r["fichas"][0]["accion_tutor"] == ""
+    monkeypatch.setattr(cliente, "completar_json", original)
+    r = api.get("/api/ia/tutor/informe", headers=TUTOR).json()      # no venía de la caché: se repite
+    assert r["degradado"] is False and r["fichas"][0]["accion_tutor"]
+
+
+async def test_la_lentitud_no_abre_el_cortacircuitos(monkeypatch):
+    """Scaleway lento no es Scaleway caído: los timeouts no cuentan para cortar (30/11)."""
+    monkeypatch.setenv("IA_MODO", "scaleway")
+    monkeypatch.setenv("SCW_SECRET_KEY", "clave-falsa-de-test")
+
+    class Lento:
+        is_closed = False
+
+        async def post(self, *_a, **_k):
+            raise httpx.ReadTimeout("tarda (test)")
+    monkeypatch.setattr(cliente, "_cliente_http", lambda: Lento())
+    dormir = asyncio.sleep
+    monkeypatch.setattr(cliente.asyncio, "sleep", lambda *_a: dormir(0))
+    cliente.reiniciar_cortacircuitos()
+    try:
+        ficha = prompts.cargar("profesor")
+        for _ in range(cliente.FALLOS_PARA_CORTAR + 2):
+            with pytest.raises(cliente.ErrorIA) as e:
+                await cliente.completar(ficha, [{"role": "user", "content": "hola"}])
+            assert "varias veces" not in str(e.value)
+    finally:
+        cliente.reiniciar_cortacircuitos()
