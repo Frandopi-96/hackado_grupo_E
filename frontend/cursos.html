@@ -59,7 +59,10 @@
                       <div class="hu2-progress__fill" :style="`width: ${curso.progreso}%`"></div>
                     </div>
                   </div>
-                  <a href="/itinerario.html" class="hu2-button">Ver itinerario</a>
+                  <div class="hu2-course__actions">
+                    <a href="/montana.html" class="hu2-button">Ir a mi montaña</a>
+                    <a href="/itinerario.html" class="hu2-button hu2-button--secondary">Ver itinerario</a>
+                  </div>
                 </div>
               </article>
             </template>
@@ -121,6 +124,7 @@
           if (!lista.ok) this.errorInscripcion = lista.error;
           else this.cursos = lista.datos;
           this.inscribiendo = false;
+          if (lista.ok) location.href = '/itinerario.html?nuevo=1';
         },
         async salir() {
           if (this.cerrandoSesion) return;

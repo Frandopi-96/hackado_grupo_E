@@ -119,6 +119,18 @@ async def test_analizador_no_envia_datos_personales_ni_id(capturar):
     _sin_fugas(capturar)
 
 
+async def test_la_lectura_del_panel_no_envia_ids_de_alumnos(capturar):
+    from app.ia import almacen, analitica
+    for i in range(6):
+        almacen.registrar_eventos(f"{CANARIO_ID}-{i}", [
+            {"tipo": "fragmento_visto", "video_id": "v01", "fragmento_id": "v01-f1", "valor": 0.5},
+            {"tipo": "respuesta_fragmento", "video_id": "v01", "fragmento_id": "v01-f1", "valor": 0}])
+    r = await analizador.lectura_panel(analitica.para_ia(analitica.calcular()))
+    assert r["origen"] == "ia" and capturar
+    _sin_fugas(capturar)
+    assert CANARIO_ID not in json.dumps(r, ensure_ascii=False)
+
+
 async def test_selector_no_recibe_nada_del_alumno_salvo_el_formulario(capturar):
     await selector.generar(selector.PeticionItinerario(respuestas={
         "nivel": "otro_lenguaje", "intereses": ["datos"], "objetivo": "empleo",

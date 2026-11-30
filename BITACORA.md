@@ -140,3 +140,18 @@
 - **La montaña solo avanza con el test previo:** hasta que esté la HU3, nada marca un vídeo como visto.
 - **Id del curso distinto:** la HU2 y la pantalla de la montaña usan `python`, y el catálogo usa `python-intro`. Hay que unificarlo antes de fusionar.
 - **La pantalla de la montaña usa datos de demo:** falta conectarla con los endpoints de la HU6.
+
+## Lunes 30/11/2026 (Día de la demo)
+
+### Quién hizo qué
+
+- **Gabriel:**
+    - **Reto obligatorio por módulo y test final (HU9 y HU10 nueva).** `backend/app/evaluacion.py`: un reto por módulo, obligatorio para completarlo (también en los opcionales), y un test final de 12 preguntas corregido con código que lleva a la cima. 14 tests nuevos (`tests/test_retos_y_test_final.py`) escritos antes del código; los tests de la HU6 de Ricardo se han adaptado para aprobar el reto y el test final.
+    - **Selector: recomendado u opcional por módulo según el perfil.** Antes, con la IA real, todo salía recomendado para todos. Plazo del Selector de 8 a 9,5 s (Scaleway iba lento y caía al plan B); el test del harness impide pasar de 10 s, como pide el SPEC.
+    - **Analizador:** lee las gráficas del panel del tutor (`agentes/analizador_panel.md`, con validación de cada porcentaje y plan B por reglas); los alias A1, A2… se cambian por el nombre del alumno en el panel (la IA nunca lo ve); razonamiento de `high` a `none`.
+    - Montaña: siguiente paso único (vídeo, reto o test final), arco de avance de la parada, aviso de racha visible y confeti al subir. Unida con el PR #25 de Ricardo sin tocar sus tests.
+    - `scripts/arrancar_demo.sh`: arranca la demo con la IA real y el túnel HTTPS.
+
+### Problemas y ajustes
+
+- **Los tests en Docker escribían en la base de datos de la demo** (alumnos de prueba en el panel del tutor). Ahora se pasan en una pila aparte (`docker compose -p app`).

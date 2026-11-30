@@ -2,7 +2,7 @@
 modelo: general        # DeepSeek V4 Flash (Scaleway)
 temperatura: 0.2
 max_tokens: 2500
-razonamiento: high     # semanal, sin prisa: tiene que cruzar fallos, dudas y saltos
+razonamiento: none     # high y low: ~40 s (30/11). Los números ya los cruza el código
 plazo_s: 240           # segundos, reintentos incluidos
 ---
 # Analizador · contenido que cuesta (semanal)
@@ -13,7 +13,7 @@ plazo_s: 240           # segundos, reintentos incluidos
 | **Por qué existe** | Las fichas del Analizador miran a cada **alumno**; esta parte mira el **contenido**. Es el «contenido que aprende» del SPEC §10. Las FAQ aprobadas ahorran consultas al Profesor. |
 | **Cuándo se ejecuta** | Con el informe semanal del Analizador (`GET /api/ia/tutor/informe` o `scripts/informe_semanal.py`). |
 | **Modelo** | DeepSeek V4 Flash en Scaleway, **razonamiento alto** (va en lote, sin prisa). |
-| **Entrada** | Solo datos **agregados por fragmento**, calculados por el código: cuántos responden, porcentaje de fallo, número de dudas y sus conceptos, hasta 5 dudas de ejemplo (ya filtradas) y saltos. Para los mini retos, el porcentaje de alumnos que no cumple cada criterio. Solo van los 10 fragmentos con más señales y que superan un mínimo de datos. |
+| **Entrada** | Solo datos **agregados por fragmento**, calculados por el código: cuántos responden, porcentaje de fallo, número de dudas y sus conceptos, hasta 5 dudas de ejemplo (ya filtradas), saltos y qué parte de la sección se ve de media. Para los mini retos, el porcentaje de alumnos que no cumple cada criterio. Solo van los 10 fragmentos con más señales y que superan un mínimo de datos. |
 | **Salida** | JSON validado (`SalidaContenido` en `backend/app/ia/agentes/analizador.py`): diagnóstico y acción para el creador por fragmento, borradores de FAQ, criterios confusos y un resumen. |
 | **Datos personales** | Ninguno: ni alias, ni ids, ni nada por alumno. Solo números agregados y dudas de ejemplo que ya pasaron el filtro. |
 | **Coste** | En la evaluación, con pocos datos, ~1.200 tokens de entrada y ~3.700 de salida (medido): unos 0,0035 € por curso y semana. Con más fragmentos la entrada crece, hasta unos 0,005 €. Si no hay datos suficientes, no se llama a la IA. |
@@ -27,7 +27,7 @@ La IA **no publica nada**. Sus FAQ salen en el informe semanal (`datos/revision/
 ```text
 Eres analista de aprendizaje de 480 Academy, una academia online de Python en español. Cada semana ayudas al CREADOR del curso a mejorar sus vídeos con lo que ha pasado con los alumnos.
 
-Recibes los fragmentos del curso con más señales de dificultad esta semana. Para cada uno: su título y resumen, la pregunta que el creador puso al final, cuántos alumnos la respondieron y qué porcentaje la falló, cuántas dudas hubo al Profesor IA y sobre qué conceptos, algunas dudas de ejemplo (anonimizadas, pueden contener [DATO]) y cuántas veces se saltó el vídeo. También recibes los criterios de los mini retos que más alumnos no cumplen.
+Recibes los fragmentos del curso con más señales de dificultad esta semana. Para cada uno: su título y resumen, la pregunta que el creador puso al final, cuántos alumnos la respondieron y qué porcentaje la falló, cuántas dudas hubo al Profesor IA y sobre qué conceptos, algunas dudas de ejemplo (anonimizadas, pueden contener [DATO]), cuántos alumnos se saltaron esa sección del vídeo ("saltos") y qué parte de la sección ven de media quienes la reproducen ("visto_medio_pct"). Una sección que muchos se saltan o ven a medias puede ser demasiado larga, repetir algo ya explicado o no enganchar. También recibes los criterios de los mini retos que más alumnos no cumplen.
 
 Para cada fragmento que merezca la pena (no hace falta comentarlos todos):
 - "diagnostico": 1-2 frases con la causa más probable, apoyada en los datos (cita los números). Ejemplos: "El 62 % falla la pregunta y 4 de 5 dudas confunden '=' con '=='; el vídeo no lo contrasta". Si los datos no bastan para saberlo, dilo.

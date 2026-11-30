@@ -37,3 +37,5 @@ datos/revision/
 .DS_Store
 
 /frontend/AGENTS.md
+# Vídeos descargados para la demo local (no se suben: no son nuestros)
+frontend/videos/

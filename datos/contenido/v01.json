@@ -121,5 +121,130 @@
       "Incluye un ejemplo en el que una variable cambia de tipo"
     ],
     "solucion_referencia": "Interpretado: un intérprete ejecuta el código directamente, sin crear antes un ejecutable. Tipado dinámico: no declaras el tipo, lo marca el valor. Ejemplo: x = 5 (entero) y luego x = 'hola' (texto)."
+  },
+  "diapositivas": {
+    "v01-f1": [
+      {
+        "tipo": "idea",
+        "titulo": "De dónde viene Python",
+        "texto": "Guido van Rossum creó Python a finales de los 80. El nombre no viene de la serpiente, sino del grupo cómico Monty Python.",
+        "puntos": [
+          "Nació para resolver un problema real de trabajo",
+          "Hoy es uno de los lenguajes más usados del mundo"
+        ]
+      }
+    ],
+    "v01-f2": [
+      {
+        "tipo": "tabla",
+        "titulo": "Cómo es Python (I)",
+        "columnas": [
+          "Característica",
+          "Qué significa"
+        ],
+        "filas": [
+          [
+            "Muy alto nivel",
+            "Se parece al lenguaje humano, no al de la máquina"
+          ],
+          [
+            "Tipado dinámico",
+            "No dices el tipo: lo deduce del valor"
+          ],
+          [
+            "Tipado fuerte",
+            "No mezcla tipos sin que se lo pidas"
+          ],
+          [
+            "Orientado a objetos",
+            "Todo en Python es un objeto"
+          ]
+        ]
+      },
+      {
+        "tipo": "variables",
+        "titulo": "Tipado dinámico: el valor manda",
+        "variables": [
+          {
+            "nombre": "edad",
+            "valor": "30",
+            "tipo": "int"
+          },
+          {
+            "nombre": "nombre",
+            "valor": "'Ana'",
+            "tipo": "str"
+          }
+        ]
+      }
+    ],
+    "v01-f3": [
+      {
+        "tipo": "tabla",
+        "titulo": "Cómo es Python (II)",
+        "columnas": [
+          "Característica",
+          "Qué significa"
+        ],
+        "filas": [
+          [
+            "Open source",
+            "Gratis y con el código abierto"
+          ],
+          [
+            "Interpretado",
+            "Se ejecuta línea a línea, sin compilar antes"
+          ],
+          [
+            "Multiplataforma",
+            "El mismo programa va en Windows, Mac y Linux"
+          ],
+          [
+            "Librería estándar amplia",
+            "Trae muchas herramientas ya hechas"
+          ]
+        ]
+      },
+      {
+        "tipo": "idea",
+        "titulo": "¿Por qué se enseña tanto?",
+        "texto": "Porque se lee casi como el inglés y con pocas líneas se hacen muchas cosas: perfecto para empezar a programar."
+      }
+    ],
+    "v01-f4": [
+      {
+        "tipo": "idea",
+        "titulo": "Instalar Python",
+        "texto": "Se descarga de python.org y se instala con el asistente.",
+        "puntos": [
+          "Marca «Add Python to PATH» en Windows",
+          "Así podrás usar Python desde cualquier carpeta"
+        ]
+      }
+    ],
+    "v01-f5": [
+      {
+        "tipo": "tabla",
+        "titulo": "Dónde escribir Python",
+        "columnas": [
+          "Herramienta",
+          "Para qué"
+        ],
+        "filas": [
+          [
+            "IDLE",
+            "Viene con Python; consola y editor básicos"
+          ],
+          [
+            "Sublime Text",
+            "Editor ligero; el que usa el curso"
+          ],
+          [
+            "Otros IDE",
+            "Eclipse, Notepad++…"
+          ]
+        ]
+      }
+    ]
   }
 }

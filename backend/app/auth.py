@@ -111,6 +111,12 @@ def login(datos: LoginIn, response: Response, conn: psycopg.Connection = Depends
     return fila
 
 
+@router.get("/yo", response_model=AlumnoOut)
+def yo(alumno: dict = Depends(alumno_actual)):
+    """El alumno con sesión iniciada (para saludarle en su perfil)."""
+    return alumno
+
+
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout(
     response: Response,

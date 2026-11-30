@@ -1,0 +1,26 @@
+/* Repaso con tarjetas (HU7). Tokens de academy.css. */
+.rp-main { max-width: 560px; padding-block: 24px 40px; }
+.rp-offline { margin: 0 0 16px; padding: 12px 14px; border-left: 4px solid var(--coral); background: var(--white); line-height: 22px; }
+.card__kicker { margin: 0 0 8px; color: var(--muted-light); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.rp-top { margin-bottom: 16px; }
+.rp-bar { height: 8px; border-radius: 4px; background: #e8e8e8; overflow: hidden; }
+.rp-bar span { display: block; height: 100%; background: var(--green); transition: width .3s ease; }
+.rp-card { position: relative; display: block; width: 100%; height: min(58vh, 380px); padding: 0; border: 0; background: transparent; perspective: 1000px; text-align: left; }
+.rp-card__front, .rp-card__back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 28px 24px; border-radius: 16px; backface-visibility: hidden; transition: transform .5s ease; }
+.rp-card__front { border: 2px solid var(--ink); background: var(--white); box-shadow: 0 10px 30px rgb(31 34 34 / .1); }
+.rp-card__back { background: var(--ink); color: var(--white); transform: rotateY(180deg); }
+.rp-card--on .rp-card__front { transform: rotateY(-180deg); }
+.rp-card--on .rp-card__back { transform: rotateY(0); }
+.rp-concept { align-self: flex-start; padding: 4px 12px; border-radius: 9999px; background: var(--cyan); font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.rp-q { font-size: clamp(22px, 6vw, 28px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.rp-hint { margin-top: auto; color: var(--muted-light); font-size: 13px; font-weight: 700; }
+.rp-a { color: var(--green); font-size: clamp(22px, 6vw, 28px); font-weight: 700; line-height: 1.25; }
+.rp-exp { color: var(--muted-dark); line-height: 24px; }
+.rp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.rp-main > section > .hu2-button { margin-top: 16px; }
+.rp-fin { padding: 32px 24px; border: 1px solid var(--line); border-top: 4px solid var(--green); background: var(--white); text-align: center; }
+.rp-fin h1 { margin: 0 0 8px; font-size: 36px; letter-spacing: -.04em; }
+.rp-xp { display: inline-block; margin: 16px 0 0; padding: 10px 18px; border: 2px solid var(--ink); border-radius: 12px; background: var(--cyan); font-size: 26px; font-weight: 700; }
+.vid-text { margin: 0; color: var(--muted-light); font-size: 16px; line-height: 25px; }
+.vid-small { margin: 8px 0 0; color: var(--muted-light); font-size: 14px; line-height: 21px; }
+@media (prefers-reduced-motion: reduce) { .rp-card__front, .rp-card__back, .rp-bar span { transition: none; } }

@@ -218,6 +218,8 @@ Los datos del personaje se guardan en la entidad "Recompensas y personaje" de Po
 - Un módulo está `completado` cuando el alumno ha superado todos sus fragmentos (o los ha saltado aprobando el test de la HU4).
 - El primer módulo no completado es el `actual`. Los demás, `bloqueado`.
 - Si el itinerario personalizado (HU2) marca un módulo como "opcional" y el alumno lo salta, cuenta como `completado` pero **no** desbloquea su objeto. Así el objeto premia haberlo hecho.
+- **Reto obligatorio (30/11):** además, un módulo solo está `completado` con su mini reto aprobado (nota ≥ 5), también si es opcional. El reto del módulo es el del último vídeo del módulo que tiene reto (`backend/app/evaluacion.py`). La respuesta de `/progreso` lleva en cada módulo `reto_video_id` y `reto_aprobado`.
+- **Test final (30/11):** con los 4 módulos completados, el montañista espera en la última parada; la cima y la insignia llegan al aprobar el test final (HU10). La respuesta lleva `test_final: {desbloqueado, aprobado}`.
 
 ## 8. Accesibilidad
 
