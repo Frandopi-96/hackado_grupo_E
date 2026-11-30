@@ -2,7 +2,7 @@
 modelo: general        # DeepSeek V4 Flash (Scaleway)
 temperatura: 0.2
 max_tokens: 700
-razonamiento: low      # leer tres gráficas agregadas: no necesita razonar mucho
+razonamiento: none     # con low gastaba 2.700 tokens pensando y el JSON salía cortado (30/11)
 plazo_s: 60            # segundos, reintentos incluidos
 ---
 # Analizador · lectura de las gráficas del panel

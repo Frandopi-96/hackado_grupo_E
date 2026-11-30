@@ -163,7 +163,9 @@
       get siguientePaso() {
         const tf = this.progreso?.test_final;
         if (tf?.desbloqueado) return tf.aprobado ? null : { id: 'test-final', titulo: 'Test final', tipo: 'test' };
-        const video = this.videosActual.find(v => !v.completado);
+        // Los vídeos opcionales de su itinerario no son el siguiente paso: en un módulo
+        // opcional, el botón lleva directo al reto.
+        const video = this.videosActual.find(v => !v.completado && v.tipo !== 'opcional');
         if (video) return { ...video, tipo: 'video' };
         const m = this.actual;
         if (m?.reto_video_id && m.reto_aprobado === false) {

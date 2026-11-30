@@ -28,7 +28,7 @@
           <div class="pf-stats" x-show="actividad">
             <div><strong x-text="actividad?.racha"></strong><span>días de racha</span></div>
             <div><strong x-text="actividad?.xp"></strong><span>XP</span></div>
-            <div><strong x-text="(actividad?.semana || []).filter(d => d.activo).length"></strong><span>días esta semana</span></div>
+            <div><strong x-text="(actividad?.semana || []).filter(d => d.activo).length"></strong><span x-text="(actividad?.semana || []).filter(d => d.activo).length === 1 ? 'día esta semana' : 'días esta semana'"></span></div>
           </div>
         </div>
       </section>
