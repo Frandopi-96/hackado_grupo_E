@@ -110,5 +110,120 @@
       "Las condiciones cubren los cuatro tramos sin solaparse"
     ],
     "solucion_referencia": "nota = int(input('Nota: '))\nif nota < 5:\n    print('Suspenso')\nelif nota < 7:\n    print('Aprobado')\nelif nota < 9:\n    print('Notable')\nelse:\n    print('Sobresaliente')"
+  },
+  "diapositivas": {
+    "v05-f1": [
+      {
+        "tipo": "flujo",
+        "titulo": "if y else: dos caminos",
+        "condicion": "edad >= 18",
+        "si": "print('Puedes pasar')",
+        "no": "print('No puedes pasar')"
+      }
+    ],
+    "v05-f2": [
+      {
+        "tipo": "codigo",
+        "titulo": "El else es «y si no»",
+        "codigo": "edad = int(input('Edad: '))\nif edad >= 18:\n    print('Puedes pasar')\nelse:\n    print('No puedes pasar')",
+        "notas": [
+          {
+            "linea": 4,
+            "texto": "else no lleva condición y termina en dos puntos"
+          },
+          {
+            "linea": 5,
+            "texto": "Se ejecuta solo si el if fue falso"
+          }
+        ]
+      },
+      {
+        "tipo": "idea",
+        "titulo": "Cada else va con un if",
+        "texto": "Un else siempre pertenece al if que tiene encima, al mismo nivel de sangría. Un else suelto da error."
+      }
+    ],
+    "v05-f3": [
+      {
+        "tipo": "codigo",
+        "titulo": "Dos if separados: el fallo",
+        "codigo": "if edad < 0:\n    print('Edad incorrecta')\nif edad < 18:\n    print('Eres menor')\nelse:\n    print('Eres mayor')",
+        "notas": [
+          {
+            "linea": 3,
+            "texto": "Este if empieza otra decisión independiente"
+          },
+          {
+            "linea": 5,
+            "texto": "Este else solo va con el if de la línea 3"
+          }
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "titulo": "¿Qué imprime con cada edad?",
+        "columnas": [
+          "edad",
+          "Se imprime"
+        ],
+        "filas": [
+          [
+            "-5",
+            "Edad incorrecta y Eres menor"
+          ],
+          [
+            "15",
+            "Eres menor"
+          ],
+          [
+            "30",
+            "Eres mayor"
+          ]
+        ]
+      }
+    ],
+    "v05-f4": [
+      {
+        "tipo": "codigo",
+        "titulo": "elif encadena condiciones",
+        "codigo": "if nota < 5:\n    print('Suspenso')\nelif nota < 7:\n    print('Aprobado')\nelif nota < 9:\n    print('Notable')\nelse:\n    print('Sobresaliente')",
+        "notas": [
+          {
+            "linea": 3,
+            "texto": "Solo se comprueba si todo lo anterior fue falso"
+          },
+          {
+            "linea": 7,
+            "texto": "else: si no se cumplió ninguna"
+          }
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "titulo": "Un solo camino por nota",
+        "columnas": [
+          "nota",
+          "Resultado"
+        ],
+        "filas": [
+          [
+            "4",
+            "Suspenso"
+          ],
+          [
+            "6",
+            "Aprobado"
+          ],
+          [
+            "8",
+            "Notable"
+          ],
+          [
+            "9.5",
+            "Sobresaliente"
+          ]
+        ]
+      }
+    ]
   }
 }

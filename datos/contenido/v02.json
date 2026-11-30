@@ -110,5 +110,105 @@
       "No termina las instrucciones con punto y coma"
     ],
     "solucion_referencia": "# Muestra mis favoritos\nprint('Ciudad: Valencia')\nprint('Comida: paella')"
+  },
+  "diapositivas": {
+    "v02-f1": [
+      {
+        "tipo": "codigo",
+        "titulo": "Tu primera instrucción",
+        "codigo": ">>> print('Hola, mundo')\nHola, mundo",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": ">>> es el prompt: Python espera una instrucción"
+          },
+          {
+            "linea": 2,
+            "texto": "La respuesta sale justo debajo"
+          }
+        ]
+      },
+      {
+        "tipo": "idea",
+        "titulo": "Sin punto y coma",
+        "texto": "En Python cada instrucción va en su línea y no termina en punto y coma, como pasa en Java o C."
+      }
+    ],
+    "v02-f2": [
+      {
+        "tipo": "codigo",
+        "titulo": "Comentarios y líneas largas",
+        "codigo": "# Calcula el precio final\nprecio = 100\ntotal = precio + \\\n        precio * 0.21\nprint(total)",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": "Con # Python ignora el resto de la línea"
+          },
+          {
+            "linea": 3,
+            "texto": "La barra \\ continúa la instrucción en la línea siguiente"
+          }
+        ]
+      }
+    ],
+    "v02-f3": [
+      {
+        "tipo": "codigo",
+        "titulo": "La sangría agrupa líneas",
+        "codigo": "for numero in [1, 2, 3]:\n    print(numero)\n    print('dentro')\nprint('fuera')",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": "Los dos puntos abren un bloque"
+          },
+          {
+            "linea": 2,
+            "texto": "Sangradas: forman parte del bloque"
+          },
+          {
+            "linea": 4,
+            "texto": "Sin sangría: ya está fuera"
+          }
+        ]
+      },
+      {
+        "tipo": "idea",
+        "titulo": "La sangría no es decoración",
+        "texto": "En otros lenguajes los bloques van entre llaves. En Python los marca la sangría: si la quitas, cambia lo que hace el programa."
+      }
+    ],
+    "v02-f4": [
+      {
+        "tipo": "tabla",
+        "titulo": "IDLE o un editor",
+        "columnas": [
+          "",
+          "IDLE",
+          "Sublime Text"
+        ],
+        "filas": [
+          [
+            "Viene con Python",
+            "Sí",
+            "No, se instala"
+          ],
+          [
+            "Colores en el código",
+            "Básicos",
+            "Sí"
+          ],
+          [
+            "Cierra paréntesis solo",
+            "No",
+            "Sí"
+          ],
+          [
+            "Ideal para",
+            "Probar una línea",
+            "Programas largos"
+          ]
+        ]
+      }
+    ]
   }
 }

@@ -132,5 +132,172 @@
       "Usa un if con la condición >= 18"
     ],
     "solucion_referencia": "edad = int(input('¿Cuántos años tienes? '))\nif edad >= 18:\n    print('Puedes votar')"
+  },
+  "diapositivas": {
+    "v04-f1": [
+      {
+        "tipo": "idea",
+        "titulo": "El flujo de ejecución",
+        "texto": "Python ejecuta las instrucciones de arriba abajo, una detrás de otra. Las estructuras de control, como el if, cambian ese orden.",
+        "puntos": [
+          "Sin if: se ejecuta todo",
+          "Con if: un bloque se ejecuta o se salta"
+        ]
+      },
+      {
+        "tipo": "flujo",
+        "titulo": "El if decide el camino",
+        "condicion": "nota >= 5",
+        "si": "print('Aprobado')",
+        "no": ""
+      }
+    ],
+    "v04-f2": [
+      {
+        "tipo": "codigo",
+        "titulo": "Cómo se escribe un if",
+        "codigo": "if nota >= 5:\n    print('Aprobado')",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": "if + condición + dos puntos"
+          },
+          {
+            "linea": 2,
+            "texto": "Sangrado con 4 espacios: está dentro del if"
+          }
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "titulo": "Operadores de comparación",
+        "columnas": [
+          "Operador",
+          "Significa",
+          "Ejemplo",
+          "Da"
+        ],
+        "filas": [
+          [
+            ">",
+            "mayor que",
+            "7 > 5",
+            "True"
+          ],
+          [
+            "<",
+            "menor que",
+            "7 < 5",
+            "False"
+          ],
+          [
+            "==",
+            "igual a",
+            "5 == 5",
+            "True"
+          ],
+          [
+            "!=",
+            "distinto de",
+            "5 != 3",
+            "True"
+          ],
+          [
+            ">=",
+            "mayor o igual",
+            "5 >= 5",
+            "True"
+          ],
+          [
+            "<=",
+            "menor o igual",
+            "4 <= 3",
+            "False"
+          ]
+        ]
+      }
+    ],
+    "v04-f3": [
+      {
+        "tipo": "codigo",
+        "titulo": "La sangría marca el bloque",
+        "codigo": "nota = 4\nif nota < 5:\n    print('Suspenso')\nprint('Fin del programa')",
+        "notas": [
+          {
+            "linea": 3,
+            "texto": "Sangrada: solo se ejecuta si nota < 5"
+          },
+          {
+            "linea": 4,
+            "texto": "Sin sangría: se ejecuta siempre"
+          }
+        ]
+      }
+    ],
+    "v04-f4": [
+      {
+        "tipo": "idea",
+        "titulo": "input() espera al usuario",
+        "texto": "input() detiene el programa hasta que el usuario escribe algo y pulsa Intro. Lo que escribe se guarda en una variable.",
+        "puntos": [
+          "El texto entre paréntesis es el mensaje que ve el usuario"
+        ]
+      },
+      {
+        "tipo": "codigo",
+        "titulo": "Pedir la nota",
+        "codigo": "nota = input('Introduce la nota: ')\nprint('Has escrito', nota)",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": "El programa se para aquí hasta que el usuario escriba"
+          }
+        ]
+      }
+    ],
+    "v04-f5": [
+      {
+        "tipo": "variables",
+        "titulo": "Texto no es lo mismo que número",
+        "variables": [
+          {
+            "nombre": "texto",
+            "valor": "'7'",
+            "tipo": "str"
+          },
+          {
+            "nombre": "numero",
+            "valor": "7",
+            "tipo": "int"
+          }
+        ]
+      },
+      {
+        "tipo": "codigo",
+        "titulo": "Convertir con int()",
+        "codigo": "nota = int(input('Nota: '))\nif nota >= 5:\n    print('Aprobado')",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": "int() convierte el texto '7' en el número 7"
+          },
+          {
+            "linea": 2,
+            "texto": "Ahora sí se puede comparar con 5"
+          }
+        ]
+      }
+    ],
+    "v04-f6": [
+      {
+        "tipo": "idea",
+        "titulo": "El ámbito de una variable",
+        "texto": "El ámbito es la parte del programa desde la que se puede usar una variable. Lo verás a fondo cuando llegues a las funciones.",
+        "puntos": [
+          "Una variable existe desde que le das un valor",
+          "Fuera de su ámbito, Python no la conoce"
+        ]
+      }
+    ]
   }
 }

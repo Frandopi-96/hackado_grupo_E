@@ -121,5 +121,115 @@
       "Usa la variable del bucle para mostrar cada día"
     ],
     "solucion_referencia": "dias = ['lunes', 'martes', 'miércoles']\nfor dia in dias:\n    print('Hoy es', dia)"
+  },
+  "diapositivas": {
+    "v06-f1": [
+      {
+        "tipo": "idea",
+        "titulo": "Repetir sin copiar y pegar",
+        "texto": "Un bucle repite una o varias líneas de código. Copiar y pegar funciona con dos repeticiones, pero no con cien.",
+        "puntos": [
+          "Menos código",
+          "Si cambias algo, lo cambias en un solo sitio"
+        ]
+      }
+    ],
+    "v06-f2": [
+      {
+        "tipo": "tabla",
+        "titulo": "Dos tipos de bucle",
+        "columnas": [
+          "Tipo",
+          "Cuántas vueltas",
+          "En Python"
+        ],
+        "filas": [
+          [
+            "Determinado",
+            "Se sabe antes de empezar",
+            "for"
+          ],
+          [
+            "Indeterminado",
+            "Depende de lo que pase",
+            "while"
+          ]
+        ]
+      }
+    ],
+    "v06-f3": [
+      {
+        "tipo": "codigo",
+        "titulo": "La sintaxis del for",
+        "codigo": "for i in [1, 2, 3]:\n    print('Hola')",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": "for + variable + in + lo que recorre + dos puntos"
+          },
+          {
+            "linea": 2,
+            "texto": "Cuerpo sangrado: es lo que se repite"
+          }
+        ]
+      }
+    ],
+    "v06-f4": [
+      {
+        "tipo": "lista",
+        "titulo": "4 elementos, 4 vueltas",
+        "nombre": "estaciones",
+        "valores": [
+          "'primavera'",
+          "'verano'",
+          "'otoño'",
+          "'invierno'"
+        ]
+      },
+      {
+        "tipo": "idea",
+        "titulo": "Lo que cuenta es cuántos hay",
+        "texto": "El for da tantas vueltas como elementos tenga lo que recorre. Da igual qué valores sean: [5, 50, 500] también son 3 vueltas."
+      }
+    ],
+    "v06-f5": [
+      {
+        "tipo": "codigo",
+        "titulo": "La variable toma cada valor",
+        "codigo": "for estacion in ['primavera', 'verano', 'otoño']:\n    print(estacion)",
+        "notas": [
+          {
+            "linea": 1,
+            "texto": "En cada vuelta, estacion vale el siguiente elemento"
+          }
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "titulo": "Vuelta a vuelta",
+        "columnas": [
+          "Vuelta",
+          "estacion vale",
+          "Se imprime"
+        ],
+        "filas": [
+          [
+            "1",
+            "'primavera'",
+            "primavera"
+          ],
+          [
+            "2",
+            "'verano'",
+            "verano"
+          ],
+          [
+            "3",
+            "'otoño'",
+            "otoño"
+          ]
+        ]
+      }
+    ]
   }
 }

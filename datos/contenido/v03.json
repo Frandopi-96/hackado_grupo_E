@@ -121,5 +121,206 @@
       "Usa == para comparar las edades"
     ],
     "solucion_referencia": "mi_edad = 20\nedad_amigo = 22\nprint(mi_edad + edad_amigo)\nprint(edad_amigo - mi_edad)\nprint(mi_edad == edad_amigo)"
+  },
+  "diapositivas": {
+    "v03-f1": [
+      {
+        "tipo": "tabla",
+        "titulo": "Tipos de datos",
+        "columnas": [
+          "Tipo",
+          "Ejemplo",
+          "type()"
+        ],
+        "filas": [
+          [
+            "Entero",
+            "7",
+            "int"
+          ],
+          [
+            "Decimal",
+            "3.5",
+            "float"
+          ],
+          [
+            "Texto",
+            "'hola'",
+            "str"
+          ],
+          [
+            "Booleano",
+            "True",
+            "bool"
+          ]
+        ]
+      },
+      {
+        "tipo": "idea",
+        "titulo": "Comillas para los textos",
+        "texto": "Un texto puede ir entre comillas simples, dobles o triples. 'Hola' y \"Hola\" son lo mismo; las triples sirven para textos de varias líneas."
+      }
+    ],
+    "v03-f2": [
+      {
+        "tipo": "variables",
+        "titulo": "Una variable es una caja",
+        "variables": [
+          {
+            "nombre": "nota",
+            "valor": "8",
+            "tipo": "int"
+          },
+          {
+            "nombre": "ciudad",
+            "valor": "'Valencia'",
+            "tipo": "str"
+          },
+          {
+            "nombre": "aprobado",
+            "valor": "True",
+            "tipo": "bool"
+          }
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "titulo": "Cinco familias de operadores",
+        "columnas": [
+          "Familia",
+          "Ejemplos"
+        ],
+        "filas": [
+          [
+            "Aritméticos",
+            "+  -  *  /  %  **  //"
+          ],
+          [
+            "Comparación",
+            "==  !=  >  <  >=  <="
+          ],
+          [
+            "Lógicos",
+            "and  or  not"
+          ],
+          [
+            "Asignación",
+            "=  +=  -="
+          ],
+          [
+            "Especiales",
+            "is  in"
+          ]
+        ]
+      }
+    ],
+    "v03-f3": [
+      {
+        "tipo": "tabla",
+        "titulo": "La consola como calculadora",
+        "columnas": [
+          "Operación",
+          "Da",
+          "Qué hace"
+        ],
+        "filas": [
+          [
+            "10 % 3",
+            "1",
+            "Resto de la división"
+          ],
+          [
+            "5 ** 3",
+            "125",
+            "Potencia"
+          ],
+          [
+            "9 // 2",
+            "4",
+            "División entera"
+          ],
+          [
+            "9 / 2",
+            "4.5",
+            "División normal"
+          ]
+        ]
+      }
+    ],
+    "v03-f4": [
+      {
+        "tipo": "tabla",
+        "titulo": "¿Nombre válido?",
+        "columnas": [
+          "Nombre",
+          "¿Vale?",
+          "Por qué"
+        ],
+        "filas": [
+          [
+            "nota_final",
+            "Sí",
+            "Letras y subrayado"
+          ],
+          [
+            "alumno2",
+            "Sí",
+            "La cifra no va al principio"
+          ],
+          [
+            "2alumno",
+            "No",
+            "Empieza por cifra"
+          ],
+          [
+            "mi nota",
+            "No",
+            "Tiene un espacio"
+          ]
+        ]
+      },
+      {
+        "tipo": "codigo",
+        "titulo": "El contenido decide el tipo",
+        "codigo": "dato = 5\nprint(type(dato))\ndato = 'cinco'\nprint(type(dato))",
+        "notas": [
+          {
+            "linea": 2,
+            "texto": "Muestra <class 'int'>"
+          },
+          {
+            "linea": 4,
+            "texto": "Misma variable, ahora <class 'str'>"
+          }
+        ]
+      }
+    ],
+    "v03-f5": [
+      {
+        "tipo": "tabla",
+        "titulo": "= no es ==",
+        "columnas": [
+          "Escribes",
+          "Significa"
+        ],
+        "filas": [
+          [
+            "edad = 18",
+            "Guarda 18 en edad"
+          ],
+          [
+            "edad == 18",
+            "Pregunta si edad vale 18 (True o False)"
+          ]
+        ]
+      },
+      {
+        "tipo": "flujo",
+        "titulo": "Tu primer if",
+        "condicion": "edad == 18",
+        "si": "print('Justo 18')",
+        "no": "print('Otra edad')"
+      }
+    ]
   }
 }
