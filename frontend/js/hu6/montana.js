@@ -4,6 +4,9 @@
 // vídeos (HU3) en otras pantallas. Para enseñar la subida y la recompensa, al cargar se
 // compara el progreso con el último que se vio en este navegador (localStorage). Si ha
 // avanzado, el montañista sube parada a parada y aparece la hoja del objeto desbloqueado.
+//
+// Con ?demo=1 en la URL se usa la demo en memoria de David (HU6Servicio.crearDemo()) con su
+// caja "Modo demostración": no se llama al backend ni se escribe nada en localStorage.
 (function (raiz) {
   const CURSO = 'python-intro';
   const CLAVE_MEMORIA = `hu6:ultimo-progreso:${CURSO}`;
@@ -54,10 +57,22 @@
     };
   }
 
+  function esModoDemo(location) {
+    try {
+      return new URLSearchParams(location?.search || '').get('demo') === '1';
+    } catch { return false; }
+  }
+
   function pantallaMontana(opciones = {}) {
+    const demo = 'demo' in opciones ? Boolean(opciones.demo) : esModoDemo(raiz.location);
+    const servicio = opciones.servicio || (demo ? raiz.HU6Servicio.crearDemo() : raiz.HU6Servicio.crearReal());
     return {
-      servicio: opciones.servicio || raiz.HU6Servicio.crearReal(),
-      memoria: crearMemoria('almacen' in opciones ? opciones.almacen : raiz.localStorage),
+      demo,
+      servicio,
+      // En modo demo, memoria vacía: ni lee ni escribe el progreso real en localStorage.
+      memoria: crearMemoria(demo ? null : 'almacen' in opciones ? opciones.almacen : raiz.localStorage),
+      escenarios: raiz.HU6Datos.escenarios,
+      escenario: 'avance',
       puntos,
       progreso: null,
       cargando: true,
@@ -86,6 +101,12 @@
         if (nuevo.ok === false) {
           if (nuevo.status === 401) { this.irA('/login.html'); return; }
           this.error = 'No se pudo mostrar la montaña. Inténtalo de nuevo.';
+          this.cargando = false;
+          return;
+        }
+        if (this.demo) {
+          // La demo sube con "Simular módulo completado", no al cargar.
+          this.aplicarProgreso(nuevo);
           this.cargando = false;
           return;
         }
@@ -145,6 +166,37 @@
       },
 
       irA(url) { raiz.location.href = url; },
+
+      // ---------- Solo modo demo (?demo=1), lógica original de David ----------
+
+      async cambiarEscenario() {
+        this.servicio.elegirEscenario(this.escenario);
+        this.detalle = null;
+        this.hoja = null;
+        this.aviso = '';
+        this.vista = 'montana';
+        await this.iniciar();
+      },
+
+      async simularCompletar(saltar = false) {
+        if (!this.demo || this.moviendo || !this.actual) return;
+        this.aviso = '';
+        const cambio = await this.servicio.completarActual({ saltar });
+        if (!cambio.ok) { this.aviso = cambio.error; return; }
+        this.moviendo = true;
+        const origen = { ...this.pos };
+        const destino = posicionDe(cambio.nuevo);
+        await this.animarSubida(cambio.anterior, origen, destino);
+        this.aplicarProgreso(cambio.nuevo);
+        this.moviendo = false;
+        this.detalle = null;
+        if (cambio.recompensa) {
+          this.hoja = cambio.recompensa;
+          this.$nextTick?.(() => raiz.requestAnimationFrame?.(() => this.$refs?.tituloHoja?.focus()));
+        } else {
+          this.aviso = 'Módulo opcional saltado. Avanzas sin desbloquear su objeto.';
+        }
+      },
 
       get completados() {
         return this.progreso ? completadosDe(this.progreso) : 0;
@@ -238,7 +290,11 @@
 
       cerrarHoja() {
         this.hoja = null;
-        this.$nextTick?.(() => this.$refs?.botonEquipo?.focus());
+        this.$nextTick?.(() => {
+          const botonDemo = this.$refs?.botonDemoCompletar;
+          const destino = botonDemo?.getClientRects().length ? botonDemo : this.$refs?.botonEquipo;
+          destino?.focus();
+        });
       },
 
       teclaHoja(evento) {

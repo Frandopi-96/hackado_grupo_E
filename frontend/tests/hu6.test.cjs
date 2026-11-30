@@ -255,6 +255,105 @@ test('un progreso guardado menor o ilegible no provoca animación', async () => 
   }
 });
 
+// ---------- Modo real y modo demo según la URL (?demo=1) ----------
+
+// Pantalla creada como en el navegador: sin servicio inyectado, eligiéndolo por la URL.
+function pantallaPorUrl(search, { tiempos = [], movimientoReducido = false } = {}) {
+  const llamadas = [];
+  const pasos = [];
+  const almacen = almacenFalso();
+  const escrituras = [];
+  const setItem = almacen.setItem;
+  almacen.setItem = (k, v) => { escrituras.push(k); setItem(k, v); };
+  const contexto = vm.createContext({
+    structuredClone,
+    URLSearchParams,
+    location: { href: `/montana.html${search}`, search },
+    localStorage: almacen,
+    matchMedia: () => ({ matches: movimientoReducido }),
+    requestAnimationFrame: callback => {
+      const tiempo = tiempos.shift();
+      if (tiempo === undefined) throw new Error('La animación superó los pasos previstos');
+      pasos.push(tiempo);
+      callback(tiempo);
+    },
+    api: async (ruta, opciones = {}) => {
+      llamadas.push([ruta, opciones.metodo || 'GET']);
+      return ruta === '/personaje/equipar' ? ok({ objeto: 'botas', equipado: true, equipados: ['botas'] }) : ok(progresoBackend(1));
+    },
+  });
+  cargar(contexto, ['datos-demo.js', 'servicio.js', 'montana.js']);
+  return { pantalla: contexto.pantallaMontana(), llamadas, escrituras, pasos, camino: contexto.HU6Camino };
+}
+
+test('sin ?demo=1 usa el backend real y no activa la demo', async () => {
+  for (const search of ['', '?demo=0', '?otro=1']) {
+    const { pantalla, llamadas, escrituras } = pantallaPorUrl(search);
+    assert.equal(pantalla.demo, false);
+    await pantalla.iniciar();
+    assert.deepEqual(llamadas, [[`/cursos/${CURSO}/progreso`, 'GET']]);
+    assert.deepEqual(escrituras, [CLAVE]);
+    // Los controles de la demo no hacen nada fuera del modo demo
+    await pantalla.simularCompletar();
+    assert.equal(pantalla.completados, 1);
+  }
+});
+
+test('con ?demo=1 usa la demo en memoria y no hace peticiones a la API ni escribe en localStorage', async () => {
+  const { pantalla, llamadas, escrituras } = pantallaPorUrl('?demo=1', { movimientoReducido: true });
+  assert.equal(pantalla.demo, true);
+  await pantalla.iniciar();
+  assert.equal(pantalla.actual.id, 2); // escenario inicial de David: "En camino · 1 de 4"
+  await pantalla.simularCompletar();
+  await pantalla.alternarObjeto('camiseta', true);
+  pantalla.escenario = 'cima';
+  await pantalla.cambiarEscenario();
+  assert.equal(pantalla.progreso.insignia, true);
+  assert.deepEqual(llamadas, []);
+  assert.deepEqual(escrituras, []);
+});
+
+test('demo: el camino y la posición avanzan desde el módulo actual hacia la siguiente parada', async () => {
+  const { pantalla, pasos, camino } = pantallaPorUrl('?demo=1', { tiempos: [0, 450, 900] });
+  await pantalla.iniciar();
+  assert.equal(pantalla.pos.x, 250);
+  assert.equal(pantalla.pos.y, 450);
+  assert.equal(pantalla.caminoRecorrido, 'M180 625 L90 560 L250 450');
+  await pantalla.simularCompletar();
+  assert.deepEqual(pasos, [0, 450, 900]);
+  assert.equal(pantalla.pos.x, 160);
+  assert.equal(pantalla.pos.y, 340);
+  assert.equal(pantalla.caminoRecorrido, 'M180 625 L90 560 L250 450 L160 340');
+  assert.equal(pantalla.hoja.nombre, 'Camiseta técnica');
+  assert.equal(camino.posicionDe(pantalla.progreso).x, 160);
+});
+
+test('demo: con movimiento reducido el progreso cambia sin pedir fotogramas', async () => {
+  const { pantalla, pasos } = pantallaPorUrl('?demo=1', { movimientoReducido: true });
+  await pantalla.iniciar();
+  await pantalla.simularCompletar();
+  assert.equal(pantalla.completados, 2);
+  assert.deepEqual(pasos, []);
+});
+
+test('la caja "Modo demostración" de David solo se pinta con ?demo=1', () => {
+  const html = fs.readFileSync(path.join(frontend, 'montana.html'), 'utf8');
+  const caja = html.match(/<template x-if="demo">\s*<section class="hu6-demo"[\s\S]*?<\/section>\s*<\/template>/);
+  assert.ok(caja, 'la caja de demo debe estar dentro de <template x-if="demo">');
+  for (const texto of ['Modo demostración', 'id="hu6-scenario"', 'Simular módulo completado', 'Simular salto de módulo opcional']) {
+    assert.ok(caja[0].includes(texto), texto);
+  }
+  // Fuera de esa plantilla no hay ningún control de la demo
+  const resto = html.replace(caja[0], '');
+  assert.doesNotMatch(resto, /hu6-demo|simularCompletar|cambiarEscenario|Modo demostración/);
+});
+
+test('el itinerario enlaza a "Ver mi montaña"', () => {
+  const html = fs.readFileSync(path.join(frontend, 'itinerario.html'), 'utf8');
+  assert.match(html, /<a href="\/montana\.html"[^>]*>Ver mi montaña<\/a>/);
+  assert.doesNotMatch(html, /Ver montaña de progreso \(demo\)/);
+});
+
 // ---------- Demo en memoria (solo para tests) ----------
 
 test('los escenarios de la demo muestran cuatro paradas y el primer módulo pendiente como actual', async () => {
@@ -324,8 +423,7 @@ test('la interfaz conserva cuatro paradas SVG y reduce sus animaciones cuando se
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
-test('la pantalla carga api.js y ya no tiene los controles de la demo', () => {
+test('la pantalla carga api.js antes del servicio', () => {
   const html = fs.readFileSync(path.join(frontend, 'montana.html'), 'utf8');
   assert.match(html, /<script src="\/js\/api\.js"><\/script>[\s\S]*<script src="\/js\/hu6\/servicio\.js">/);
-  assert.doesNotMatch(html, /simularCompletar|cambiarEscenario|Modo demostración/);
 });
