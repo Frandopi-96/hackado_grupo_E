@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F2222">
+  <title>Test final · 480 Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/academy.css">
+  <link rel="stylesheet" href="/css/video.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/test-final.js"></script>
+</head>
+<body>
+  <div x-data="pantallaTestFinal()" x-init="iniciar()">
+    <header class="hu2-site-header">
+      <div class="hu2-shell hu2-site-header__inner">
+        <a href="/montana.html" class="hu2-back"><span class="hu2-back__arrow" aria-hidden="true">←</span> Mi montaña</a>
+        <span class="hu2-brand">480 <span>ACADEMY</span></span>
+      </div>
+    </header>
+
+    <main class="hu2-shell hu2-content">
+      <div x-show="cargando" class="hu2-state" role="status"><p class="hu2-loading">Preparando el test…</p></div>
+
+      <section x-cloak x-show="bloqueado" class="card">
+        <p class="card__kicker">TEST FINAL</p>
+        <h1 class="card__title">Aún no está disponible</h1>
+        <p class="card__lead" x-text="bloqueado"></p>
+        <div class="vid-actions"><a href="/montana.html" class="hu2-button">Volver a la montaña</a></div>
+      </section>
+
+      <div x-cloak x-show="error" class="hu2-state hu2-state--error" role="alert"><p x-text="error"></p></div>
+
+      <!-- Preguntas -->
+      <section x-cloak x-show="preguntas.length && !resultado" class="vid-section">
+        <p class="card__kicker">TEST FINAL · INTRODUCCIÓN A PYTHON</p>
+        <p class="vid-small" x-text="`Una pregunta de cada vídeo. Apruebas con ${necesarios} de ${preguntas.length}. El profesor IA no está disponible durante el test.`"></p>
+        <p class="academy-quiz__step" x-text="`Pregunta ${paso + 1} de ${preguntas.length}`"></p>
+        <div class="academy-quiz__progress"><div class="academy-quiz__progress-fill" :style="`width: ${(paso + 1) / Math.max(preguntas.length, 1) * 100}%`"></div></div>
+        <template x-for="(p, i) in preguntas" :key="i">
+          <div x-show="paso === i" class="academy-quiz__question">
+            <p class="vid-small" x-text="p.video"></p>
+            <h2 class="vid-h2" x-text="p.enunciado"></h2>
+            <div class="academy-quiz__choices">
+              <template x-for="(o, j) in p.opciones" :key="j">
+                <button type="button" class="academy-choice" @click="elegir(i, j)" :aria-pressed="respuestas[i] === j" x-text="o"></button>
+              </template>
+            </div>
+          </div>
+        </template>
+        <div class="vid-actions vid-actions--row">
+          <button type="button" x-show="paso > 0" @click="paso--" class="hu2-button hu2-button--secondary">Atrás</button>
+          <button type="button" @click="siguiente()" :disabled="respuestas[paso] === null || enviando" class="hu2-button"
+                  x-text="paso < preguntas.length - 1 ? 'Siguiente' : (enviando ? 'Corrigiendo…' : 'Entregar el test')"></button>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <template x-if="resultado">
+        <section class="card" :class="resultado.aprobado && 'card--fin'">
+          <template x-if="resultado.aprobado">
+            <div class="confeti" aria-hidden="true"><template x-for="n in 28" :key="n"><i :style="`--x:${(n * 37) % 100}%; --d:${(n % 7) * .12}s; --c:${['#39FE90', '#1CF9FC', '#FF4950', '#1F2222'][n % 4]}; --r:${(n * 47) % 360}deg`"></i></template></div>
+          </template>
+          <p class="card__kicker" x-text="resultado.aprobado ? 'CURSO COMPLETADO' : 'TEST FINAL'"></p>
+          <h1 class="card__title" x-text="resultado.aprobado ? '¡Has llegado a la cima!' : 'Todavía no'"></h1>
+          <p class="card__lead" x-text="`Has acertado ${resultado.aciertos} de ${resultado.total}. Necesitabas ${resultado.aciertos_para_aprobar}.`"></p>
+          <ol class="vid-results">
+            <template x-for="(p, i) in preguntas" :key="i">
+              <li :class="resultado.acertadas[i] ? 'vid-ok' : 'vid-ko'">
+                <p><strong x-text="resultado.acertadas[i] ? '✓' : '✗'"></strong> <span x-text="p.enunciado"></span></p>
+                <p x-show="resultado.explicaciones" class="vid-small" x-text="resultado.explicaciones && resultado.explicaciones[i]"></p>
+              </li>
+            </template>
+          </ol>
+          <p x-show="!resultado.aprobado" class="vid-small">Repasa los vídeos de las preguntas en rojo. Al repetirlo te tocarán otras preguntas.</p>
+          <div class="vid-actions">
+            <a x-show="resultado.aprobado" href="/montana.html" class="hu2-button">Ver mi montaña en la cima</a>
+            <button type="button" x-show="!resultado.aprobado" class="hu2-button" @click="iniciar()">Repetir el test</button>
+            <a x-show="!resultado.aprobado" href="/montana.html" class="hu2-button hu2-button--secondary">Volver a la montaña</a>
+          </div>
+        </section>
+      </template>
+    </main>
+  </div>
+</body>
+</html>
