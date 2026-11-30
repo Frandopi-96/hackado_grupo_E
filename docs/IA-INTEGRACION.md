@@ -96,6 +96,7 @@ Las dudas `necesita_tutor` y las que muestran malestar crean una **alerta al mom
 | Mini reto (HU9) | `GET /api/ia/reto/{video_id}` (abre la evaluación) y `POST /api/ia/examinador` con `{video_id, respuesta}` | Mostrar `nota`, los `criterios` con ✔/✖, la `evidencia` (qué parte de su respuesta lo cumple) o el comentario, `error_sintaxis` si lo hay, `feedback` y `pista` |
 | Modo 4G (HU7) | `tarjetas` del catálogo + `POST /api/ia/eventos` al volver la conexión | Guardarlas en el service worker para usarlas sin conexión; mandar los `tarjeta` pendientes al reconectar |
 | Vista del tutor (HU8) | `GET /api/ia/tutor/informe` y `GET /api/ia/tutor/alertas` con la cabecera `X-Token-Tutor` | Fichas ordenadas por `alerta` (rojo, ámbar, verde), resumen del grupo con `prioridades` y alertas pendientes |
+| Gráficas del tutor (HU8) | `GET /api/ia/tutor/analitica` (código, gratis) y `GET /api/ia/tutor/analitica/lectura?dias=14&regenerar=false` (Analizador, bajo demanda, caché diaria), con `X-Token-Tutor` | Cifras y series del grupo o de un alumno (`alumno_id`). La lectura devuelve `lecturas` (retención, fallo, actividad), `acciones`, `resumen`, `origen` (`ia` o `reglas`) y `enviado_ia`. Solo agregados del grupo; con menos de 5 respuestas, sin IA (`agentes/analizador_panel.md`) |
 | Privacidad | `GET` / `DELETE /api/ia/mis-datos` | Botón «Ver / borrar lo que la IA guarda de mí» |
 
 - **`segundo`:** con mandar el segundo de reproducción es suficiente; el backend encuentra el fragmento.

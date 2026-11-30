@@ -14,7 +14,7 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
-from app import progreso
+from app import evaluacion, progreso
 from app.db import conectar
 from app.ia import catalogo
 from app.main import app
@@ -80,6 +80,23 @@ def _completar(alumno_id: str, videos: list[str], via: str = "video") -> None:
                 (alumno_id, v, via))
 
 
+def _aprobar_reto(alumno_id: str, *modulos: int) -> None:
+    """Reto obligatorio del módulo (evaluacion.py): sin él, el módulo no se completa."""
+    evaluacion.asegurar_tablas()
+    with conectar() as conn:
+        for m in modulos:
+            conn.execute("""INSERT INTO reto_modulo (alumno_id, curso_id, modulo_id, nota) VALUES (%s, %s, %s, 10)
+                            ON CONFLICT DO NOTHING""", (alumno_id, CURSO, m))
+
+
+def _aprobar_test_final(alumno_id: str) -> None:
+    """La cima y la insignia llegan al aprobar el test final (evaluacion.py)."""
+    evaluacion.asegurar_tablas()
+    with conectar() as conn:
+        conn.execute("""INSERT INTO test_final (alumno_id, curso_id, preguntas, aciertos, aprobado, corregido_en)
+                        VALUES (%s, %s, '[]', 12, true, now())""", (alumno_id, CURSO))
+
+
 def _progreso(client) -> dict:
     r = client.get(f"/api/cursos/{CURSO}/progreso")
     assert r.status_code == 200, r.text
@@ -143,6 +160,7 @@ def test_completar_modulo_1_desbloquea_botas_sin_equipar(client, alumno):
     vids = _videos(1)
     _completar(alumno, vids[:1], via="test")
     _completar(alumno, vids[1:], via="video")
+    _aprobar_reto(alumno, 1)
     datos = _progreso(client)
     assert _estados(datos)[:2] == ["completado", "actual"]
     assert datos["modulo_actual"] == 2
@@ -153,11 +171,13 @@ def test_completar_modulo_1_desbloquea_botas_sin_equipar(client, alumno):
 
 def test_modulo_posterior_hecho_sigue_bloqueado_hasta_completar_el_actual(client, alumno):
     _completar(alumno, _videos(1) + _videos(3))
+    _aprobar_reto(alumno, 1, 3)
     datos = _progreso(client)
     assert _estados(datos) == ["completado", "actual", "bloqueado", "bloqueado"]
     assert not _objetos(datos)["gorro"]["desbloqueado"]
     # Al terminar el módulo 2, sube dos paradas de golpe
     _completar(alumno, _videos(2))
+    _aprobar_reto(alumno, 2)
     datos = _progreso(client)
     assert _estados(datos) == ["completado", "completado", "completado", "actual"]
     assert _objetos(datos)["gorro"]["desbloqueado"]
@@ -165,9 +185,13 @@ def test_modulo_posterior_hecho_sigue_bloqueado_hasta_completar_el_actual(client
 
 def test_curso_completo_da_la_insignia_y_todos_los_objetos(client, alumno):
     _completar(alumno, [v for m in _modulos() for v in _videos(m["id"])])
+    _aprobar_reto(alumno, *[m["id"] for m in _modulos()])
     datos = _progreso(client)
     assert set(_estados(datos)) == {"completado"}
     assert datos["modulo_actual"] is None
+    assert datos["insignia"] is False            # falta el test final
+    _aprobar_test_final(alumno)
+    datos = _progreso(client)
     assert datos["insignia"] is True
     assert all(o["desbloqueado"] for o in datos["objetos"])
 
@@ -177,6 +201,7 @@ def test_extremo_a_extremo_con_el_test_previo_de_la_hu4(client, alumno):
         correctas = [p["correcta"] for p in catalogo.video(v)["test_previo"]]
         client.get(f"/api/videos/{v}/test")
         assert client.post(f"/api/videos/{v}/test", json={"respuestas": correctas}).json()["aprobado"]
+    _aprobar_reto(alumno, 1)
     datos = _progreso(client)
     assert datos["modulos"][0]["estado"] == "completado"
     assert _objetos(datos)["botas"]["desbloqueado"]
@@ -186,6 +211,7 @@ def test_extremo_a_extremo_con_el_test_previo_de_la_hu4(client, alumno):
 
 def test_modulo_opcional_saltado_cuenta_pero_no_da_objeto(client, alumno, monkeypatch):
     monkeypatch.setattr(progreso, "_videos_opcionales", lambda *a, **k: set(_videos(1)))
+    _aprobar_reto(alumno, 1)                     # el reto es obligatorio también en un módulo opcional
     datos = _progreso(client)
     m1 = datos["modulos"][0]
     assert m1["estado"] == "completado" and m1["saltado"] is True
@@ -197,6 +223,7 @@ def test_modulo_opcional_saltado_cuenta_pero_no_da_objeto(client, alumno, monkey
 def test_modulo_opcional_hecho_si_da_objeto(client, alumno, monkeypatch):
     monkeypatch.setattr(progreso, "_videos_opcionales", lambda *a, **k: set(_videos(1)))
     _completar(alumno, _videos(1))
+    _aprobar_reto(alumno, 1)
     datos = _progreso(client)
     assert datos["modulos"][0]["saltado"] is False
     assert _objetos(datos)["botas"]["desbloqueado"]
@@ -206,20 +233,23 @@ def test_ultimo_modulo_opcional_saltado_da_insignia_sin_mochila(client, alumno, 
     ultimo = _modulos()[-1]["id"]
     monkeypatch.setattr(progreso, "_videos_opcionales", lambda *a, **k: set(_videos(ultimo)))
     _completar(alumno, [v for m in _modulos()[:-1] for v in _videos(m["id"])])
+    _aprobar_reto(alumno, *[m["id"] for m in _modulos()])
+    _aprobar_test_final(alumno)
     datos = _progreso(client)
     assert datos["insignia"] is True
     assert not _objetos(datos)["mochila"]["desbloqueado"]
 
 
 def test_video_opcional_del_itinerario_real_no_bloquea_el_modulo(client, alumno):
-    # Itinerario de la HU2 en modo simulado: a quien ya programa le marca opcional un vídeo.
-    assert client.post("/api/perfil", json=PERFIL | {"nivel": "otro_lenguaje"}).status_code == 200
+    # Itinerario de la HU2 en modo simulado: a quien ha programado algo le marca opcionales dos vídeos.
+    assert client.post("/api/perfil", json=PERFIL | {"nivel": "algo"}).status_code == 200
     plan = client.post("/api/ia/itinerario", json={"curso_id": CURSO}).json()
     m1 = next(m for m in plan["modulos"] if m["modulo_id"] == 1)
     opcionales = {v["video_id"] for v in m1["videos"] if v["estado"] == "opcional"}
     if not opcionales or len(opcionales) == len(m1["videos"]):
         pytest.skip("El itinerario en caché no tiene un vídeo opcional suelto en el módulo 1")
     _completar(alumno, [v for v in _videos(1) if v not in opcionales])
+    _aprobar_reto(alumno, 1)
     datos = _progreso(client)
     assert datos["modulos"][0]["estado"] == "completado"
     assert datos["modulos"][0]["saltado"] is False
@@ -236,6 +266,7 @@ def test_sin_itinerario_no_hay_opcionales(client, alumno):
 
 def test_equipar_y_quitar_un_objeto_desbloqueado(client, alumno):
     _completar(alumno, _videos(1))
+    _aprobar_reto(alumno, 1)
     r = _equipar(client, "botas")
     assert r.status_code == 200
     assert r.json() == {"objeto": "botas", "equipado": True, "equipados": ["botas"]}
@@ -261,6 +292,7 @@ def test_equipado_guardado_pero_bloqueado_no_se_muestra(client, alumno):
                      (alumno,))
     assert _objetos(_progreso(client))["camiseta"]["equipado"] is False
     _completar(alumno, _videos(1))
+    _aprobar_reto(alumno, 1)
     assert _equipar(client, "botas").json()["equipados"] == ["botas"]
 
 
@@ -286,6 +318,7 @@ def test_cada_alumno_ve_solo_su_progreso_y_sus_objetos():
         id_a = _registrar(a, "Ana")
         _registrar(b, "Bea")
         _completar(id_a, _videos(1))
+        _aprobar_reto(id_a, 1)
         assert _equipar(a, "botas").status_code == 200
 
         datos_b = _progreso(b)
@@ -313,6 +346,7 @@ def test_la_respuesta_no_tiene_datos_personales(client):
 
 def test_borrar_la_cuenta_borra_el_personaje(client, alumno):
     _completar(alumno, _videos(1))
+    _aprobar_reto(alumno, 1)
     assert _equipar(client, "botas").status_code == 200
     assert client.request("DELETE", "/api/auth/cuenta", json={"password": PASSWORD}).status_code == 204
     with conectar() as conn:

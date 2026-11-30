@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 from fastapi.testclient import TestClient
 
-from app import certificados
+from app import certificados, evaluacion
 from app.db import conectar
 from app.ia import catalogo
 from app.main import app
@@ -42,12 +42,17 @@ def _registrar(client, es_menor=False) -> str:
     return r.json()["id"]
 
 
-def _completar(alumno_id, menos=0):
-    ids = [v["id"] for v in catalogo.videos(catalogo.curso()["id"])]
+def _completar(alumno_id, test_final=True):
+    """Todos los vídeos vistos y, si test_final, el test final aprobado."""
+    curso_id = catalogo.curso()["id"]
+    evaluacion.asegurar_tablas()
     with conectar() as conn:
-        for vid in ids[:len(ids) - menos]:
+        for v in catalogo.videos(curso_id):
             conn.execute("INSERT INTO video_completado (alumno_id, video_id, via) VALUES (%s, %s, 'video')",
-                         (alumno_id, vid))
+                         (alumno_id, v["id"]))
+        if test_final:
+            conn.execute("""INSERT INTO test_final (alumno_id, curso_id, preguntas, aciertos, aprobado)
+                            VALUES (%s, %s, '[]', 12, true)""", (alumno_id, curso_id))
 
 
 @pytest.fixture
@@ -58,11 +63,11 @@ def emitido(client) -> dict:
     return r.json()
 
 
-def test_no_emite_si_falta_un_video(client):
-    _completar(_registrar(client), menos=1)
+def test_no_emite_sin_test_final_aprobado(client):
+    _completar(_registrar(client), test_final=False)
     r = client.post("/api/certificados/emitir", json={})
     assert r.status_code == 409
-    assert "Faltan vídeos" in r.json()["detail"]
+    assert "test final" in r.json()["detail"]
 
 
 def test_no_emite_a_menores(client):

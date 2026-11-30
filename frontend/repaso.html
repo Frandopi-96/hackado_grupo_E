@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F2222">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/academy.css">
+  <link rel="stylesheet" href="/css/repaso.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/repaso.js"></script>
+  <title>Repaso · 480 Academy</title>
+</head>
+<body class="con-tabbar">
+  <!-- Repaso con tarjetas (HU7, Modo 4G): funciona sin conexión. -->
+  <div x-data="pantallaRepaso()" x-init="iniciar()">
+    <header class="hu2-site-header">
+      <div class="hu2-shell hu2-site-header__inner">
+        <a class="hu2-brand" href="/montana.html">480 <span>ACADEMY</span></a>
+        <span class="hu2-header-context">Repaso</span>
+      </div>
+    </header>
+
+    <main class="hu2-shell rp-main">
+      <p x-cloak x-show="sinConexion" class="rp-offline" role="status">
+        <strong>Modo 4G · sin conexión.</strong> Puedes seguir repasando: tus respuestas se enviarán al volver la cobertura.
+      </p>
+
+      <div x-show="cargando" class="hu2-state" role="status"><p class="hu2-loading">Preparando tus tarjetas…</p></div>
+
+      <template x-if="!cargando && !mazo.length">
+        <div class="hu2-state">
+          <p>Todavía no tienes tarjetas. Cada lección que completes añade las suyas a tu mazo de repaso.</p>
+          <a href="/montana.html" class="hu2-button">Ir a mi montaña</a>
+        </div>
+      </template>
+
+      <template x-if="!cargando && actual">
+        <section aria-live="polite">
+          <div class="rp-top">
+            <p class="card__kicker" x-text="actual.video"></p>
+            <div class="rp-bar" aria-hidden="true"><span :style="`width: ${progreso}%`"></span></div>
+          </div>
+          <button type="button" class="rp-card" :class="girada && 'rp-card--on'" @click="girada = !girada" :aria-pressed="girada">
+            <span class="rp-card__front">
+              <span class="rp-concept" x-text="actual.concepto"></span>
+              <span class="rp-q" x-text="actual.pregunta"></span>
+              <span class="rp-hint">Toca para ver la respuesta</span>
+            </span>
+            <span class="rp-card__back">
+              <span class="rp-a" x-text="actual.respuesta"></span>
+              <span class="rp-exp" x-text="actual.explicacion"></span>
+            </span>
+          </button>
+          <div class="rp-actions" x-show="girada">
+            <button type="button" class="hu2-button hu2-button--secondary" @click="responder(false)">Repasar otra vez</button>
+            <button type="button" class="hu2-button" @click="responder(true)">Lo sabía</button>
+          </div>
+          <button type="button" x-show="!girada" class="hu2-button" @click="girada = true">Ver respuesta</button>
+        </section>
+      </template>
+
+      <template x-if="terminado">
+        <section class="rp-fin">
+          <p class="card__kicker">REPASO TERMINADO</p>
+          <h1>¡Hecho!</h1>
+          <p class="vid-text" x-text="`Sabías ${sabidas} de ${repasadas} tarjetas.`"></p>
+          <p class="rp-xp" x-text="`+${repasadas * 5} XP`"></p>
+          <p x-show="pendientes" class="vid-small" x-text="`${pendientes} respuestas esperando conexión para enviarse.`"></p>
+          <div class="rp-actions">
+            <button type="button" class="hu2-button hu2-button--secondary" @click="nuevaSesion()">Otra ronda</button>
+            <a href="/montana.html" class="hu2-button">Volver a la montaña</a>
+          </div>
+        </section>
+      </template>
+    </main>
+  </div>
+  <nav class="tabbar" aria-label="Navegación principal">
+    <a href="/montana.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L10 7 L14 13 L16 10 L21 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Montaña</a>
+    <a href="/itinerario.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan</a>
+    <a href="/repaso.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Repaso</a>
+    <a href="/cuenta.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Perfil</a>
+  </nav>
+</body>
+</html>

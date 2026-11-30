@@ -321,6 +321,15 @@ def test_el_catalogo_publico_no_lleva_soluciones(api):
     assert "solucion_referencia" in catalogo.video("v01")["mini_reto"]
 
 
+def test_el_catalogo_publico_no_lleva_las_respuestas_del_test_previo(api, monkeypatch):
+    pregunta = {"enunciado": "¿?", "opciones": ["a", "b"], "correcta": 1, "explicacion": "Porque sí."}
+    video = catalogo.catalogo()["modulos"][0]["videos"][0]
+    monkeypatch.setitem(video, "test_previo", [pregunta])
+    publico = api.get("/api/catalogo").json()["modulos"][0]["videos"][0]["test_previo"]
+    assert publico == [{"enunciado": "¿?", "opciones": ["a", "b"]}]
+    assert catalogo.video("v01")["test_previo"][0]["correcta"] == 1   # el servidor sí la conserva
+
+
 # ---------- Recortador ----------
 
 def _salida_recortador(cortes):
@@ -395,6 +404,25 @@ def test_el_contenido_del_creador_se_valida():
         _contenido(test_previo=[mala])
     with pytest.raises(ValidationError):
         _contenido(test_previo=[mala | {"correcta": 0, "opciones": ["a", "A"]}])
+
+
+def test_las_diapositivas_se_validan_y_se_unen_a_su_fragmento():
+    from pydantic import ValidationError
+
+    from app.ia import contenido
+    flujo = {"tipo": "flujo", "titulo": "El if", "condicion": "nota >= 5", "si": "print('Aprobado')"}
+    video, avisos = contenido.unir({"id": "v01", "fragmentos": [{"id": "v01-f1"}, {"id": "v01-f2"}]},
+                                   _contenido(diapositivas={"v01-f2": [flujo]}))
+    assert avisos == [] and video["fragmentos"][1]["diapositivas"] == [flujo]
+    assert "diapositivas" not in video["fragmentos"][0]
+    with pytest.raises(ValidationError):   # un flujo sin condición no se puede dibujar
+        _contenido(diapositivas={"v01-f1": [flujo | {"condicion": ""}]})
+    with pytest.raises(ValidationError):   # la nota apunta a una línea que no existe
+        _contenido(diapositivas={"v01-f1": [{"tipo": "codigo", "titulo": "Código", "codigo": "x = 1",
+                                             "notas": [{"linea": 3, "texto": "no hay línea 3"}]}]})
+    _, avisos = contenido.unir({"id": "v01", "fragmentos": [{"id": "v01-f1"}, {"id": "v01-f2"}]},
+                               _contenido(diapositivas={"v01-f9": [flujo]}))
+    assert any("diapositivas para fragmentos que ya no existen" in a for a in avisos)
 
 
 def test_el_contenido_de_ejemplo_del_repositorio_es_valido():
@@ -587,3 +615,42 @@ async def test_el_recortador_simulado_da_una_salida_valida():
              "segmentos": [{"inicio": i * 15, "fin": i * 15 + 15, "texto": texto} for i in range(60)]}
     datos, m = await r.recortar("v09", "Prueba", trans)
     assert m["simulado"] and datos["fragmentos"][-1]["fin_s"] == 900
+
+
+# ---------- Selector: recomendado u opcional por MÓDULO, según el perfil ----------
+
+def _salida_modulos(estados: dict[int, str], opcionales=()) -> "selector.SalidaSelector":
+    return selector.SalidaSelector(
+        mensaje="", modulos=[selector.MotivoModulo(modulo_id=m, motivo=f"motivo {m}", estado=e) for m, e in estados.items()],
+        opcionales=[selector.Opcional(video_id=v, motivo="ya lo sabes") for v in opcionales])
+
+
+def test_un_modulo_opcional_hace_opcionales_sus_videos_con_el_motivo_del_modulo():
+    from app.ia import catalogo as cat
+    plan = selector._montar(cat.mapa_curso(), _salida_modulos({1: "opcional", 2: "recomendado"}), 30, "ia", "python-intro")
+    m1, m2 = plan["modulos"]
+    assert m1["estado"] == "opcional" and m2["estado"] == "recomendado"
+    assert all(v["estado"] == "opcional" and v["motivo"] == "motivo 1" for v in m1["videos"])
+    assert selector.videos_opcionales(_salida_modulos({1: "opcional", 2: "recomendado"}, ["v03"]),
+                                      cat.mapa_curso()) == {"v01", "v03"}
+
+
+def test_el_selector_no_admite_todos_los_modulos_opcionales():
+    from app.ia import catalogo as cat
+    errores = selector._validar(_salida_modulos({1: "opcional", 2: "opcional"}), cat.mapa_curso())
+    assert any("todo opcional" in e for e in errores)
+
+
+async def test_quien_ya_programa_puede_saltarse_el_primer_modulo_y_quien_empieza_no():
+    base = {"intereses": ["datos"], "objetivo": "curiosidad", "disponibilidad_min": 30, "por_empresa": False}
+    sabe, _ = await selector.generar(selector.PeticionItinerario(respuestas=base | {"nivel": "otro_lenguaje"}))
+    cero, _ = await selector.generar(selector.PeticionItinerario(respuestas=base | {"nivel": "nunca"}))
+    assert [m["estado"] for m in sabe["modulos"]] == ["opcional", "recomendado"]
+    assert {m["estado"] for m in cero["modulos"]} == {"recomendado"}
+
+
+async def test_quien_nunca_ha_programado_no_tiene_modulos_opcionales_diga_lo_que_diga_la_ia(monkeypatch):
+    monkeypatch.setattr(selector, "_simular", lambda r, mapa: _salida_modulos({1: "opcional", 2: "recomendado"}).model_dump_json())
+    base = {"intereses": ["web"], "objetivo": "empleo", "disponibilidad_min": 15, "por_empresa": False}
+    plan, _ = await selector.generar(selector.PeticionItinerario(respuestas=base | {"nivel": "nunca"}))
+    assert {m["estado"] for m in plan["modulos"]} == {"recomendado"}

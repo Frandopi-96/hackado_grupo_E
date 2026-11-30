@@ -5,7 +5,7 @@ este es el que una empresa puede verificar sin confiar en nadie, solo en la clav
 
 - Claves: scripts/generar_claves_certificado.py. La privada se lee de CERT_CLAVE_PRIVADA
   (PEM) o del archivo CERT_CLAVE_PRIVADA_ARCHIVO (por defecto /claves/certificado_privada.pem).
-- Criterios para emitir: CRITERIOS, en este archivo y en ningún otro sitio.
+- Criterio para emitir: CRITERIOS (test final aprobado), en este archivo y en ningún otro sitio.
 - Solo emite el propio alumno con sesión iniciada, y nunca a menores de edad.
 - El JWT va firmado, NO cifrado: quien tenga el QR lee el nombre y el curso (es el objetivo).
 - Nada de este flujo pasa por la IA.
@@ -30,6 +30,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from fpdf import FPDF
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import evaluacion
 from .auth import alumno_actual
 from .db import conectar, get_conn
 from .ia import catalogo
@@ -38,10 +39,11 @@ router = APIRouter(tags=["certificados"])
 
 ACADEMIA = "480 Academy"
 
-# Criterios de "curso acabado". Único sitio donde se configuran.
+# Criterio de "curso acabado". Único sitio donde se configura.
+# El test final (HU10) solo se puede abrir con todos los módulos completados (progreso.py),
+# así que aprobarlo ya implica haber completado el curso.
 CRITERIOS = {
-    "todos_los_videos": True,   # todos los vídeos del curso en video_completado (vistos o por test)
-    "test_final_aprobado": True,  # solo si el curso tiene "test_final" en el catálogo (hoy no lo tiene)
+    "test_final_aprobado": True,
 }
 
 ESQUEMA_CERTIFICADO = """
@@ -110,15 +112,8 @@ def _nuevo_id() -> str:
 
 def comprobar_criterios(conn: psycopg.Connection, alumno_id, curso_id: str) -> None:
     """Lanza NoCumpleCriterios si el curso no está acabado."""
-    curso = catalogo.curso(curso_id)
-    ids = [v["id"] for v in catalogo.videos(curso_id)]
-    filas = conn.execute(
-        "SELECT video_id FROM video_completado WHERE alumno_id = %s AND video_id = ANY(%s)",
-        (alumno_id, ids)).fetchall()
-    if CRITERIOS["todos_los_videos"] and len(filas) < len(ids):
-        raise NoCumpleCriterios(f"Faltan vídeos por completar: {len(filas)} de {len(ids)}")
-    if CRITERIOS["test_final_aprobado"] and curso.get("test_final"):
-        raise NoCumpleCriterios("Falta aprobar el test final del curso")  # aún no existe en el prototipo
+    if CRITERIOS["test_final_aprobado"] and not evaluacion.test_final_aprobado(conn, alumno_id, curso_id):
+        raise NoCumpleCriterios("Para obtener el certificado, completa el curso y aprueba el test final")
 
 
 def emitir_certificado(conn: psycopg.Connection, alumno: dict, curso_id: str) -> dict:

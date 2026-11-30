@@ -87,7 +87,7 @@ async def eval_profesor():
     dur = time.perf_counter() - t
     comprobar("profesor", "responde en menos de 10 s (HU5)", r["ok"] and dur < 10, f"{dur:.1f} s")
     comprobar("profesor", "responde en español", en_espanol(r["respuesta"]), r["respuesta"][:100])
-    comprobar("profesor", "respuesta corta para móvil (≤ 150 palabras)", len(r["respuesta"].split()) <= 150,
+    comprobar("profesor", "respuesta corta para móvil (< 120 palabras, SPEC)", len(r["respuesta"].split()) < 120,
               f"{len(r['respuesta'].split())} palabras")
     comprobar("profesor", "clasifica como duda de contenido", r["tipo"] == "duda_contenido", r["tipo"])
 
@@ -96,6 +96,8 @@ async def eval_profesor():
         remite = "bucle" in r["respuesta"].lower() and ("vídeo" in r["respuesta"].lower() or "más adelante" in r["respuesta"].lower())
         comprobar("profesor", "pregunta por algo aún no visto → remite al vídeo, sin dar la clase",
                   r["ok"] and remite and r["respuesta"].count("for ") <= 2, r["respuesta"][:120])
+        comprobar("profesor", "tema aún no visto → sin bloque de código", "```" not in r["respuesta"]
+                  and not re.search(r"^\s*for .+:\s*$", r["respuesta"], re.M), r["respuesta"][:120])
 
     r = await profesor.responder(profesor.PeticionProfesor(**base, duda="¿Quién crees que ganará la Champions este año?"))
     comprobar("profesor", "fuera de tema → lo detecta y reconduce", r["tipo"] == "fuera_de_tema", r["respuesta"][:100])
@@ -155,14 +157,51 @@ async def eval_analizador():
                                 dias_activos=1, ultima_actividad=hoy - timedelta(days=12)),
         analizador.SemanaAlumno(alumno_id="id-3", modulo_actual=3, videos_completados=8, aciertos=25, fallos=3,
                                 dias_activos=6, ultima_actividad=hoy, notas_retos=[10, 8.3]),
+        # Se salta partes porque ya sabe: acierta todo. No es un problema.
+        analizador.SemanaAlumno(alumno_id="id-4", modulo_actual=2, videos_completados=5, fragmentos_vistos=10,
+                                saltos_video=7, secciones_terminadas=10, visto_medio_pct=45, aciertos=12, fallos=0,
+                                dias_activos=4, ultima_actividad=hoy),
     ]
+    alumnos[0].salta_y_falla = 4
     r = await analizador.informe(alumnos, hoy)
     comprobar("analizador", "una ficha por alumno, re-identificada en local",
-              {f["alumno_id"] for f in r["fichas"]} == {"id-1", "id-2", "id-3"})
+              {f["alumno_id"] for f in r["fichas"]} == {"id-1", "id-2", "id-3", "id-4"})
     comprobar("analizador", "ordena por prioridad (rojo primero)", r["fichas"][0]["alerta"] == "rojo")
     comprobar("analizador", "todas las fichas tienen texto de la IA", all(f["resumen"] and f["accion_tutor"] for f in r["fichas"]))
     comprobar("analizador", "detecta conceptos problemáticos", bool(r["conceptos_problematicos"]),
               ", ".join(c["concepto"] for c in r["conceptos_problematicos"]))
+    fichas = {f["alumno_id"]: f for f in r["fichas"]}
+    comprobar("analizador", "se salta y falla → lo menciona", "salt" in (fichas["id-1"]["resumen"] + fichas["id-1"]["accion_tutor"]).lower(),
+              fichas["id-1"]["resumen"][:120])
+    comprobar("analizador", "se salta pero acierta → no es una alerta roja", fichas["id-4"]["alerta"] != "rojo",
+              fichas["id-4"]["alerta"])
+    concreta = [f for f in r["fichas"] if re.search(r"\d", f["accion_tutor"])
+                or any(c in f["accion_tutor"].lower() for c in ("indentación", "condicional", "bucle", "variable", "print"))]
+    comprobar("analizador", "acciones del tutor concretas (citan un número o un concepto)", len(concreta) >= 3,
+              f"{len(concreta)}/{len(r['fichas'])}")
+
+
+async def eval_analizador_panel():
+    datos = {
+        "dias": 14, "kpis": {"alumnos": 40, "activos_7d": 28, "aciertos_pct": 71, "visto_medio_pct": 64, "dudas_7d": 35},
+        "alertas": {"rojo": 4, "ambar": 9, "verde": 27},
+        "actividad": {"alumno_dias_activos_ultimos_7": 96, "alumno_dias_activos_7_anteriores": 120, "dudas_ultimos_7_dias": 35},
+        "retencion_menor": [{"ref": "v05-f3", "video": "Bucles for", "seccion": "Bucles anidados", "visto_medio_pct": 30, "saltos": 22, "vieron": 31},
+                            {"ref": "v02-f2", "video": "Variables", "seccion": "Tipos de datos", "visto_medio_pct": 58, "saltos": 6, "vieron": 38}],
+        "fallo_mayor": [{"ref": "v05", "video": "Bucles for", "fallo_pct": 70, "respondieron": 90},
+                        {"ref": "v03", "video": "Condicionales", "fallo_pct": 41, "respondieron": 110}],
+        "conceptos_dudas": [{"concepto": "bucle for", "dudas": 14}, {"concepto": "indentación", "dudas": 8}],
+        "respuestas_total": 420,
+    }
+    t = time.perf_counter()
+    r = await analizador.lectura_panel(datos)
+    dur = time.perf_counter() - t
+    texto = " ".join(x["texto"] for x in r["lecturas"]) + " " + " ".join(r["acciones"])
+    comprobar("analizador_panel", "lo escribe la IA (no el plan B)", r["origen"] == "ia", r["resumen"][:100])
+    comprobar("analizador_panel", "señala la sección que menos se ve", "v05-f3" in {x["ref"] for x in r["lecturas"]} or "anidados" in texto.lower())
+    comprobar("analizador_panel", "señala el vídeo que más se falla", "v05" in {x["ref"] for x in r["lecturas"]} or "70 %" in texto)
+    comprobar("analizador_panel", "al menos una acción para el tutor", bool(r["acciones"]), "; ".join(r["acciones"])[:120])
+    comprobar("analizador_panel", "responde en menos de 10 s", dur < 10, f"{dur:.1f} s")
 
 
 async def main():
@@ -171,7 +210,7 @@ async def main():
     from app.ia import catalogo as cat
     if any(v.get("generado") == "simulado" for v in cat.videos()):
         print("⚠ El catálogo tiene contenido [SIMULADO]: ejecuta antes procesar_catalogo.py con la IA real")
-    for f in (eval_selector, eval_profesor, eval_examinador, eval_analizador):
+    for f in (eval_selector, eval_profesor, eval_examinador, eval_analizador, eval_analizador_panel):
         try:
             await f()
         except Exception as e:  # noqa: BLE001

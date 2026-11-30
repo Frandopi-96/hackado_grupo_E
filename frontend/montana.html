@@ -6,86 +6,117 @@
   <meta name="theme-color" content="#1F2222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/css/academy.css">
   <link rel="stylesheet" href="/css/montana.css">
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
   <script src="/js/hu6/datos-demo.js"></script>
   <script src="/js/hu6/servicio.js"></script>
   <script src="/js/hu6/montana.js"></script>
   <title>Tu montaña · 480 Academy</title>
 </head>
-<body>
-  <div x-data="pantallaMontana()" x-init="iniciar()" class="hu6-app">
-    <header class="hu6-header" :inert="Boolean(hoja)">
-      <div class="hu6-header__inner">
-        <a class="hu6-brand" href="/itinerario.html" aria-label="480 Academy, volver al itinerario">480 <span>ACADEMY</span></a>
-        <a class="hu6-back" href="/itinerario.html"><span aria-hidden="true">←</span> Itinerario</a>
+<body class="con-tabbar">
+  <div x-data="pantallaMontana()" x-init="await iniciar(); cargarExtras()">
+    <div class="mt-confeti" aria-hidden="true" x-show="confeti.length">
+      <template x-for="c in confeti" :key="c.id">
+        <i :style="`left:${c.x}%;background:${c.color};animation-delay:${c.retraso}ms;--giro:${c.giro}deg`"></i>
+      </template>
+    </div>
+    <header class="hu2-site-header" :inert="Boolean(hoja)">
+      <div class="hu2-shell hu2-site-header__inner">
+        <a class="hu2-brand" href="/montana.html" aria-label="480 Academy, tu montaña">480 <span>ACADEMY</span></a>
+        <a href="/cursos.html" class="hu2-header-context mt-cursos">Mis cursos</a>
       </div>
     </header>
 
     <main :inert="Boolean(hoja)">
-      <div x-show="cargando" role="status" class="hu6-state">Cargando tu montaña…</div>
-      <div x-cloak x-show="error" role="alert" class="hu6-state hu6-state--error">
-        <p x-text="error"></p>
-        <button type="button" class="hu6-button hu6-button--secondary" @click="iniciar()">Reintentar</button>
+      <div x-show="cargando" class="hu2-shell hu2-content"><div class="hu2-state" role="status"><p class="hu2-loading">Cargando tu montaña…</p></div></div>
+      <div x-cloak x-show="error" class="hu2-shell hu2-content">
+        <div class="hu2-state hu2-state--error" role="alert">
+          <p x-text="error"></p>
+          <button type="button" class="hu2-button hu2-button--secondary" @click="iniciar()">Reintentar</button>
+        </div>
       </div>
 
       <template x-if="progreso && !cargando && !error">
       <div>
-        <section x-show="vista === 'montana'" aria-labelledby="hu6-titulo" class="hu6-screen">
-          <div class="hu6-intro">
-            <p class="hu6-eyebrow">INTRODUCCIÓN A PYTHON <span aria-hidden="true">/</span> TU RECORRIDO</p>
-            <h1 id="hu6-titulo">Tu montaña<span class="hu6-accent">.</span></h1>
-            <p class="hu6-lead">Cada módulo completado te acerca a la cima.</p>
-            <div class="hu6-status">
-              <div><strong x-text="`${completados} / 4`"></strong><span>módulos completados</span></div>
-              <p x-show="!progreso.insignia" x-text="actual ? `Siguiente parada: ${actual.titulo}` : ''"></p>
-              <p x-show="progreso.insignia">Cima alcanzada · insignia conseguida</p>
-            </div>
-          </div>
+        <section x-show="vista === 'montana'" aria-labelledby="hu6-titulo">
+          <!-- Escenario: la ilustración de la montaña -->
+          <div class="mt-stage">
+            <div class="hu2-shell mt-stage__inner">
+              <div class="mt-intro">
+                <div class="mt-stats" x-show="actividad">
+                  <span class="mt-stat" :class="actividad?.hoy && 'mt-stat--on'" :title="actividad?.hoy ? 'Hoy ya has estudiado' : 'Estudia hoy para mantener la racha'">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="currentColor"/></svg>
+                    <strong x-text="actividad?.racha"></strong><span x-text="actividad?.racha === 1 ? 'día de racha' : 'días de racha'"></span>
+                  </span>
+                  <span class="mt-stat mt-stat--xp">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>
+                    <strong x-text="actividad?.xp"></strong><span>XP</span>
+                  </span>
+                </div>
+                <p class="mt-eyebrow">Introducción a Python · Tu recorrido</p>
+                <h1 id="hu6-titulo">Tu montaña</h1>
+                <div class="mt-status">
+                  <strong x-text="`${completados}/4`"></strong>
+                  <div class="mt-status__bar" aria-hidden="true"><span :style="`width: ${completados * 25}%`"></span></div>
+                </div>
+                <p class="mt-next" x-show="!progreso.insignia" x-text="actual ? `Siguiente parada: ${actual.titulo}` : (progreso.test_final?.desbloqueado ? 'Última parada: el test final' : '')"></p>
+                <p class="mt-next" x-show="progreso.insignia">Cima alcanzada · insignia conseguida</p>
+                <ol class="mt-week" x-show="actividad" aria-label="Días que has estudiado esta semana">
+                  <template x-for="d in (actividad?.semana || [])" :key="d.dia">
+                    <li :class="d.activo && 'mt-week--on'"><span x-text="'DLMXJVS'[new Date(d.dia + 'T12:00').getDay()]"></span><i aria-hidden="true"></i></li>
+                  </template>
+                </ol>
+                <p class="mt-racha-aviso" x-show="avisoRacha" x-text="avisoRacha"></p>
+                <a x-show="siguientePaso" :href="urlSiguiente" class="hu2-button mt-continuar">
+                  <span x-text="textoSiguiente"></span>
+                </a>
+                <p class="mt-continuar__sub" x-show="siguientePaso" x-text="siguientePaso?.tipo === 'test' ? '12 preguntas · aprueba con 9 para llegar a la cima' : siguientePaso?.tipo === 'reto' ? 'Obligatorio para completar el módulo' : (actual ? `Módulo ${actual.id} · ${textoParada}` : '')"></p>
+              </div>
 
-          <div class="hu6-mountain-wrap">
-            <svg class="hu6-mountain" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax meet" role="img" :aria-label="ariaProgreso">
-              <defs>
-                <g id="hu6-mochila">
+              <div class="hu6-mountain-wrap">
+                <svg class="hu6-mountain" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax meet" role="img" :aria-label="ariaProgreso">
+                  <defs>
+                  <g id="hu6-mochila">
                   <path d="M-8 -33 C-11 -34 -14 -32 -14 -28 L-14 -17 Q-14 -14 -11 -14 L-8 -15 Z" fill="#39FE90"/>
                   <path d="M-12 -32 L-10 -32 L-10 -16 L-12 -16 Z" fill="#1F2222" opacity=".25"/>
                   <path d="M-14 -21 L-9 -21 L-9 -16 L-14 -16 Z" fill="#2A2E2E" opacity=".55"/>
                   <path d="M-13 -33 L-13 -35 Q-13 -36 -12 -36 L-9 -36 Q-8 -36 -8 -35 L-8 -33" fill="none" stroke="#D0D5D2" stroke-width="1"/>
-                </g>
-                <g id="hu6-piernas">
+                  </g>
+                  <g id="hu6-piernas">
                   <path d="M-6.5 -17 L-.5 -17 L-1.5 -9 L-1 -3.5 L-5.8 -3.5 L-6.7 -9 Z" fill="#8A9190"/>
                   <path d="M.5 -17 L6.5 -17 L6.6 -9 L5.8 -3.5 L1 -3.5 L1.5 -9 Z" fill="#8A9190"/>
                   <path d="M-5 -14 L-4 -6 M4 -14 L3.5 -6" fill="none" stroke="#D0D5D2" stroke-width=".7" opacity=".7"/>
                   <path d="M-6 -3.5 L-1 -3.5 L-.5 -.6 L-7 -.6 Z M1 -3.5 L6 -3.5 L7 -.6 L.5 -.6 Z" fill="#D0D5D2"/>
-                </g>
-                <g id="hu6-botas">
+                  </g>
+                  <g id="hu6-botas">
                   <path d="M-6.6 -7 L-1.4 -7 L-.8 -3 L.4 -2 L.4 0 L-7.5 0 L-7.5 -2.5 L-6.6 -3.4 Z" fill="#39FE90"/>
                   <path d="M1.4 -7 L6.6 -7 L6.6 -3.4 L7.8 -2.5 L7.8 0 L-.1 0 L-.1 -2 L1 -3 Z" fill="#39FE90"/>
                   <path d="M-7.5 -1 L.4 -1 M-.1 -1 L7.8 -1" stroke="#1F2222" stroke-width="1.1"/>
                   <path d="M-5.6 -5 L-2.5 -5 M2.4 -5 L5.5 -5" stroke="#1F2222" stroke-width=".8"/>
-                </g>
-                <g id="hu6-torso">
+                  </g>
+                  <g id="hu6-torso">
                   <path d="M-5.5 -32 L-8 -29 L-7.4 -21 L-6.3 -16 L6.3 -16 L7.4 -21 L8 -29 L5.5 -32 Z" fill="#D0D5D2"/>
                   <path d="M-5.5 -32 L-2.8 -29 L0 -31 L2.8 -29 L5.5 -32" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
                   <path d="M0 -30 L0 -17 M-6.4 -18 L6.4 -18" stroke="#8A9190" stroke-width=".75"/>
                   <path d="M3 -26 L5.8 -26 L5.4 -23 L3 -23 Z" fill="#8A9190" opacity=".8"/>
-                </g>
-                <g id="hu6-camiseta">
+                  </g>
+                  <g id="hu6-camiseta">
                   <path d="M-5.5 -32 L-8 -29 L-7.4 -21 L-6.3 -16 L6.3 -16 L7.4 -21 L8 -29 L5.5 -32 Z" fill="#1CF9FC"/>
                   <path d="M-5.5 -32 L-2.7 -29.5 L0 -31 L2.7 -29.5 L5.5 -32" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
                   <path d="M-3.5 -32 L.5 -32 L-3 -16 L-7 -16 Z" fill="#1F2222" opacity=".35"/>
                   <path d="M4 -26 L6 -26 M-5 -18 L5.5 -18" stroke="#1F2222" stroke-width=".7" opacity=".65"/>
-                </g>
-                <g id="hu6-brazos">
+                  </g>
+                  <g id="hu6-brazos">
                   <path d="M-7.4 -29 Q-10.5 -29 -11.2 -25 L-13 -19" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
                   <path d="M7.4 -29 Q10 -28.5 10.8 -25 L12.4 -21" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
                   <circle cx="-13" cy="-18" r="1.8" fill="#D0D5D2"/>
                   <circle cx="12.7" cy="-20" r="1.8" fill="#D0D5D2"/>
                   <path d="M13 -20 L16 0" stroke="#D0D5D2" stroke-width="1.6" stroke-linecap="round"/>
                   <path d="M14.3 -10 L15.2 -10 M15.5 -1 L17 -1" stroke="#8A9190" stroke-width="1" stroke-linecap="round"/>
-                </g>
-                <g id="hu6-cabeza">
+                  </g>
+                  <g id="hu6-cabeza">
                   <path d="M-2.2 -33.5 L2.2 -33.5 L2.2 -31 L-2.2 -31 Z" fill="#FFFFFF"/>
                   <ellipse cx="0" cy="-40" rx="6.5" ry="8" fill="#FFFFFF"/>
                   <circle cx="-6.2" cy="-39.2" r="1.2" fill="#D0D5D2"/>
@@ -94,131 +125,292 @@
                   <circle cx="-2.4" cy="-40" r=".55" fill="#1F2222"/>
                   <circle cx="2.4" cy="-40" r=".55" fill="#1F2222"/>
                   <path d="M0 -39.4 L-.5 -37.4 L.6 -37.4 M-1.5 -35.5 Q0 -34.5 1.5 -35.5" fill="none" stroke="#8A9190" stroke-width=".65" stroke-linecap="round"/>
-                </g>
-                <g id="hu6-gorro">
+                  </g>
+                  <g id="hu6-gorro">
                   <path d="M-6.2 -43.5 Q-6.2 -49 0 -49 Q6.2 -49 6.2 -43.5 Z" fill="#FF4950"/>
                   <path d="M-6.5 -44.2 L6.5 -44.2 L6.5 -41.5 Q0 -40.4 -6.5 -41.5 Z" fill="#FF4950"/>
                   <path d="M-5.4 -44 L5.4 -44" stroke="#1F2222" stroke-width=".8" opacity=".45"/>
                   <circle cx="0" cy="-49" r="1.6" fill="#FFFFFF"/>
-                </g>
-              </defs>
-              <polygon points="0,640 0,560 60,470 110,420 150,300 180,90 210,180 250,260 300,330 360,400 360,640" fill="#2A2E2E"/>
-              <path d="M180 625 L90 560 L250 450 L160 340 L205 225 L180 105" fill="none" stroke="#1CF9FC" stroke-width="3" stroke-dasharray="6 6" opacity="0.6"/>
-              <path :d="caminoRecorrido" fill="none" stroke="#39FE90" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="180" cy="625" r="6" fill="#39FE90"/>
-              <line x1="180" y1="105" x2="180" y2="70" stroke="#D0D5D2" stroke-width="2"/>
-              <polygon points="180,70 204,78 180,86" :fill="progreso.insignia ? '#39FE90' : '#2A2E2E'" :stroke="progreso.insignia ? 'none' : '#D0D5D2'"/>
-              <text x="180" y="24" text-anchor="middle" class="hu6-summit-label">CIMA</text>
+                  </g>
+                  </defs>
+                  <defs>
+                    <linearGradient id="mt-cielo" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#1F2222"/>
+                      <stop offset=".55" stop-color="#2A2E2E"/>
+                      <stop offset="1" stop-color="#3F4242"/>
+                    </linearGradient>
+                    <radialGradient id="mt-halo" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#D0D5D2" stop-opacity=".28"/>
+                      <stop offset="1" stop-color="#D0D5D2" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="mt-roca" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#4D5252"/>
+                      <stop offset=".5" stop-color="#3F4242"/>
+                      <stop offset="1" stop-color="#2A2E2E"/>
+                    </linearGradient>
+                    <linearGradient id="mt-lejos" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#3F4242" stop-opacity=".9"/>
+                      <stop offset="1" stop-color="#2A2E2E" stop-opacity=".9"/>
+                    </linearGradient>
+                    <linearGradient id="mt-nieve" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#F7F7F7"/>
+                      <stop offset="1" stop-color="#D0D5D2"/>
+                    </linearGradient>
+                    <linearGradient id="mt-suelo" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#2A2E2E"/>
+                      <stop offset="1" stop-color="#1F2222"/>
+                    </linearGradient>
+                    <filter id="mt-difuso" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+                  </defs>
 
-              <g x-data="{ punto: puntos[0] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
-                 @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
-                <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
-                <circle :cx="punto.x" :cy="punto.y" r="14" :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
-                        :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : 'none'"
-                        :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .5 : 1"/>
-                <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-6 0 L-2 4 L6 -5" stroke="#1F2222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <text :x="punto.x + (punto.lado === 'derecha' ? 22 : -22)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
-                      :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''" class="hu6-node-label" x-text="`M${punto.id} · ${punto.titulo}`"></text>
-                <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
-              </g>
-              <g x-data="{ punto: puntos[1] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
-                 @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
-                <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
-                <circle :cx="punto.x" :cy="punto.y" r="14" :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
-                        :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : 'none'"
-                        :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .5 : 1"/>
-                <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-6 0 L-2 4 L6 -5" stroke="#1F2222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <text :x="punto.x + (punto.lado === 'derecha' ? 22 : -22)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
-                      :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''" class="hu6-node-label" x-text="`M${punto.id} · ${punto.titulo}`"></text>
-                <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
-              </g>
-              <g x-data="{ punto: puntos[2] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
-                 @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
-                <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
-                <circle :cx="punto.x" :cy="punto.y" r="14" :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
-                        :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : 'none'"
-                        :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .5 : 1"/>
-                <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-6 0 L-2 4 L6 -5" stroke="#1F2222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <text :x="punto.x + (punto.lado === 'derecha' ? 22 : -22)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
-                      :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''" class="hu6-node-label" x-text="`M${punto.id} · ${punto.titulo}`"></text>
-                <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
-              </g>
-              <g x-data="{ punto: puntos[3] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
-                 @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
-                <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
-                <circle :cx="punto.x" :cy="punto.y" r="14" :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
-                        :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : 'none'"
-                        :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .5 : 1"/>
-                <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-6 0 L-2 4 L6 -5" stroke="#1F2222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <text :x="punto.x + (punto.lado === 'derecha' ? 22 : -22)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
-                      :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''" class="hu6-node-label" x-text="`M${punto.id} · ${punto.titulo}`"></text>
-                <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
-              </g>
+                  <g class="mt-paisaje" aria-hidden="true">
+                    <rect x="-200" y="-200" width="760" height="1040" fill="url(#mt-cielo)"/>
+                    <circle cx="292" cy="96" r="70" fill="url(#mt-halo)"/>
+                    <circle cx="292" cy="96" r="20" fill="#D0D5D2" opacity=".9"/>
+                    <circle cx="300" cy="90" r="17" fill="#2A2E2E" opacity=".55"/>
+                    <circle cx="143" cy="215" r="1.1" fill="#F7F7F7" opacity="0.51" style="animation-delay:0.6s"/>
+                    <circle cx="298" cy="178" r="0.7" fill="#F7F7F7" opacity="0.35" style="animation-delay:0.7s"/>
+                    <circle cx="67" cy="143" r="1.1" fill="#F7F7F7" opacity="0.74" style="animation-delay:0.8s"/>
+                    <circle cx="52" cy="106" r="0.7" fill="#F7F7F7" opacity="0.71" style="animation-delay:1.3s"/>
+                    <circle class="hu6-titila" cx="222" cy="181" r="0.7" fill="#F7F7F7" opacity="0.35" style="animation-delay:1.7s"/>
+                    <circle class="hu6-titila" cx="155" cy="89" r="1.4" fill="#F7F7F7" opacity="0.59" style="animation-delay:0.1s"/>
+                    <circle cx="136" cy="103" r="1.4" fill="#F7F7F7" opacity="0.65" style="animation-delay:0.3s"/>
+                    <circle class="hu6-titila" cx="35" cy="36" r="1.1" fill="#F7F7F7" opacity="0.39" style="animation-delay:1.9s"/>
+                    <circle cx="330" cy="30" r="0.9" fill="#F7F7F7" opacity="0.60" style="animation-delay:0.7s"/>
+                    <circle class="hu6-titila" cx="207" cy="249" r="1.4" fill="#F7F7F7" opacity="0.63" style="animation-delay:1.9s"/>
+                    <circle cx="157" cy="248" r="0.7" fill="#F7F7F7" opacity="0.46" style="animation-delay:1.0s"/>
+                    <circle cx="292" cy="227" r="1.1" fill="#F7F7F7" opacity="0.48" style="animation-delay:0.0s"/>
+                    <circle cx="99" cy="25" r="0.7" fill="#F7F7F7" opacity="0.29" style="animation-delay:0.7s"/>
+                    <circle cx="276" cy="152" r="0.9" fill="#F7F7F7" opacity="0.57" style="animation-delay:2.5s"/>
+                    <circle cx="338" cy="152" r="0.7" fill="#F7F7F7" opacity="0.65" style="animation-delay:0.2s"/>
+                    <circle cx="285" cy="208" r="0.9" fill="#F7F7F7" opacity="0.46" style="animation-delay:1.3s"/>
+                    <circle class="hu6-titila" cx="340" cy="82" r="1.1" fill="#F7F7F7" opacity="0.74" style="animation-delay:0.3s"/>
+                    <circle cx="129" cy="137" r="1.1" fill="#F7F7F7" opacity="0.47" style="animation-delay:1.9s"/>
+                    <circle cx="297" cy="243" r="0.7" fill="#F7F7F7" opacity="0.45" style="animation-delay:1.8s"/>
+                    <circle cx="283" cy="173" r="0.7" fill="#F7F7F7" opacity="0.69" style="animation-delay:2.8s"/>
+                    <circle cx="8" cy="96" r="1.1" fill="#F7F7F7" opacity="0.29" style="animation-delay:0.2s"/>
+                    <circle cx="237" cy="130" r="1.1" fill="#F7F7F7" opacity="0.51" style="animation-delay:1.3s"/>
+                    <circle cx="172" cy="212" r="0.7" fill="#F7F7F7" opacity="0.70" style="animation-delay:0.5s"/>
+                    <circle cx="352" cy="140" r="0.7" fill="#F7F7F7" opacity="0.51" style="animation-delay:1.2s"/>
+                    <circle cx="215" cy="119" r="0.9" fill="#F7F7F7" opacity="0.73" style="animation-delay:2.5s"/>
+                    <circle class="hu6-titila" cx="237" cy="142" r="1.4" fill="#F7F7F7" opacity="0.47" style="animation-delay:1.3s"/>
+                    <circle class="hu6-titila" cx="85" cy="157" r="0.7" fill="#F7F7F7" opacity="0.65" style="animation-delay:1.8s"/>
+                    <circle cx="52" cy="217" r="1.4" fill="#F7F7F7" opacity="0.72" style="animation-delay:2.2s"/>
+                    <circle cx="265" cy="226" r="1.1" fill="#F7F7F7" opacity="0.45" style="animation-delay:2.2s"/>
+                    <circle cx="152" cy="162" r="0.7" fill="#F7F7F7" opacity="0.51" style="animation-delay:2.3s"/>
+                    <circle cx="340" cy="228" r="0.7" fill="#F7F7F7" opacity="0.28" style="animation-delay:2.4s"/>
+                    <circle cx="348" cy="203" r="1.4" fill="#F7F7F7" opacity="0.47" style="animation-delay:0.3s"/>
+                    <circle class="hu6-titila" cx="272" cy="136" r="1.4" fill="#F7F7F7" opacity="0.26" style="animation-delay:1.3s"/>
+                    <circle cx="251" cy="217" r="1.1" fill="#F7F7F7" opacity="0.28" style="animation-delay:2.5s"/>
+                    <path d="M-10 300 C 20 280, 40 250, 70 262 C 95 272, 110 220, 140 214 C 170 208, 200 236, 230 222 C 255 210, 270 170, 300 178 C 325 185, 340 205, 370 214 V 640 H -10 Z" fill="url(#mt-lejos)" opacity=".8"/>
+                    <path d="M-10 400 C 25 380, 50 350, 85 362 C 115 372, 130 330, 160 345 C 200 365, 235 330, 270 300 C 300 276, 330 300, 370 318 V 640 H -10 Z" fill="#2A2E2E"/>
+                    <ellipse class="mt-niebla" cx="120" cy="392" rx="140" ry="10" fill="#D0D5D2" opacity=".08" filter="url(#mt-difuso)"/>
+                    <path d="M-10 565 C 30 520, 75 455, 112 412 C 135 370, 150 270, 163 190 C 170 145, 175 112, 180 94 C 186 110, 196 138, 208 168 C 226 214, 250 254, 282 300 C 312 344, 340 378, 370 398 V 640 H -10 Z" fill="url(#mt-roca)"/>
+                    <path d="M180 94 C 186 110, 196 138, 208 168 C 226 214, 250 254, 282 300 C 312 344, 340 378, 370 398 V 640 H 270 C 245 520, 215 380, 196 250 C 190 190, 185 130, 180 94 Z" fill="#1F2222" opacity=".28"/>
+                    <path d="M180 94 C 186 110, 196 138, 207 166 C 200 160, 195 171, 188 164 C 182 175, 175 167, 169 177 C 166 171, 163 174, 160 180 C 165 150, 171 122, 180 94 Z" fill="url(#mt-nieve)"/>
+                    <path d="M126 300 C 132 292, 140 290, 146 296 C 140 296, 134 300, 126 300 Z M 236 238 C 242 232, 250 232, 256 240 C 250 238, 243 238, 236 238 Z" fill="#D0D5D2" opacity=".35"/>
+                    <ellipse class="mt-niebla mt-niebla--lenta" cx="260" cy="330" rx="120" ry="9" fill="#D0D5D2" opacity=".07" filter="url(#mt-difuso)"/>
+                    <ellipse class="mt-niebla" cx="90" cy="520" rx="150" ry="12" fill="#D0D5D2" opacity=".06" filter="url(#mt-difuso)"/>
+                    <path d="M-10 600 C 20 578, 55 572, 95 590 C 115 600, 125 620, 135 650 H -10 Z" fill="url(#mt-suelo)"/>
+                    <path d="M250 650 C 262 615, 290 592, 325 590 C 345 589, 360 596, 370 600 V 650 Z" fill="url(#mt-suelo)"/>
+                    <g fill="#1F2222">
+                      <path d="M22 600 L 32 568 L 42 600 Z M 26 584 L 32 560 L 38 584 Z"/>
+                      <path d="M52 604 L 60 580 L 68 604 Z"/>
+                      <path d="M300 598 L 312 562 L 324 598 Z M 305 580 L 312 552 L 319 580 Z"/>
+                      <path d="M334 600 L 342 578 L 350 600 Z"/>
+                    </g>
+                  </g>
 
-              <g id="montanista" :transform="`translate(${pos.x}, ${pos.y - 16})`" aria-hidden="true">
-                <g class="hu6-sway">
-                  <g data-capa="mochila" x-show="equipado('mochila')"><use href="#hu6-mochila"/></g>
-                  <g data-capa="piernas"><use href="#hu6-piernas"/></g>
-                  <g data-capa="botas" x-show="equipado('botas')"><use href="#hu6-botas"/></g>
-                  <g data-capa="torso"><use href="#hu6-torso"/></g>
-                  <g data-capa="camiseta" x-show="equipado('camiseta')"><use href="#hu6-camiseta"/></g>
-                  <g data-capa="brazos"><use href="#hu6-brazos"/></g>
-                  <g data-capa="cabeza"><use href="#hu6-cabeza"/></g>
-                  <g data-capa="gorro" x-show="equipado('gorro')"><use href="#hu6-gorro"/></g>
-                </g>
-              </g>
-            </svg>
-            <ol class="hu6-sr-only" aria-label="Paradas del curso">
-              <template x-for="moduloItem in progreso.modulos" :key="moduloItem.id">
-                <li x-text="`Módulo ${moduloItem.id}, ${moduloItem.titulo}: ${nombreEstado(moduloItem)}`"></li>
-              </template>
-            </ol>
+                  <!-- Camino: pendiente punteado, recorrido en verde -->
+                  <path d="M180 625 L90 560 L250 450 L160 340 L205 225 L180 105" fill="none" stroke="#D0D5D2" stroke-width="2.5" stroke-dasharray="0.1 8" stroke-linecap="round" opacity=".55"/>
+                  <path :d="caminoRecorrido" fill="none" stroke="#39FE90" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="180" cy="625" r="6" fill="#39FE90"/>
+
+                  <!-- Cima -->
+                  <line x1="180" y1="98" x2="180" y2="62" stroke="#F7F7F7" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M181 63 L 204 70 L 181 78 Z" :fill="progreso.insignia ? '#39FE90' : '#FF4950'"/>
+                  <text x="180" y="44" text-anchor="middle" class="hu6-summit-label">CIMA</text>
+
+                  <g x-data="{ punto: puntos[0] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
+                     @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
+                    <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
+                    <circle x-show="modulo(punto.id).estado === 'actual' && videosActual.length" :cx="punto.x" :cy="punto.y" r="27" fill="none"
+                            stroke="#39FE90" stroke-width="3" stroke-linecap="round" :stroke-dasharray="arcoParada"
+                            :transform="`rotate(-90 ${punto.x} ${punto.y})`" class="mt-arco"><title x-text="textoParada"></title></circle>
+                    <circle :cx="punto.x" :cy="punto.y" r="13"
+                            :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
+                            :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : '#1F2222'"
+                            :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .6 : 1"/>
+                    <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-5.5 0 L-1.8 3.6 L5.5 -4.5" stroke="#1F2222" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''">
+                      <rect :x="punto.lado === 'derecha' ? punto.x + 20 : punto.x - 20 - (`${punto.titulo}`.length * 6.2 + 34)" :y="punto.y - 11" rx="11"
+                            :width="`${punto.titulo}`.length * 6.2 + 34" height="22" fill="#1F2222" opacity=".78"/>
+                      <text :x="punto.x + (punto.lado === 'derecha' ? 30 : -30)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
+                            class="hu6-node-label"><tspan class="hu6-node-label__num" x-text="`M${punto.id}`"></tspan><tspan x-text="` ${punto.titulo}`"></tspan></text>
+                    </g>
+                    <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
+                  </g>
+                  <g x-data="{ punto: puntos[1] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
+                     @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
+                    <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
+                    <circle x-show="modulo(punto.id).estado === 'actual' && videosActual.length" :cx="punto.x" :cy="punto.y" r="27" fill="none"
+                            stroke="#39FE90" stroke-width="3" stroke-linecap="round" :stroke-dasharray="arcoParada"
+                            :transform="`rotate(-90 ${punto.x} ${punto.y})`" class="mt-arco"><title x-text="textoParada"></title></circle>
+                    <circle :cx="punto.x" :cy="punto.y" r="13"
+                            :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
+                            :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : '#1F2222'"
+                            :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .6 : 1"/>
+                    <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-5.5 0 L-1.8 3.6 L5.5 -4.5" stroke="#1F2222" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''">
+                      <rect :x="punto.lado === 'derecha' ? punto.x + 20 : punto.x - 20 - (`${punto.titulo}`.length * 6.2 + 34)" :y="punto.y - 11" rx="11"
+                            :width="`${punto.titulo}`.length * 6.2 + 34" height="22" fill="#1F2222" opacity=".78"/>
+                      <text :x="punto.x + (punto.lado === 'derecha' ? 30 : -30)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
+                            class="hu6-node-label"><tspan class="hu6-node-label__num" x-text="`M${punto.id}`"></tspan><tspan x-text="` ${punto.titulo}`"></tspan></text>
+                    </g>
+                    <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
+                  </g>
+                  <g x-data="{ punto: puntos[2] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
+                     @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
+                    <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
+                    <circle x-show="modulo(punto.id).estado === 'actual' && videosActual.length" :cx="punto.x" :cy="punto.y" r="27" fill="none"
+                            stroke="#39FE90" stroke-width="3" stroke-linecap="round" :stroke-dasharray="arcoParada"
+                            :transform="`rotate(-90 ${punto.x} ${punto.y})`" class="mt-arco"><title x-text="textoParada"></title></circle>
+                    <circle :cx="punto.x" :cy="punto.y" r="13"
+                            :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
+                            :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : '#1F2222'"
+                            :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .6 : 1"/>
+                    <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-5.5 0 L-1.8 3.6 L5.5 -4.5" stroke="#1F2222" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''">
+                      <rect :x="punto.lado === 'derecha' ? punto.x + 20 : punto.x - 20 - (`${punto.titulo}`.length * 6.2 + 34)" :y="punto.y - 11" rx="11"
+                            :width="`${punto.titulo}`.length * 6.2 + 34" height="22" fill="#1F2222" opacity=".78"/>
+                      <text :x="punto.x + (punto.lado === 'derecha' ? 30 : -30)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
+                            class="hu6-node-label"><tspan class="hu6-node-label__num" x-text="`M${punto.id}`"></tspan><tspan x-text="` ${punto.titulo}`"></tspan></text>
+                    </g>
+                    <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
+                  </g>
+                  <g x-data="{ punto: puntos[3] }" role="button" tabindex="0" class="hu6-node" :aria-label="`Módulo ${punto.id}, ${punto.titulo}, ${nombreEstado(modulo(punto.id))}`"
+                     @click="seleccionarParada(punto.id)" @keydown.enter.prevent="seleccionarParada(punto.id)" @keydown.space.prevent="seleccionarParada(punto.id)">
+                    <circle x-show="modulo(punto.id).estado === 'actual'" :cx="punto.x" :cy="punto.y" r="22" fill="#39FE90" class="hu6-glow"/>
+                    <circle x-show="modulo(punto.id).estado === 'actual' && videosActual.length" :cx="punto.x" :cy="punto.y" r="27" fill="none"
+                            stroke="#39FE90" stroke-width="3" stroke-linecap="round" :stroke-dasharray="arcoParada"
+                            :transform="`rotate(-90 ${punto.x} ${punto.y})`" class="mt-arco"><title x-text="textoParada"></title></circle>
+                    <circle :cx="punto.x" :cy="punto.y" r="13"
+                            :fill="modulo(punto.id).estado === 'completado' ? '#39FE90' : modulo(punto.id).estado === 'actual' ? '#1F2222' : '#2A2E2E'"
+                            :stroke="modulo(punto.id).estado === 'actual' ? '#39FE90' : modulo(punto.id).estado === 'bloqueado' ? '#D0D5D2' : '#1F2222'"
+                            :stroke-width="modulo(punto.id).estado === 'actual' ? 3 : 2" :opacity="modulo(punto.id).estado === 'bloqueado' ? .6 : 1"/>
+                    <path x-show="modulo(punto.id).estado === 'completado'" :transform="`translate(${punto.x}, ${punto.y})`" d="M-5.5 0 L-1.8 3.6 L5.5 -4.5" stroke="#1F2222" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g :class="modulo(punto.id).estado === 'bloqueado' ? 'hu6-label--locked' : ''">
+                      <rect :x="punto.lado === 'derecha' ? punto.x + 20 : punto.x - 20 - (`${punto.titulo}`.length * 6.2 + 34)" :y="punto.y - 11" rx="11"
+                            :width="`${punto.titulo}`.length * 6.2 + 34" height="22" fill="#1F2222" opacity=".78"/>
+                      <text :x="punto.x + (punto.lado === 'derecha' ? 30 : -30)" :y="punto.y + 4" :text-anchor="punto.lado === 'derecha' ? 'start' : 'end'"
+                            class="hu6-node-label"><tspan class="hu6-node-label__num" x-text="`M${punto.id}`"></tspan><tspan x-text="` ${punto.titulo}`"></tspan></text>
+                    </g>
+                    <circle :cx="punto.x" :cy="punto.y" r="26" fill="transparent" class="hu6-hit"/>
+                  </g>
+
+                  <g id="montanista" :transform="`translate(${pos.x}, ${pos.y - 12}) scale(1.6)`" aria-hidden="true">
+                    <ellipse cx="0" cy="0.5" rx="9" ry="2" fill="#1F2222" opacity=".45"/>
+                    <g class="hu6-sway">
+                      <g data-capa="mochila" x-show="equipado('mochila')"><use href="#hu6-mochila"/></g>
+                      <g data-capa="piernas"><use href="#hu6-piernas"/></g>
+                      <g data-capa="botas" x-show="equipado('botas')"><use href="#hu6-botas"/></g>
+                      <g data-capa="torso"><use href="#hu6-torso"/></g>
+                      <g data-capa="camiseta" x-show="equipado('camiseta')"><use href="#hu6-camiseta"/></g>
+                      <g data-capa="brazos"><use href="#hu6-brazos"/></g>
+                      <g data-capa="cabeza"><use href="#hu6-cabeza"/></g>
+                      <g data-capa="gorro" x-show="equipado('gorro')"><use href="#hu6-gorro"/></g>
+                    </g>
+                  </g>
+                </svg>
+                <ol class="hu6-sr-only" aria-label="Paradas del curso">
+                  <template x-for="moduloItem in progreso.modulos" :key="moduloItem.id">
+                    <li x-text="`Módulo ${moduloItem.id}, ${moduloItem.titulo}: ${nombreEstado(moduloItem)}`"></li>
+                  </template>
+                </ol>
+              </div>
+            </div>
           </div>
 
-          <div class="hu6-content">
-            <p x-show="aviso" x-text="aviso" class="hu6-notice" role="status"></p>
-            <section x-show="detalle" class="hu6-detail" aria-live="polite" aria-label="Información del módulo">
-              <p class="hu6-eyebrow" x-text="detalle ? `MÓDULO_0${detalle.id} · ${nombreEstado(detalle)}` : ''"></p>
-              <h2 x-text="detalle?.titulo"></h2>
-              <p x-text="detalle?.saltado ? 'Este módulo opcional se saltó: no desbloqueó su objeto.' : detalle?.estado === 'completado' ? 'Etapa completada.' : 'Esta es tu parada actual.'"></p>
-              <p x-text="detalle ? `Recompensa: ${puntos[detalle.id - 1].nombreObjeto}` : ''"></p>
-              <a href="/itinerario.html" class="hu6-text-link">Consultar itinerario <span aria-hidden="true">↗</span></a>
+          <!-- Cuerpo claro: el módulo elegido y sus vídeos -->
+          <div class="hu2-shell mt-body">
+            <p x-show="aviso" x-text="aviso" class="mt-notice" role="status"></p>
+            <section x-show="detalle" class="hu2-module mt-detail" aria-live="polite" aria-label="Información del módulo">
+              <div class="hu2-module__top">
+                <p class="hu2-module__id" x-text="detalle ? `MÓDULO_0${detalle.id}` : ''"></p>
+                <span class="mt-tags">
+                  <span class="hu2-module__status" :class="planModulo.tipo === 'recomendado' && 'hu2-module__status--recommended'" x-text="planModulo.tipo === 'opcional' ? 'Opcional para ti' : 'Recomendado'"></span>
+                  <span class="hu2-module__status" :class="detalle?.estado === 'actual' && 'hu2-module__status--recommended'" x-text="detalle ? nombreEstado(detalle) : ''"></span>
+                </span>
+              </div>
+              <h2 class="hu2-module__title" x-text="detalle?.titulo"></h2>
+              <p x-show="planModulo.motivo" class="hu2-module__reason" x-text="planModulo.motivo"></p>
+              <p x-show="detalle?.estado === 'bloqueado'" class="mt-ahead">Aún no has llegado a esta parada, pero puedes adelantar: si ya lo sabes, haz el test previo de cada vídeo.</p>
+              <p class="hu2-module__reason" x-text="detalle?.saltado ? 'Este módulo opcional se saltó: no desbloqueó su objeto.' : detalle ? `Recompensa al completarlo: ${puntos[detalle.id - 1].nombreObjeto}` : ''"></p>
+              <ul class="hu2-videos" x-show="videosModulo.length">
+                <template x-for="v in videosModulo" :key="v.id">
+                  <li>
+                    <a :href="`/video.html?v=${encodeURIComponent(v.id)}`" class="hu2-video mt-video" :class="v.completado && 'mt-video--hecho'">
+                      <span class="mt-video__check" aria-hidden="true" x-text="v.completado ? '✓' : ''"></span>
+                      <span class="hu2-video__title" x-text="v.titulo"></span>
+                      <span x-show="v.tipo === 'opcional'" class="hu2-video__tag">Opcional</span>
+                      <span class="hu2-video__tag" x-text="`${v.minutos} min`"></span>
+                    </a>
+                  </li>
+                </template>
+              </ul>
+              <a x-show="detalle?.reto_video_id" :href="`/video.html?v=${encodeURIComponent(detalle?.reto_video_id || '')}&reto=1`"
+                 class="hu2-video mt-video mt-reto" :class="detalle?.reto_aprobado && 'mt-video--hecho'">
+                <span class="mt-video__check" aria-hidden="true" x-text="detalle?.reto_aprobado ? '✓' : '★'"></span>
+                <span class="hu2-video__title">Reto del módulo</span>
+                <span class="hu2-video__tag" x-text="detalle?.reto_aprobado ? 'Aprobado' : 'Obligatorio'"></span>
+              </a>
+              <a x-show="siguienteVideo && detalle?.id !== actual?.id" :href="`/video.html?v=${encodeURIComponent(siguienteVideo?.id || '')}`" class="hu2-button mt-cta"
+                 x-text="`${detalle?.estado === 'bloqueado' ? 'Adelantar' : 'Continuar'}: ${siguienteVideo?.titulo || ''}`"></a>
             </section>
-            <div class="hu6-actions">
-              <button type="button" class="hu6-button" x-ref="botonEquipo" @click="abrirEquipo()">Mi montañista <span aria-hidden="true">↗</span></button>
+
+            <div class="mt-actions">
+              <button type="button" class="hu2-button hu2-button--secondary" x-ref="botonEquipo" @click="abrirEquipo()">Mi montañista</button>
+              <a href="/itinerario.html" class="hu2-button hu2-button--secondary">Ver itinerario</a>
             </div>
+            <template x-if="demo">
             <section class="hu6-demo" aria-labelledby="hu6-demo-title">
-              <div class="hu6-demo__head"><span class="hu6-demo__rule" aria-hidden="true"></span><h2 id="hu6-demo-title">Modo demostración</h2></div>
-              <p>Prueba estados de progreso. Los cambios se reinician al recargar.</p>
-              <label for="hu6-scenario">Estado de prueba</label>
-              <select id="hu6-scenario" x-model="escenario" @change="cambiarEscenario()" :disabled="moviendo">
-                <template x-for="item in escenarios" :key="item.id"><option :value="item.id" x-text="item.nombre"></option></template>
-              </select>
-              <button type="button" class="hu6-button hu6-button--secondary" x-ref="botonDemoCompletar" x-show="actual" :disabled="moviendo" @click="simularCompletar()" x-text="moviendo ? 'Subiendo…' : 'Simular módulo completado'"></button>
-              <button type="button" class="hu6-text-button" x-show="actual?.tipo === 'opcional'" :disabled="moviendo" @click="simularCompletar(true)">Simular salto de módulo opcional</button>
+              <h2 id="hu6-demo-title">Modo demostración</h2>
+              <p class="vid-small">Prueba estados de progreso. Los cambios se reinician al recargar.</p>
+              <label class="academy-field" for="hu6-scenario">Estado de prueba
+                <select id="hu6-scenario" class="academy-input" x-model="escenario" @change="cambiarEscenario()" :disabled="moviendo">
+                  <template x-for="item in escenarios" :key="item.id"><option :value="item.id" x-text="item.nombre"></option></template>
+                </select>
+              </label>
+              <button type="button" class="hu2-button" x-ref="botonDemoCompletar" x-show="actual" :disabled="moviendo" @click="simularCompletar()" x-text="moviendo ? 'Subiendo…' : 'Simular módulo completado'"></button>
+              <button type="button" class="hu2-text-action" x-show="actual?.tipo === 'opcional'" :disabled="moviendo" @click="simularCompletar(true)">Simular salto de módulo opcional</button>
             </section>
+            </template>
           </div>
         </section>
 
-        <section x-show="vista === 'equipo'" class="hu6-equipment hu6-screen" aria-labelledby="hu6-equipo-titulo">
-          <div class="hu6-content">
-            <button type="button" class="hu6-text-button hu6-return" @click="volverMontana()"><span aria-hidden="true">←</span> Volver a la montaña</button>
-            <p class="hu6-eyebrow">TU PERSONAJE</p>
-            <h1 id="hu6-equipo-titulo" tabindex="-1" x-ref="tituloEquipo">Mi montañista<span class="hu6-accent">.</span></h1>
-            <p class="hu6-lead">Equipa lo que has ganado al completar módulos.</p>
-            <div class="hu6-preview">
-              <svg viewBox="-25 -56 50 66" role="img" aria-label="Vista previa del montañista con los objetos equipados">
-                <g x-show="equipado('mochila')"><use href="#hu6-mochila"/></g><use href="#hu6-piernas"/>
-                <g x-show="equipado('botas')"><use href="#hu6-botas"/></g><use href="#hu6-torso"/>
-                <g x-show="equipado('camiseta')"><use href="#hu6-camiseta"/></g><use href="#hu6-brazos"/><use href="#hu6-cabeza"/>
-                <g x-show="equipado('gorro')"><use href="#hu6-gorro"/></g>
-              </svg>
+        <!-- Mi montañista -->
+        <section x-show="vista === 'equipo'" aria-labelledby="hu6-equipo-titulo">
+          <div class="mt-stage">
+            <div class="hu2-shell mt-stage__inner">
+              <button type="button" class="hu2-back mt-return" @click="volverMontana()"><span class="hu2-back__arrow" aria-hidden="true">←</span> Volver a la montaña</button>
+              <h1 id="hu6-equipo-titulo" tabindex="-1" x-ref="tituloEquipo" class="mt-title">Mi montañista</h1>
+              <p class="mt-next">Equipa lo que has ganado al completar módulos.</p>
+              <div class="mt-preview">
+                <svg viewBox="-25 -56 50 66" role="img" aria-label="Vista previa del montañista con los objetos equipados">
+                  <g x-show="equipado('mochila')"><use href="#hu6-mochila"/></g><use href="#hu6-piernas"/>
+                  <g x-show="equipado('botas')"><use href="#hu6-botas"/></g><use href="#hu6-torso"/>
+                  <g x-show="equipado('camiseta')"><use href="#hu6-camiseta"/></g><use href="#hu6-brazos"/><use href="#hu6-cabeza"/>
+                  <g x-show="equipado('gorro')"><use href="#hu6-gorro"/></g>
+                </svg>
+              </div>
             </div>
-            <h2 class="hu6-equipment__subtitle">Tu equipo</h2>
-            <div class="hu6-items">
+          </div>
+          <div class="hu2-shell mt-body">
+            <div class="hu2-section__heading"><h2>Tu equipo</h2><span class="hu2-section__rule" aria-hidden="true"></span></div>
+            <div class="mt-items">
               <template x-for="punto in puntos" :key="punto.objeto">
-                <div class="hu6-item" :class="!objeto(punto.objeto).desbloqueado && 'hu6-item--locked'">
-                  <svg viewBox="-18 -52 36 56" aria-hidden="true"><use :href="`#hu6-${punto.objeto}`"/></svg>
+                <div class="mt-item" :class="!objeto(punto.objeto).desbloqueado && 'mt-item--locked'">
+                  <div class="mt-item__img"><svg viewBox="-18 -52 36 56" aria-hidden="true"><use :href="`#hu6-${punto.objeto}`"/></svg></div>
                   <h3 x-text="punto.nombreObjeto"></h3>
                   <p x-show="!objeto(punto.objeto).desbloqueado" x-text="`Completa el módulo ${punto.id}`"></p>
                   <button type="button" role="switch" :aria-checked="equipado(punto.objeto)" :aria-label="`${equipado(punto.objeto) ? 'Quitar' : 'Equipar'} ${punto.nombreObjeto}`"
@@ -228,31 +420,39 @@
                 </div>
               </template>
             </div>
-            <p x-show="aviso" x-text="aviso" role="status" class="hu6-notice"></p>
-            <p x-show="progreso.insignia" class="hu6-badge"><span aria-hidden="true">✦</span> Insignia del curso conseguida</p>
+            <p x-show="aviso" x-text="aviso" role="status" class="mt-notice"></p>
+            <p x-show="progreso.insignia" class="mt-badge"><span aria-hidden="true">✦</span> Insignia del curso conseguida</p>
           </div>
         </section>
       </div>
       </template>
     </main>
 
-    <div x-cloak x-show="hoja" class="hu6-sheet-backdrop" @keydown="teclaHoja($event)" @click.self="cerrarHoja()">
-      <section role="dialog" aria-modal="true" aria-labelledby="hu6-sheet-title" class="hu6-sheet" x-ref="dialogoHoja">
-        <p class="hu6-eyebrow">NUEVA RECOMPENSA</p>
+    <div x-cloak x-show="hoja" class="mt-sheet-backdrop" @keydown="teclaHoja($event)" @click.self="cerrarHoja()">
+      <section role="dialog" aria-modal="true" aria-labelledby="hu6-sheet-title" class="mt-sheet" x-ref="dialogoHoja">
+        <div class="mt-sheet__art">
+          <svg viewBox="-25 -56 50 66" role="img" aria-label="Vista previa del montañista con la nueva recompensa">
+            <g x-show="equipado('mochila') || hoja?.id === 'mochila'"><use href="#hu6-mochila"/></g><use href="#hu6-piernas"/>
+            <g x-show="equipado('botas') || hoja?.id === 'botas'"><use href="#hu6-botas"/></g><use href="#hu6-torso"/>
+            <g x-show="equipado('camiseta') || hoja?.id === 'camiseta'"><use href="#hu6-camiseta"/></g><use href="#hu6-brazos"/><use href="#hu6-cabeza"/>
+            <g x-show="equipado('gorro') || hoja?.id === 'gorro'"><use href="#hu6-gorro"/></g>
+          </svg>
+        </div>
+        <p class="mt-eyebrow mt-eyebrow--dark">Nueva recompensa</p>
         <h2 id="hu6-sheet-title" tabindex="-1" x-ref="tituloHoja" x-text="hoja?.insignia ? '¡Has llegado a la cima! Insignia del curso conseguida' : `¡Has desbloqueado: ${hoja?.nombre}!`"></h2>
-        <p x-show="hoja?.insignia" class="hu6-sheet__extra">También has desbloqueado la mochila.</p>
-        <svg viewBox="-25 -56 50 66" role="img" aria-label="Vista previa del montañista con la nueva recompensa">
-          <g x-show="equipado('mochila') || hoja?.id === 'mochila'"><use href="#hu6-mochila"/></g><use href="#hu6-piernas"/>
-          <g x-show="equipado('botas') || hoja?.id === 'botas'"><use href="#hu6-botas"/></g><use href="#hu6-torso"/>
-          <g x-show="equipado('camiseta') || hoja?.id === 'camiseta'"><use href="#hu6-camiseta"/></g><use href="#hu6-brazos"/><use href="#hu6-cabeza"/>
-          <g x-show="equipado('gorro') || hoja?.id === 'gorro'"><use href="#hu6-gorro"/></g>
-        </svg>
-        <div class="hu6-sheet__actions">
-          <button type="button" class="hu6-button" @click="equiparRecompensa()" :disabled="Boolean(guardando)">Equipar</button>
-          <button type="button" class="hu6-button hu6-button--secondary" @click="cerrarHoja()">Más tarde</button>
+        <p x-show="hoja?.insignia" class="vid-small">También has desbloqueado la mochila.</p>
+        <div class="mt-sheet__actions">
+          <button type="button" class="hu2-button" @click="equiparRecompensa()" :disabled="Boolean(guardando)">Equipar</button>
+          <button type="button" class="hu2-button hu2-button--secondary" @click="cerrarHoja()">Más tarde</button>
         </div>
       </section>
     </div>
   </div>
+  <nav class="tabbar" aria-label="Navegación principal">
+    <a href="/montana.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L10 7 L14 13 L16 10 L21 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Montaña</a>
+    <a href="/itinerario.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan</a>
+    <a href="/repaso.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Repaso</a>
+    <a href="/cuenta.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Perfil</a>
+  </nav>
 </body>
 </html>

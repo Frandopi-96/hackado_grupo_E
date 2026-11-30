@@ -67,6 +67,21 @@ def ver_video(video_id: str, alumno: dict = Depends(alumno_actual),
     }
 
 
+@router.post("/{video_id}/visto")
+def marcar_visto(video_id: str, alumno: dict = Depends(alumno_actual),
+                 conn: psycopg.Connection = Depends(get_conn)) -> dict:
+    """HU3: el alumno ha llegado al final del vídeo. Lo da por completado (vía 'video')."""
+    _video(video_id)
+    nuevo = conn.execute(
+        """INSERT INTO video_completado (alumno_id, video_id, via) VALUES (%s, %s, 'video')
+           ON CONFLICT (alumno_id, video_id) DO NOTHING RETURNING video_id""",
+        (alumno["id"], video_id),
+    ).fetchone()
+    if nuevo:
+        almacen.registrar_eventos(str(alumno["id"]), [{"tipo": "video_completado", "video_id": video_id, "valor": 1}])
+    return {"completado": True}
+
+
 @router.get("/{video_id}/test")
 def abrir_test(video_id: str, alumno: dict = Depends(alumno_actual)) -> dict:
     """Preguntas del test previo, SIN la respuesta correcta ni la explicación.

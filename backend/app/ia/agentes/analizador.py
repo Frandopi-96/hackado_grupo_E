@@ -18,16 +18,21 @@ Ficha semanal por alumno para los 6 tutores.
 - Contenido que cuesta (agentes/analizador_contenido.md): el mismo informe dice qué
   fragmentos del curso cuestan más, con números agregados por el código y sin nada por
   alumno, y propone FAQ en borrador para el creador. Sin datos suficientes, sin IA.
+- Lectura de las gráficas del panel (agentes/analizador_panel.md): qué dicen la retención por
+  sección, el fallo por vídeo y la actividad, con hasta 3 acciones para el tutor. Solo agregados
+  del grupo; cada porcentaje que cite se comprueba contra los datos. Sin datos o si la IA falla,
+  la escriben unas reglas de código.
 """
 
 from __future__ import annotations
 
-import logging
-
 import json
+import logging
+import re
 import time
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -71,7 +76,10 @@ class SemanaAlumno(BaseModel):
     minutos_estudio: int = 0
     videos_completados: int = 0
     fragmentos_vistos: int = 0
-    saltos_video: int = 0                 # veces que adelantó el vídeo sin ver el fragmento
+    saltos_video: int = 0                 # secciones del vídeo que se saltó (botón, barra o teclado)
+    secciones_terminadas: int = 0         # secciones del vídeo que llegó a reproducir hasta su final
+    visto_medio_pct: int | None = None    # de media, qué parte de cada sección vio de verdad
+    salta_y_falla: int = 0                # secciones que se saltó y cuya pregunta después falló
     tests_previos_aprobados: int = 0      # vídeos dados por vistos con el test previo (HU4)
     opcionales_saltados: int = 0
     # Resultados
@@ -134,8 +142,11 @@ def alertas(a: SemanaAlumno, hoy: date) -> tuple[str, list[str]]:
             ambar.append(f"Acierta el {tasa:.0%} de las preguntas")
     if a.notas_retos and sum(a.notas_retos) / len(a.notas_retos) < 5:
         ambar.append("Suspende los mini retos de media")
-    if a.fragmentos_vistos and a.saltos_video / max(a.fragmentos_vistos, 1) > 0.5:
-        ambar.append("Adelanta los vídeos a menudo")
+    secciones = a.secciones_terminadas + a.saltos_video
+    if a.saltos_video >= 3 and a.saltos_video / max(secciones, 1) > 0.5:
+        ambar.append(f"Se salta {a.saltos_video} de {secciones} secciones del vídeo")
+    if a.salta_y_falla >= 2:
+        ambar.append(f"Se salta partes del vídeo y luego falla sus preguntas ({a.salta_y_falla} veces)")
     if any(d.tipo == "necesita_tutor" or privacidad.senales_de_riesgo(d.texto) for d in a.dudas):
         rojo.append("En sus dudas pidió ayuda o mostró señales de abandono o malestar")
     nivel = "rojo" if rojo else "ambar" if ambar else "verde"
@@ -163,7 +174,9 @@ def _para_ia(alias: str, a: SemanaAlumno, nivel: str, motivos: list[str], hoy: d
             "dias_activos_semana": a.dias_activos, "dias_desde_ultima_actividad": hace(a.ultima_actividad),
             "sesiones": a.sesiones, "minutos_estudio": a.minutos_estudio,
             "videos_completados": a.videos_completados, "fragmentos_vistos": a.fragmentos_vistos,
-            "saltos_video": a.saltos_video, "tests_previos_aprobados": a.tests_previos_aprobados,
+            "saltos_video": a.saltos_video, "secciones_terminadas": a.secciones_terminadas,
+            "visto_medio_pct": a.visto_medio_pct, "salta_y_falla": a.salta_y_falla,
+            "tests_previos_aprobados": a.tests_previos_aprobados,
             "opcionales_saltados": a.opcionales_saltados,
         },
         "resultados": {
@@ -236,6 +249,12 @@ def construir_semana(alumno_id: str, hoy: date | None = None) -> SemanaAlumno:
     fallos = Counter(titulo(e["video_id"]) for e in respuestas if e["valor"] < 1)
     tarjetas = [e for e in eventos if e["tipo"] == "tarjeta"]
     videos_vistos = {e["video_id"] for e in eventos if e["tipo"] == "video_completado"}
+    # Cuánto ve de verdad: cada sección que deja atrás manda la parte que vio (fragmento_visto) y,
+    # si adelantó, la parte que se saltó (salto_video). Saltar y fallar no es lo mismo que saltar
+    # algo que ya se sabe: por eso se cruzan los saltos con las preguntas de esa misma sección.
+    vistos = [e for e in eventos if e["tipo"] == "fragmento_visto"]
+    saltados = {e["fragmento_id"] for e in eventos if e["tipo"] == "salto_video" and e["fragmento_id"]}
+    fallados = {e["fragmento_id"] for e in respuestas if e["valor"] < 1}
     modulos = [catalogo.video(v)["modulo_id"] for v in videos_vistos | {e["video_id"] for e in eventos}
                if _existe(v)]
     return SemanaAlumno(
@@ -246,6 +265,9 @@ def construir_semana(alumno_id: str, hoy: date | None = None) -> SemanaAlumno:
         videos_completados=len(videos_vistos),
         fragmentos_vistos=len(respuestas),
         saltos_video=sum(e["tipo"] == "salto_video" for e in eventos),
+        secciones_terminadas=sum(e["valor"] >= 0.75 for e in vistos),
+        visto_medio_pct=round(100 * sum(e["valor"] for e in vistos) / len(vistos)) if vistos else None,
+        salta_y_falla=len(saltados & fallados),
         tests_previos_aprobados=sum(e["tipo"] == "test_previo" and e["valor"] >= 1 for e in eventos),
         aciertos=sum(aciertos.values()), fallos=sum(fallos.values()),
         aciertos_por_concepto=dict(aciertos), fallos_por_concepto=dict(fallos),
@@ -275,15 +297,18 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
     todas: list[cliente.RespuestaIA] = []
     resumenes: list[str] = []
     enviado_ia: list[dict] = []  # transparencia para el tutor: exactamente lo que vio la IA
+    alias_de: dict[str, str] = {}  # alias -> alumno_id, solo para el panel del tutor (nunca va a la IA)
 
     for inicio in range(0, len(alumnos), TAM_LOTE):
         lote = alumnos[inicio:inicio + TAM_LOTE]
         alias_a_alumno: dict[str, SemanaAlumno] = {}
         calculadas: dict[str, tuple[str, list[str]]] = {}
         datos = []
-        for i, a in enumerate(lote, 1):
+        # Alias únicos en todo el informe: «A1» no puede ser dos alumnos en el resumen del grupo
+        for i, a in enumerate(lote, inicio + 1):
             alias = f"A{i}"
             alias_a_alumno[alias] = a
+            alias_de[alias] = a.alumno_id
             calculadas[alias] = alertas(a, hoy)
             datos.append(_para_ia(alias, a, *calculadas[alias], hoy))
         enviado_ia += datos
@@ -294,8 +319,8 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
                 [{"role": "user", "content": "DATOS DE LA SEMANA:\n" + json.dumps(datos, ensure_ascii=False)}],
                 SalidaAnalizador,
                 simulador=lambda _m, datos=datos: _simular(datos),
-                validar=lambda s, n=len(lote): [] if sorted(f.alias for f in s.fichas) == sorted(
-                    f"A{i}" for i in range(1, n + 1)) else [f"debe haber una ficha por alias, de A1 a A{n}"],
+                validar=lambda s, esperados=sorted(alias_a_alumno): [] if sorted(f.alias for f in s.fichas) == esperados
+                    else [f"debe haber una ficha por alias: {', '.join(esperados)}"],
             )
             todas += respuestas
             textos = {f.alias: f for f in salida.fichas}
@@ -310,6 +335,7 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
             texto = textos.get(alias)
             fichas.append({
                 "alumno_id": a.alumno_id,  # se re-identifica aquí, en nuestro servidor
+                "alias": alias,
                 "alerta": nivel,
                 "motivos": motivos,
                 "resumen": texto.resumen if texto else "",
@@ -317,7 +343,9 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
                 "accion_tutor": texto.accion_tutor if texto else "",
                 "metricas": {"modulo_actual": a.modulo_actual, "videos_completados": a.videos_completados,
                              "aciertos": a.aciertos, "fallos": a.fallos, "dias_activos": a.dias_activos,
-                             "notas_retos": a.notas_retos},
+                             "notas_retos": a.notas_retos, "visto_medio_pct": a.visto_medio_pct,
+                             "saltos_video": a.saltos_video, "salta_y_falla": a.salta_y_falla,
+                             "tests_previos_aprobados": a.tests_previos_aprobados},
             })
 
     orden = {"rojo": 0, "ambar": 1, "verde": 2}
@@ -335,6 +363,7 @@ async def informe(alumnos: list[SemanaAlumno], hoy: date | None = None, curso_id
         "prioridades": grupo.prioridades,
         "contenido": contenido,
         "enviado_ia": enviado_ia,
+        "alias": alias_de,
         "metricas": cliente.metricas(todas),
     }
 
@@ -360,6 +389,7 @@ def _simular_grupo(datos: dict) -> str:
 
 MIN_RESPUESTAS = 5
 MIN_DUDAS = 3
+MIN_SALTOS = 3   # una sección que tres alumnos se saltan ya merece mirarse aunque nadie pregunte
 MAX_FRAGMENTOS = 10
 MAX_EJEMPLOS = 5
 MIN_INTENTOS = 3
@@ -395,6 +425,7 @@ def agregar_contenido(curso_id: str | None = None, dias: int = 7) -> dict:
     videos = {v["id"]: v for v in catalogo.videos(curso_id)}
     frags = {f["id"]: (v, f) for v in videos.values() for f in v.get("fragmentos", [])}
     respuestas, fallos, saltos = Counter(), Counter(), Counter()
+    visto: dict[str, list[float]] = defaultdict(list)
     for e in almacen.eventos_desde(desde):
         fid = e["fragmento_id"]
         if fid not in frags:
@@ -404,6 +435,8 @@ def agregar_contenido(curso_id: str | None = None, dias: int = 7) -> dict:
             fallos[fid] += e["valor"] < 1
         elif e["tipo"] == "salto_video":
             saltos[fid] += 1
+        elif e["tipo"] == "fragmento_visto":
+            visto[fid].append(e["valor"])
     dudas: dict[str, list[dict]] = defaultdict(list)
     for c in almacen.consultas_desde(desde):
         if c["fragmento_id"] in frags and c["tipo"] == "duda_contenido":
@@ -412,7 +445,7 @@ def agregar_contenido(curso_id: str | None = None, dias: int = 7) -> dict:
     filas = []
     for fid, (v, f) in frags.items():
         n, d = respuestas[fid], len(dudas[fid])
-        if n < MIN_RESPUESTAS and d < MIN_DUDAS:
+        if n < MIN_RESPUESTAS and d < MIN_DUDAS and saltos[fid] < MIN_SALTOS:
             continue
         tasa = fallos[fid] / n if n else 0.0
         filas.append({
@@ -423,6 +456,7 @@ def agregar_contenido(curso_id: str | None = None, dias: int = 7) -> dict:
             "conceptos_dudas": [k for k, _ in Counter(x["concepto"] for x in dudas[fid]).most_common(3)],
             "ejemplos_dudas": [privacidad.filtrar(x["duda"]).texto[:200] for x in dudas[fid][-MAX_EJEMPLOS:]],
             "saltos": saltos[fid],
+            "visto_medio_pct": round(100 * sum(visto[fid]) / len(visto[fid])) if visto[fid] else None,
             "_puntos": tasa * min(n, 30) + d + 0.5 * saltos[fid],
         })
     filas.sort(key=lambda x: -x["_puntos"])
@@ -509,3 +543,108 @@ def _simular_contenido(datos: dict) -> str:
         "criterios": [],
         "resumen": "[SIMULADO] Análisis de prueba.",
     }, ensure_ascii=False)
+
+
+# ---------- Lectura de las gráficas del panel del tutor ----------
+
+MIN_RESPUESTAS_PANEL = 5   # con menos respuestas en total no se llama a la IA: no hay nada que leer
+
+
+class LecturaGrafica(BaseModel):
+    grafica: Literal["retencion", "fallo", "actividad"]
+    texto: str = Field(max_length=300)
+    ref: str | None = None   # sección (v01-f2) o vídeo (v01) de los datos al que se refiere
+
+
+class SalidaPanel(BaseModel):
+    lecturas: list[LecturaGrafica] = Field(max_length=3)
+    acciones: list[str] = Field(max_length=3)
+    resumen: str = Field(max_length=400)
+
+    @field_validator("acciones")
+    @classmethod
+    def _acciones_cortas(cls, v):
+        if any(len(a) > 200 for a in v):
+            raise ValueError("cada acción, 200 caracteres como mucho")
+        return v
+
+
+def _porcentajes(datos) -> set[int]:
+    """Todos los porcentajes que aparecen en los datos (claves terminadas en _pct)."""
+    encontrados: set[int] = set()
+    if isinstance(datos, dict):
+        for k, v in datos.items():
+            if k.endswith("_pct") and isinstance(v, (int, float)):
+                encontrados.add(round(v))
+            else:
+                encontrados |= _porcentajes(v)
+    elif isinstance(datos, list):
+        for x in datos:
+            encontrados |= _porcentajes(x)
+    return encontrados
+
+
+def _validar_panel(s: SalidaPanel, datos: dict) -> list[str]:
+    refs = {x["ref"] for x in datos["retencion_menor"] + datos["fallo_mayor"]}
+    validos = _porcentajes(datos)
+    errores = []
+    if malas := sorted({lectura.ref for lectura in s.lecturas if lectura.ref} - refs):
+        errores.append(f"estas ref no estaban en los datos: {malas}")
+    textos = [lectura.texto for lectura in s.lecturas] + s.acciones + [s.resumen]
+    citados = {int(n) for t in textos for n in re.findall(r"(\d+)\s?%", t)}
+    if inventados := sorted(n for n in citados if not any(abs(n - v) <= 1 for v in validos)):
+        errores.append(f"estos porcentajes no están en los datos: {inventados}")
+    return errores
+
+
+def _panel_por_reglas(datos: dict) -> dict:
+    """Plan B sin IA: las mismas tres gráficas, leídas por código."""
+    lecturas, acciones = [], []
+    if r := datos["retencion_menor"]:
+        s = r[0]
+        lecturas.append({"grafica": "retencion", "ref": s["ref"],
+                         "texto": f"«{s['seccion']}» ({s['video']}) es la sección que menos se ve: "
+                                  f"{s['visto_medio_pct']} % de media y {s['saltos']} saltos."})
+        acciones.append(f"Revisar la sección «{s['seccion']}»: acortarla o añadir una pregunta antes.")
+    if f := datos["fallo_mayor"]:
+        v = f[0]
+        lecturas.append({"grafica": "fallo", "ref": v["ref"],
+                         "texto": f"«{v['video']}» es el vídeo que más se falla: {v['fallo_pct']} % "
+                                  f"de {v['respondieron']} respuestas."})
+        acciones.append(f"Repasar en la tutoría lo de «{v['video']}».")
+    a = datos["actividad"]
+    ahora, antes = a["alumno_dias_activos_ultimos_7"], a["alumno_dias_activos_7_anteriores"]
+    tendencia = "sube" if ahora > antes else "baja" if ahora < antes else "se mantiene"
+    lecturas.append({"grafica": "actividad", "ref": None,
+                     "texto": f"La actividad {tendencia}: {ahora} días de estudio esta semana frente a {antes} "
+                              f"la anterior, y {a['dudas_ultimos_7_dias']} dudas."})
+    if datos["alertas"].get("rojo"):
+        acciones.insert(0, f"Contactar con los {datos['alertas']['rojo']} alumnos en rojo.")
+    resumen = ("Aún hay pocos datos para sacar conclusiones." if datos["respuestas_total"] < MIN_RESPUESTAS_PANEL
+               else "Lectura automática de las gráficas.")
+    return {"lecturas": lecturas[:3], "acciones": acciones[:3], "resumen": resumen}
+
+
+def _simular_panel(datos: dict) -> str:
+    r = _panel_por_reglas(datos)
+    r["resumen"] = "[SIMULADO] " + r["resumen"]
+    return json.dumps(r, ensure_ascii=False)
+
+
+async def lectura_panel(datos: dict) -> dict:
+    """`datos` es analitica.para_ia(): ya agregado y sin ningún id de alumno."""
+    base = {"enviado_ia": datos, "generado": date.today().isoformat()}
+    if datos["respuestas_total"] < MIN_RESPUESTAS_PANEL:
+        return base | _panel_por_reglas(datos) | {"origen": "reglas", "enviado_ia": None}
+    try:
+        salida, _ = await cliente.completar_json(
+            cargar("analizador_panel"),
+            [{"role": "user", "content": "DATOS DE LAS GRÁFICAS:\n" + json.dumps(datos, ensure_ascii=False)}],
+            SalidaPanel,
+            simulador=lambda _m: _simular_panel(datos),
+            validar=lambda s: _validar_panel(s, datos),
+        )
+    except cliente.ErrorIA as e:
+        log.warning("analizador: la lectura del panel ha fallado, quedan las reglas: %s", e)
+        return base | _panel_por_reglas(datos) | {"origen": "reglas"}
+    return base | salida.model_dump() | {"origen": "ia"}

@@ -17,7 +17,7 @@ sys.path.insert(0, str(RAIZ / "backend") if (RAIZ / "backend").exists() else "/a
 
 from argon2 import PasswordHasher  # noqa: E402
 
-from app import certificados  # noqa: E402
+from app import certificados, evaluacion  # noqa: E402
 from app.db import conectar, crear_tablas  # noqa: E402
 from app.ia import catalogo  # noqa: E402
 
@@ -36,6 +36,7 @@ def manipular(token: str) -> str:
 def crear_demo() -> None:
     crear_tablas()
     certificados.asegurar_tabla()
+    evaluacion.asegurar_tablas()
     curso = catalogo.curso()
     with conectar() as conn:
         conn.execute("DELETE FROM alumno WHERE email = %s", (EMAIL,))
@@ -47,6 +48,12 @@ def crear_demo() -> None:
         for v in catalogo.videos(curso["id"]):
             conn.execute("INSERT INTO video_completado (alumno_id, video_id, via) VALUES (%s, %s, 'video')",
                          (alumno_id, v["id"]))
+        # Curso completado: retos de cada módulo y test final aprobados (HU9, HU10)
+        for m in curso["modulos"]:
+            conn.execute("INSERT INTO reto_modulo (alumno_id, curso_id, modulo_id, nota) VALUES (%s, %s, %s, 10)",
+                         (alumno_id, curso["id"], m["id"]))
+        conn.execute("""INSERT INTO test_final (alumno_id, curso_id, preguntas, aciertos, aprobado, corregido_en)
+                        VALUES (%s, %s, '[]', 12, true, now())""", (alumno_id, curso["id"]))
         cert = certificados.emitir_certificado(conn, {"id": alumno_id, "es_menor": False}, curso["id"])
 
     u = certificados.urls(cert["id"], cert["jwt"])

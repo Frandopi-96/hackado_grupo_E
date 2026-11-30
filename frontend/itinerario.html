@@ -12,21 +12,22 @@
   <script src="/js/hu2/servicio.js"></script>
   <title>Tu itinerario · 480 Academy</title>
 </head>
-<body>
+<body class="con-tabbar">
   <div x-data="pantallaItinerario()" x-init="iniciar()">
     <header class="hu2-site-header">
       <div class="hu2-shell hu2-site-header__inner">
         <span class="hu2-brand">480 <span>ACADEMY</span></span>
-        <nav aria-label="Volver a cursos"><a href="/cursos.html" class="hu2-back"><span class="hu2-back__arrow" aria-hidden="true">←</span> Mis cursos</a></nav>
+        <nav aria-label="Volver a la montaña"><a href="/montana.html" class="hu2-back"><span class="hu2-back__arrow" aria-hidden="true">←</span> Mi montaña</a></nav>
       </div>
     </header>
     <main>
       <section class="hu2-hero" aria-labelledby="titulo-pantalla">
         <div class="hu2-shell hu2-hero__inner">
-          <p class="hu2-kicker">Tu aprendizaje</p>
+          <p class="hu2-kicker" x-text="nuevo ? '¡Tu plan está listo!' : 'Tu aprendizaje'"></p>
           <h1 id="titulo-pantalla">Tu itinerario de Python</h1>
-          <p class="hu2-hero__lead">Sesiones organizadas por día para avanzar a tu ritmo.</p>
-          <p class="hu2-demo-note">Las recomendaciones se organizan según tu nivel de experiencia.</p>
+          <p class="hu2-hero__lead" x-show="sesiones.length" x-text="resumenPlan"></p>
+          <p class="hu2-demo-note">Lo ha preparado la IA a partir de tu formulario: lo que ya sabes aparece como opcional y puedes saltarlo con el test previo de cada vídeo.</p>
+          <a x-show="nuevo && sesiones.length" href="/montana.html" class="hu2-button it-empezar">Empezar mi plan</a>
         </div>
       </section>
 
@@ -74,7 +75,7 @@
         </div>
 
         <div class="hu2-footer-actions">
-          <a href="/montana.html" class="hu2-button">Ver montaña de progreso (demo)</a>
+          <a href="/montana.html" class="hu2-button">Ver mi montaña</a>
           <a href="/formulario.html" class="hu2-button hu2-button--secondary">Repetir el formulario</a>
           <button type="button" @click="salir()" class="hu2-text-action">Cerrar sesión</button>
           <a href="/cuenta.html" class="hu2-text-action">Mi cuenta</a>
@@ -86,6 +87,13 @@
     function pantallaItinerario() {
       return {
         cargando: true, error: '', sesiones: [],
+        nuevo: /[?&]nuevo=1/.test(location.search || ''),
+        get resumenPlan() {
+          const modulos = this.sesiones.flatMap(s => s.modulos);
+          const videos = modulos.flatMap(m => m.videos || []);
+          const opcionales = videos.filter(v => v.tipo === 'opcional').length;
+          return `${this.sesiones.length} días · ${videos.length} vídeos` + (opcionales ? ` · ${opcionales} opcionales` : '');
+        },
         async iniciar() {
           this.cargando = true;
           this.error = '';
@@ -112,5 +120,11 @@
       };
     }
   </script>
+  <nav class="tabbar" aria-label="Navegación principal">
+    <a href="/montana.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L10 7 L14 13 L16 10 L21 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Montaña</a>
+    <a href="/itinerario.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan</a>
+    <a href="/repaso.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Repaso</a>
+    <a href="/cuenta.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Perfil</a>
+  </nav>
 </body>
 </html>

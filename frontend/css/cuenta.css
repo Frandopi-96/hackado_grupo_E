@@ -1,0 +1,19 @@
+/* Perfil del alumno. Tokens de academy.css. */
+.pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 520px; margin-top: 24px; }
+.pf-stats div { display: grid; gap: 2px; padding: 12px; border: 1px solid #5b5e5e; border-radius: 12px; }
+.pf-stats strong { color: var(--green); font-size: 26px; letter-spacing: -.03em; }
+.pf-stats span { color: var(--muted-dark); font-size: 12px; font-weight: 700; }
+.pf-content { display: grid; gap: 16px; max-width: 720px; }
+.pf-card { padding: 22px 20px; border: 1px solid var(--line); background: var(--white); }
+.pf-card h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.pf-text { margin: 8px 0 0; color: var(--muted-light); line-height: 24px; }
+.pf-actions { display: grid; gap: 10px; margin-top: 16px; }
+.pf-ok { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid var(--green); background: var(--paper); font-weight: 700; }
+.pf-datos { display: grid; gap: 0; margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.pf-datos li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pf-datos span { color: var(--muted-light); }
+.pf-card--peligro { border-top: 4px solid var(--coral); }
+.pf-card--peligro .academy-form { margin-top: 16px; }
+.pf-borrar { margin-top: 16px; background: var(--coral); }
+.pf-borrar:hover { background: #ff7a7f; }
+@media (min-width: 768px) { .pf-actions { grid-template-columns: repeat(2, max-content); } .pf-actions .hu2-button { width: auto; } }

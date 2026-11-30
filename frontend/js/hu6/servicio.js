@@ -1,6 +1,35 @@
-// Interfaz de datos de HU6. Esta implementación es exclusivamente una demo en memoria.
-// El proveedor real deberá sustituir estos métodos cuando el backend confirme su contrato.
+// Interfaz de datos de HU6 (montaña). Dos implementaciones con los mismos métodos:
+// - crearReal(): la que usa la pantalla. Habla con el backend (backend/app/progreso.py):
+//     GET  /api/cursos/{curso_id}/progreso
+//     POST /api/personaje/equipar  {objeto, equipado}
+// - crearDemo(): en memoria, solo para los tests (frontend/tests/hu6.test.cjs).
+// Los errores se devuelven como { ok: false, status, error }.
 (function (raiz) {
+  function fallo(respuesta) {
+    return { ok: false, status: respuesta.status, error: respuesta.error };
+  }
+
+  function crearReal() {
+    async function leerProgreso(cursoId) {
+      const r = await raiz.api(`/cursos/${encodeURIComponent(cursoId)}/progreso`);
+      return r.ok ? r.datos : fallo(r);
+    }
+
+    return {
+      leerProgreso,
+      // Tras equipar se vuelve a leer el progreso: así la pantalla muestra lo que guarda el servidor.
+      async equipar(objetoId, equipado, cursoId) {
+        const r = await raiz.api('/personaje/equipar', {
+          metodo: 'POST', datos: { objeto: objetoId, equipado: Boolean(equipado) },
+        });
+        if (!r.ok) return fallo(r);
+        const nuevo = await leerProgreso(cursoId);
+        if (nuevo.ok === false) return nuevo;
+        return { ok: true, nuevo };
+      },
+    };
+  }
+
   function crearDemo() {
     let estado = raiz.HU6Datos.crearEstado('avance');
     const copia = () => structuredClone(estado);
@@ -10,7 +39,7 @@
         estado = raiz.HU6Datos.crearEstado(id);
       },
       async leerProgreso(cursoId) {
-        if (cursoId !== 'python') return { ok: false, error: 'Curso no disponible en la demo.' };
+        if (cursoId !== 'python-intro') return { ok: false, error: 'Curso no disponible en la demo.' };
         return copia();
       },
       async completarActual({ saltar = false } = {}) {
@@ -41,5 +70,5 @@
     };
   }
 
-  raiz.HU6Servicio = { crearDemo };
+  raiz.HU6Servicio = { crearReal, crearDemo };
 })(globalThis);

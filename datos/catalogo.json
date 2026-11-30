@@ -75,7 +75,18 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Guido van Rossum lo llamó así por los Monty Python. La serpiente es solo el logotipo que vino después."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "idea",
+                  "titulo": "De dónde viene Python",
+                  "texto": "Guido van Rossum creó Python a finales de los 80. El nombre no viene de la serpiente, sino del grupo cómico Monty Python.",
+                  "puntos": [
+                    "Nació para resolver un problema real de trabajo",
+                    "Hoy es uno de los lenguajes más usados del mundo"
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Características principales de Python I",
@@ -93,7 +104,51 @@
                 ],
                 "correcta": 0,
                 "explicacion": "No se declara el tipo: Python lo deduce del valor que guardas. Que sea fuerte significa que no mezcla tipos sin avisar."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "Cómo es Python (I)",
+                  "columnas": [
+                    "Característica",
+                    "Qué significa"
+                  ],
+                  "filas": [
+                    [
+                      "Muy alto nivel",
+                      "Se parece al lenguaje humano, no al de la máquina"
+                    ],
+                    [
+                      "Tipado dinámico",
+                      "No dices el tipo: lo deduce del valor"
+                    ],
+                    [
+                      "Tipado fuerte",
+                      "No mezcla tipos sin que se lo pidas"
+                    ],
+                    [
+                      "Orientado a objetos",
+                      "Todo en Python es un objeto"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "variables",
+                  "titulo": "Tipado dinámico: el valor manda",
+                  "variables": [
+                    {
+                      "nombre": "edad",
+                      "valor": "30",
+                      "tipo": "int"
+                    },
+                    {
+                      "nombre": "nombre",
+                      "valor": "'Ana'",
+                      "tipo": "str"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Características principales de Python II",
@@ -111,7 +166,40 @@
                 ],
                 "correcta": 1,
                 "explicacion": "El intérprete lee y ejecuta el código directamente; no hace falta generar antes un ejecutable."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "Cómo es Python (II)",
+                  "columnas": [
+                    "Característica",
+                    "Qué significa"
+                  ],
+                  "filas": [
+                    [
+                      "Open source",
+                      "Gratis y con el código abierto"
+                    ],
+                    [
+                      "Interpretado",
+                      "Se ejecuta línea a línea, sin compilar antes"
+                    ],
+                    [
+                      "Multiplataforma",
+                      "El mismo programa va en Windows, Mac y Linux"
+                    ],
+                    [
+                      "Librería estándar amplia",
+                      "Trae muchas herramientas ya hechas"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "idea",
+                  "titulo": "¿Por qué se enseña tanto?",
+                  "texto": "Porque se lee casi como el inglés y con pocas líneas se hacen muchas cosas: perfecto para empezar a programar."
+                }
+              ]
             },
             {
               "titulo": "Instalación de Python y requisitos",
@@ -129,7 +217,18 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Con Python en el PATH, el sistema encuentra el intérprete aunque no estés en su carpeta de instalación."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "idea",
+                  "titulo": "Instalar Python",
+                  "texto": "Se descarga de python.org y se instala con el asistente.",
+                  "puntos": [
+                    "Marca «Add Python to PATH» en Windows",
+                    "Así podrás usar Python desde cualquier carpeta"
+                  ]
+                }
+              ]
             },
             {
               "titulo": "IDLE y entornos de desarrollo",
@@ -147,7 +246,31 @@
                 ],
                 "correcta": 1,
                 "explicacion": "IDLE se instala junto con Python y permite escribir y probar código. Se puede usar otro editor, como Sublime Text."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "Dónde escribir Python",
+                  "columnas": [
+                    "Herramienta",
+                    "Para qué"
+                  ],
+                  "filas": [
+                    [
+                      "IDLE",
+                      "Viene con Python; consola y editor básicos"
+                    ],
+                    [
+                      "Sublime Text",
+                      "Editor ligero; el que usa el curso"
+                    ],
+                    [
+                      "Otros IDE",
+                      "Eclipse, Notepad++…"
+                    ]
+                  ]
+                }
+              ]
             }
           ],
           "generado": "deepseek-v4-flash-0731",
@@ -257,7 +380,29 @@
                 ],
                 "correcta": 1,
                 "explicacion": "En Python las instrucciones no terminan en punto y coma, y la Shell ejecuta cada línea al pulsar Intro."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "Tu primera instrucción",
+                  "codigo": ">>> print('Hola, mundo')\nHola, mundo",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": ">>> es el prompt: Python espera una instrucción"
+                    },
+                    {
+                      "linea": 2,
+                      "texto": "La respuesta sale justo debajo"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "idea",
+                  "titulo": "Sin punto y coma",
+                  "texto": "En Python cada instrucción va en su línea y no termina en punto y coma, como pasa en Java o C."
+                }
+              ]
             },
             {
               "titulo": "Comentarios y continuación de línea",
@@ -275,7 +420,24 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Todo lo que va detrás de # es un comentario: sirve para quien lee el código y Python no lo ejecuta."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "Comentarios y líneas largas",
+                  "codigo": "# Calcula el precio final\nprecio = 100\ntotal = precio + \\\n        precio * 0.21\nprint(total)",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": "Con # Python ignora el resto de la línea"
+                    },
+                    {
+                      "linea": 3,
+                      "texto": "La barra \\ continúa la instrucción en la línea siguiente"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Indentación y bloques de código",
@@ -293,7 +455,33 @@
                 ],
                 "correcta": 1,
                 "explicacion": "En Python la sangría es obligatoria: las líneas sangradas después de los dos puntos forman el bloque."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "La sangría agrupa líneas",
+                  "codigo": "for numero in [1, 2, 3]:\n    print(numero)\n    print('dentro')\nprint('fuera')",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": "Los dos puntos abren un bloque"
+                    },
+                    {
+                      "linea": 2,
+                      "texto": "Sangradas: forman parte del bloque"
+                    },
+                    {
+                      "linea": 4,
+                      "texto": "Sin sangría: ya está fuera"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "idea",
+                  "titulo": "La sangría no es decoración",
+                  "texto": "En otros lenguajes los bloques van entre llaves. En Python los marca la sangría: si la quitas, cambia lo que hace el programa."
+                }
+              ]
             },
             {
               "titulo": "Instalar y configurar Sublime Text 3",
@@ -311,7 +499,40 @@
                 ],
                 "correcta": 1,
                 "explicacion": "El editor ayuda a escribir con coloreado y cierres automáticos, pero sigue usando el mismo Python."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "IDLE o un editor",
+                  "columnas": [
+                    "",
+                    "IDLE",
+                    "Sublime Text"
+                  ],
+                  "filas": [
+                    [
+                      "Viene con Python",
+                      "Sí",
+                      "No, se instala"
+                    ],
+                    [
+                      "Colores en el código",
+                      "Básicos",
+                      "Sí"
+                    ],
+                    [
+                      "Cierra paréntesis solo",
+                      "No",
+                      "Sí"
+                    ],
+                    [
+                      "Ideal para",
+                      "Probar una línea",
+                      "Programas largos"
+                    ]
+                  ]
+                }
+              ]
             }
           ],
           "generado": "deepseek-v4-flash-0731",
@@ -419,7 +640,45 @@
                 ],
                 "correcta": 2,
                 "explicacion": "True y False son los dos valores del tipo booleano."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "Tipos de datos",
+                  "columnas": [
+                    "Tipo",
+                    "Ejemplo",
+                    "type()"
+                  ],
+                  "filas": [
+                    [
+                      "Entero",
+                      "7",
+                      "int"
+                    ],
+                    [
+                      "Decimal",
+                      "3.5",
+                      "float"
+                    ],
+                    [
+                      "Texto",
+                      "'hola'",
+                      "str"
+                    ],
+                    [
+                      "Booleano",
+                      "True",
+                      "bool"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "idea",
+                  "titulo": "Comillas para los textos",
+                  "texto": "Un texto puede ir entre comillas simples, dobles o triples. 'Hola' y \"Hola\" son lo mismo; las triples sirven para textos de varias líneas."
+                }
+              ]
             },
             {
               "titulo": "Operadores y definición de variable",
@@ -437,7 +696,60 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Una variable guarda un valor que puede cambiar mientras se ejecuta el programa."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "variables",
+                  "titulo": "Una variable es una caja",
+                  "variables": [
+                    {
+                      "nombre": "nota",
+                      "valor": "8",
+                      "tipo": "int"
+                    },
+                    {
+                      "nombre": "ciudad",
+                      "valor": "'Valencia'",
+                      "tipo": "str"
+                    },
+                    {
+                      "nombre": "aprobado",
+                      "valor": "True",
+                      "tipo": "bool"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "tabla",
+                  "titulo": "Cinco familias de operadores",
+                  "columnas": [
+                    "Familia",
+                    "Ejemplos"
+                  ],
+                  "filas": [
+                    [
+                      "Aritméticos",
+                      "+  -  *  /  %  **  //"
+                    ],
+                    [
+                      "Comparación",
+                      "==  !=  >  <  >=  <="
+                    ],
+                    [
+                      "Lógicos",
+                      "and  or  not"
+                    ],
+                    [
+                      "Asignación",
+                      "=  +=  -="
+                    ],
+                    [
+                      "Especiales",
+                      "is  in"
+                    ]
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Operadores aritméticos en la consola",
@@ -455,7 +767,40 @@
                 ],
                 "correcta": 1,
                 "explicacion": "% es el módulo: el resto de la división. 10 entre 3 cabe 3 veces y sobra 1."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "La consola como calculadora",
+                  "columnas": [
+                    "Operación",
+                    "Da",
+                    "Qué hace"
+                  ],
+                  "filas": [
+                    [
+                      "10 % 3",
+                      "1",
+                      "Resto de la división"
+                    ],
+                    [
+                      "5 ** 3",
+                      "125",
+                      "Potencia"
+                    ],
+                    [
+                      "9 // 2",
+                      "4",
+                      "División entera"
+                    ],
+                    [
+                      "9 / 2",
+                      "4.5",
+                      "División normal"
+                    ]
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Variables y función type()",
@@ -473,7 +818,55 @@
                 ],
                 "correcta": 2,
                 "explicacion": "Un nombre puede tener letras, cifras y subrayado, pero no puede empezar por una cifra."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "¿Nombre válido?",
+                  "columnas": [
+                    "Nombre",
+                    "¿Vale?",
+                    "Por qué"
+                  ],
+                  "filas": [
+                    [
+                      "nota_final",
+                      "Sí",
+                      "Letras y subrayado"
+                    ],
+                    [
+                      "alumno2",
+                      "Sí",
+                      "La cifra no va al principio"
+                    ],
+                    [
+                      "2alumno",
+                      "No",
+                      "Empieza por cifra"
+                    ],
+                    [
+                      "mi nota",
+                      "No",
+                      "Tiene un espacio"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "codigo",
+                  "titulo": "El contenido decide el tipo",
+                  "codigo": "dato = 5\nprint(type(dato))\ndato = 'cinco'\nprint(type(dato))",
+                  "notas": [
+                    {
+                      "linea": 2,
+                      "texto": "Muestra <class 'int'>"
+                    },
+                    {
+                      "linea": 4,
+                      "texto": "Misma variable, ahora <class 'str'>"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Comparación y condicional if",
@@ -491,7 +884,34 @@
                 ],
                 "correcta": 1,
                 "explicacion": "x = 5 guarda 5 en x; x == 5 pregunta si x vale 5 y devuelve True o False."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "= no es ==",
+                  "columnas": [
+                    "Escribes",
+                    "Significa"
+                  ],
+                  "filas": [
+                    [
+                      "edad = 18",
+                      "Guarda 18 en edad"
+                    ],
+                    [
+                      "edad == 18",
+                      "Pregunta si edad vale 18 (True o False)"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "flujo",
+                  "titulo": "Tu primer if",
+                  "condicion": "edad == 18",
+                  "si": "print('Justo 18')",
+                  "no": "print('Otra edad')"
+                }
+              ]
             }
           ],
           "generado": "deepseek-v4-flash-0731",
@@ -603,7 +1023,24 @@
                 ],
                 "correcta": 1,
                 "explicacion": "El flujo normal va de arriba abajo; el if decide si un bloque se ejecuta o se salta."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "idea",
+                  "titulo": "El flujo de ejecución",
+                  "texto": "Python ejecuta las instrucciones de arriba abajo, una detrás de otra. Las estructuras de control, como el if, cambian ese orden.",
+                  "puntos": [
+                    "Sin if: se ejecuta todo",
+                    "Con if: un bloque se ejecuta o se salta"
+                  ]
+                },
+                {
+                  "tipo": "flujo",
+                  "titulo": "El if decide el camino",
+                  "condicion": "nota >= 5",
+                  "si": "print('Aprobado')"
+                }
+              ]
             },
             {
               "titulo": "Sintaxis del if y operadores de comparación",
@@ -621,7 +1058,72 @@
                 ],
                 "correcta": 1,
                 "explicacion": "En Python, != comprueba si dos valores son distintos."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "Cómo se escribe un if",
+                  "codigo": "if nota >= 5:\n    print('Aprobado')",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": "if + condición + dos puntos"
+                    },
+                    {
+                      "linea": 2,
+                      "texto": "Sangrado con 4 espacios: está dentro del if"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "tabla",
+                  "titulo": "Operadores de comparación",
+                  "columnas": [
+                    "Operador",
+                    "Significa",
+                    "Ejemplo",
+                    "Da"
+                  ],
+                  "filas": [
+                    [
+                      ">",
+                      "mayor que",
+                      "7 > 5",
+                      "True"
+                    ],
+                    [
+                      "<",
+                      "menor que",
+                      "7 < 5",
+                      "False"
+                    ],
+                    [
+                      "==",
+                      "igual a",
+                      "5 == 5",
+                      "True"
+                    ],
+                    [
+                      "!=",
+                      "distinto de",
+                      "5 != 3",
+                      "True"
+                    ],
+                    [
+                      ">=",
+                      "mayor o igual",
+                      "5 >= 5",
+                      "True"
+                    ],
+                    [
+                      "<=",
+                      "menor o igual",
+                      "4 <= 3",
+                      "False"
+                    ]
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Sangría y ejecución del ejemplo",
@@ -639,7 +1141,24 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Las líneas sangradas debajo de los dos puntos forman el bloque del if."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "La sangría marca el bloque",
+                  "codigo": "nota = 4\nif nota < 5:\n    print('Suspenso')\nprint('Fin del programa')",
+                  "notas": [
+                    {
+                      "linea": 3,
+                      "texto": "Sangrada: solo se ejecuta si nota < 5"
+                    },
+                    {
+                      "linea": 4,
+                      "texto": "Sin sangría: se ejecuta siempre"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Entrada de datos con input",
@@ -657,7 +1176,28 @@
                 ],
                 "correcta": 1,
                 "explicacion": "input() detiene el programa hasta que el usuario escribe un dato y pulsa Intro."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "idea",
+                  "titulo": "input() espera al usuario",
+                  "texto": "input() detiene el programa hasta que el usuario escribe algo y pulsa Intro. Lo que escribe se guarda en una variable.",
+                  "puntos": [
+                    "El texto entre paréntesis es el mensaje que ve el usuario"
+                  ]
+                },
+                {
+                  "tipo": "codigo",
+                  "titulo": "Pedir la nota",
+                  "codigo": "nota = input('Introduce la nota: ')\nprint('Has escrito', nota)",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": "El programa se para aquí hasta que el usuario escriba"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Error de tipos y conversión con int",
@@ -675,7 +1215,40 @@
                 ],
                 "correcta": 1,
                 "explicacion": "input() siempre devuelve texto. Hay que convertirlo: nota = int(input())."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "variables",
+                  "titulo": "Texto no es lo mismo que número",
+                  "variables": [
+                    {
+                      "nombre": "texto",
+                      "valor": "'7'",
+                      "tipo": "str"
+                    },
+                    {
+                      "nombre": "numero",
+                      "valor": "7",
+                      "tipo": "int"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "codigo",
+                  "titulo": "Convertir con int()",
+                  "codigo": "nota = int(input('Nota: '))\nif nota >= 5:\n    print('Aprobado')",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": "int() convierte el texto '7' en el número 7"
+                    },
+                    {
+                      "linea": 2,
+                      "texto": "Ahora sí se puede comparar con 5"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Mensaje en input y ámbito de variables",
@@ -693,7 +1266,18 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Una variable solo es accesible dentro del bloque en el que se declara."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "idea",
+                  "titulo": "El ámbito de una variable",
+                  "texto": "El ámbito es la parte del programa desde la que se puede usar una variable. Lo verás a fondo cuando llegues a las funciones.",
+                  "puntos": [
+                    "Una variable existe desde que le das un valor",
+                    "Fuera de su ámbito, Python no la conoce"
+                  ]
+                }
+              ]
             }
           ],
           "generado": "deepseek-v4-flash-0731",
@@ -799,7 +1383,16 @@
                 ],
                 "correcta": 1,
                 "explicacion": "else significa «y si no»: se ejecuta solo cuando no se cumple la condición de su if."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "flujo",
+                  "titulo": "if y else: dos caminos",
+                  "condicion": "edad >= 18",
+                  "si": "print('Puedes pasar')",
+                  "no": "print('No puedes pasar')"
+                }
+              ]
             },
             {
               "titulo": "Probar el programa y emparejar else con if",
@@ -817,7 +1410,29 @@
                 ],
                 "correcta": 1,
                 "explicacion": "El else es opcional, pero nunca puede aparecer sin un if delante."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "El else es «y si no»",
+                  "codigo": "edad = int(input('Edad: '))\nif edad >= 18:\n    print('Puedes pasar')\nelse:\n    print('No puedes pasar')",
+                  "notas": [
+                    {
+                      "linea": 4,
+                      "texto": "else no lleva condición y termina en dos puntos"
+                    },
+                    {
+                      "linea": 5,
+                      "texto": "Se ejecuta solo si el if fue falso"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "idea",
+                  "titulo": "Cada else va con un if",
+                  "texto": "Un else siempre pertenece al if que tiene encima, al mismo nivel de sangría. Un else suelto da error."
+                }
+              ]
             },
             {
               "titulo": "Varios if y el problema del else",
@@ -835,7 +1450,46 @@
                 ],
                 "correcta": 1,
                 "explicacion": "El else se empareja con el if inmediatamente anterior; por eso con varios if el resultado puede sorprender."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "Dos if separados: el fallo",
+                  "codigo": "if edad < 0:\n    print('Edad incorrecta')\nif edad < 18:\n    print('Eres menor')\nelse:\n    print('Eres mayor')",
+                  "notas": [
+                    {
+                      "linea": 3,
+                      "texto": "Este if empieza otra decisión independiente"
+                    },
+                    {
+                      "linea": 5,
+                      "texto": "Este else solo va con el if de la línea 3"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "tabla",
+                  "titulo": "¿Qué imprime con cada edad?",
+                  "columnas": [
+                    "edad",
+                    "Se imprime"
+                  ],
+                  "filas": [
+                    [
+                      "-5",
+                      "Edad incorrecta y Eres menor"
+                    ],
+                    [
+                      "15",
+                      "Eres menor"
+                    ],
+                    [
+                      "30",
+                      "Eres mayor"
+                    ]
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Elif para encadenar condiciones",
@@ -853,7 +1507,50 @@
                 ],
                 "correcta": 0,
                 "explicacion": "Con elif, en cuanto se cumple una condición se ejecuta su bloque y se salta el resto."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "elif encadena condiciones",
+                  "codigo": "if nota < 5:\n    print('Suspenso')\nelif nota < 7:\n    print('Aprobado')\nelif nota < 9:\n    print('Notable')\nelse:\n    print('Sobresaliente')",
+                  "notas": [
+                    {
+                      "linea": 3,
+                      "texto": "Solo se comprueba si todo lo anterior fue falso"
+                    },
+                    {
+                      "linea": 7,
+                      "texto": "else: si no se cumplió ninguna"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "tabla",
+                  "titulo": "Un solo camino por nota",
+                  "columnas": [
+                    "nota",
+                    "Resultado"
+                  ],
+                  "filas": [
+                    [
+                      "4",
+                      "Suspenso"
+                    ],
+                    [
+                      "6",
+                      "Aprobado"
+                    ],
+                    [
+                      "8",
+                      "Notable"
+                    ],
+                    [
+                      "9.5",
+                      "Sobresaliente"
+                    ]
+                  ]
+                }
+              ]
             }
           ],
           "generado": "deepseek-v4-flash-0731",
@@ -961,7 +1658,18 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Un bucle repite un bloque las veces necesarias, en lugar de copiar y pegar las líneas."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "idea",
+                  "titulo": "Repetir sin copiar y pegar",
+                  "texto": "Un bucle repite una o varias líneas de código. Copiar y pegar funciona con dos repeticiones, pero no con cien.",
+                  "puntos": [
+                    "Menos código",
+                    "Si cambias algo, lo cambias en un solo sitio"
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Tipos de bucles y flujo de ejecución",
@@ -979,7 +1687,30 @@
                 ],
                 "correcta": 1,
                 "explicacion": "Se sabe cuántas veces se repetirá antes de empezar; for es el ejemplo típico."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "tabla",
+                  "titulo": "Dos tipos de bucle",
+                  "columnas": [
+                    "Tipo",
+                    "Cuántas vueltas",
+                    "En Python"
+                  ],
+                  "filas": [
+                    [
+                      "Determinado",
+                      "Se sabe antes de empezar",
+                      "for"
+                    ],
+                    [
+                      "Indeterminado",
+                      "Depende de lo que pase",
+                      "while"
+                    ]
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Sintaxis del bucle for",
@@ -997,7 +1728,24 @@
                 ],
                 "correcta": 0,
                 "explicacion": "for, una variable, in, lo que se recorre y dos puntos. El cuerpo va sangrado."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "La sintaxis del for",
+                  "codigo": "for i in [1, 2, 3]:\n    print('Hola')",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": "for + variable + in + lo que recorre + dos puntos"
+                    },
+                    {
+                      "linea": 2,
+                      "texto": "Cuerpo sangrado: es lo que se repite"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "titulo": "Ejemplo: el bucle repite según la longitud",
@@ -1015,7 +1763,25 @@
                 ],
                 "correcta": 0,
                 "explicacion": "El for da una vuelta por cada elemento: la lista tiene 3 elementos, da igual lo que valgan."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "lista",
+                  "titulo": "4 elementos, 4 vueltas",
+                  "nombre": "estaciones",
+                  "valores": [
+                    "'primavera'",
+                    "'verano'",
+                    "'otoño'",
+                    "'invierno'"
+                  ]
+                },
+                {
+                  "tipo": "idea",
+                  "titulo": "Lo que cuenta es cuántos hay",
+                  "texto": "El for da tantas vueltas como elementos tenga lo que recorre. Da igual qué valores sean: [5, 50, 500] también son 3 vueltas."
+                }
+              ]
             },
             {
               "titulo": "La variable del bucle toma cada valor",
@@ -1033,7 +1799,46 @@
                 ],
                 "correcta": 1,
                 "explicacion": "En cada vuelta la variable toma el siguiente elemento de la lista."
-              }
+              },
+              "diapositivas": [
+                {
+                  "tipo": "codigo",
+                  "titulo": "La variable toma cada valor",
+                  "codigo": "for estacion in ['primavera', 'verano', 'otoño']:\n    print(estacion)",
+                  "notas": [
+                    {
+                      "linea": 1,
+                      "texto": "En cada vuelta, estacion vale el siguiente elemento"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "tabla",
+                  "titulo": "Vuelta a vuelta",
+                  "columnas": [
+                    "Vuelta",
+                    "estacion vale",
+                    "Se imprime"
+                  ],
+                  "filas": [
+                    [
+                      "1",
+                      "'primavera'",
+                      "primavera"
+                    ],
+                    [
+                      "2",
+                      "'verano'",
+                      "verano"
+                    ],
+                    [
+                      "3",
+                      "'otoño'",
+                      "otoño"
+                    ]
+                  ]
+                }
+              ]
             }
           ],
           "generado": "deepseek-v4-flash-0731",

@@ -126,3 +126,13 @@ def test_sin_sesion(client):
     assert client.get(f"/api/videos/{VIDEO}").status_code == 401
     assert client.get(f"/api/videos/{VIDEO}/test").status_code == 401
     assert _responder(client, [0, 0, 0]).status_code == 401
+
+
+def test_ver_el_video_hasta_el_final_lo_completa(client, alumno):
+    assert client.post(f"/api/videos/{VIDEO}/visto").json() == {"completado": True}
+    assert client.post(f"/api/videos/{VIDEO}/visto").status_code == 200   # repetir no falla
+    datos = client.get(f"/api/videos/{VIDEO}").json()
+    assert datos["completado"] is True and datos["completado_via"] == "video"
+    eventos = almacen.datos_del_alumno(alumno)["ia_evento"]
+    assert sum(e["tipo"] == "video_completado" for e in eventos) == 1
+    assert client.post("/api/videos/v99/visto").status_code == 404

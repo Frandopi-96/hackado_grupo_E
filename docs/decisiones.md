@@ -13,3 +13,14 @@ Hemos decidido usar un único proveedor europeo, Scaleway Generative APIs (servi
 ## 3. La decisión de producto que más condiciona nuestra solución
 
 Hemos decidido transformar la plataforma de vídeos pasivos en una experiencia de aprendizaje personalizada, interactiva y *mobile-first* impulsada por IA: itinerarios adaptados, vídeos segmentados en scroll con preguntas (y test previo para saltar lo ya dominado), profesor IA contextualizado y gamificación con la montaña y el personaje. Como alternativas valoramos centrarnos en una única mejora (solo scroll, solo itinerarios o solo gamificación) o mantener la plataforma actual añadiendo un chatbot. Elegimos la combinación porque es la única que responde a los cuatro problemas de 480 Academy a la vez: frena el abandono, adapta el ritmo a cada alumno, mide el aprendizaje real y libera a los 6 tutores.
+
+## Reto obligatorio por módulo y test final (30/11)
+
+Hemos decidido que cada módulo tenga un único mini reto y que sea obligatorio para completarlo, y que el curso termine con un test final. Antes había un reto opcional por vídeo y la montaña se podía subir entera aprobando solo los tests previos, así que llegar a la cima no demostraba nada. Ahora:
+
+- **El reto del módulo** es el del último vídeo del módulo con reto (ya lo escribió el creador del curso: no hay contenido nuevo). Lo corrige el Examinador desde el servidor (`POST /api/cursos/{id}/modulos/{m}/reto`) y el aprobado se guarda en `reto_modulo`, una tabla del backend: las tablas de la IA se purgan a los 90 días y el progreso no puede caducar. Es obligatorio también en los módulos opcionales: el alumno puede saltarse los vídeos de lo que ya sabe, pero tiene que demostrarlo.
+- **El alumno sigue pudiendo avanzar sin ver todos los vídeos** (regla del SPEC): puede adelantar a vídeos de módulos posteriores; lo que exige el reto es *completar* el módulo y ganar su objeto.
+- **El test final** (HU10) usa las preguntas del test previo, que el móvil nunca recibe con la respuesta, una por vídeo y al azar. Se corrige con código, sin IA y sin coste. Las preguntas de cada intento se guardan en el servidor (`test_final`) para que el móvil no pueda elegirlas. Se aprueba con el 70 %.
+- **"Recomendado" u "opcional" por módulo, según el perfil:** el Selector decide ahora el estado de cada módulo (antes un módulo solo era opcional si lo eran todos sus vídeos, y con la IA real casi nunca pasaba). Quien ya programa en otro lenguaje tiene el módulo 1 opcional; quien nunca ha programado, todo recomendado (regla de código).
+
+Esto cambia la regla central de la montaña de la HU6 (Ricardo) y el itinerario (David): sus tests se han adaptado para aprobar el reto y el test final donde esperan un módulo completado o la cima.

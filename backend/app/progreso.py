@@ -8,6 +8,8 @@ Diseño, reglas y dudas: PLAN_hu6.md. Especificación: docs/MONTANA.md (§7).
 - Solo se guarda qué objetos ha equipado el alumno (tabla personaje_objeto).
 - Todo es del alumno de la sesión: nunca se recibe un alumno por parámetro.
 - Nada de esto se envía a la IA (SPEC §6, entidad "Recompensas y personaje").
+- Reto obligatorio y test final (evaluacion.py): un módulo solo se completa con su mini reto
+  aprobado, también si es opcional; la cima y la insignia llegan al aprobar el test final.
 """
 
 import logging
@@ -68,6 +70,13 @@ class ModuloOut(BaseModel):
     saltado: bool = Field(description="Módulo opcional del itinerario que cuenta como hecho sin hacerlo: no da objeto")
     videos_completados: int = Field(ge=0)
     videos_total: int = Field(ge=0)
+    reto_video_id: str | None = Field(default=None, description="Vídeo cuyo mini reto es el reto obligatorio del módulo")
+    reto_aprobado: bool | None = Field(default=None, description="null si el módulo no tiene reto")
+
+
+class TestFinalOut(BaseModel):
+    desbloqueado: bool = Field(description="Todos los módulos completados")
+    aprobado: bool
 
 
 class ObjetoOut(BaseModel):
@@ -86,6 +95,7 @@ class ProgresoOut(BaseModel):
     modulo_actual: int | None = Field(description="Parada donde está el montañista; null en la cima")
     objetos: list[ObjetoOut]
     insignia: bool
+    test_final: TestFinalOut | None = None
 
     @model_validator(mode="after")
     def _reglas(self):
@@ -160,11 +170,18 @@ def _videos_opcionales(alumno: dict, conn: psycopg.Connection, curso_id: str) ->
         return set()
     if respuestas.get("nivel") == "nunca":  # misma regla de código que el Selector
         return set()
-    return {o.video_id for o in salida.opcionales}
+    return selector.videos_opcionales(salida, catalogo.mapa_curso(curso_id))
 
 
-def calcular(curso: dict, hechos: set[str], opcionales: set[str], equipados: set[str]) -> dict:
-    """Estado de la montaña. Función pura: reglas en PLAN_hu6.md, §3."""
+def calcular(curso: dict, hechos: set[str], opcionales: set[str], equipados: set[str],
+             retos: set[int] | None = None, test_final: bool | None = None) -> dict:
+    """Estado de la montaña. Función pura: reglas en PLAN_hu6.md, §3.
+
+    Con `retos` (módulos con el reto aprobado), un módulo con reto no se completa sin él.
+    Con `test_final`, la insignia exige además haberlo aprobado. Sin ellos (None), reglas de
+    PLAN_hu6.md tal cual."""
+    from .evaluacion import reto_de_modulo
+
     modulos, en_orden = [], True
     estado_por_modulo, saltado_por_modulo = {}, {}
     for m in curso["modulos"]:
@@ -172,7 +189,9 @@ def calcular(curso: dict, hechos: set[str], opcionales: set[str], equipados: set
         completos = sum(v in hechos for v in ids)
         todos_hechos = completos == len(ids)
         opcional = bool(ids) and all(v in opcionales for v in ids)
-        hecho = all(v in hechos or v in opcionales for v in ids)
+        video_reto = reto_de_modulo(m)
+        reto_ok = None if video_reto is None or retos is None else m["id"] in retos
+        hecho = all(v in hechos or v in opcionales for v in ids) and reto_ok is not False
         saltado = opcional and not todos_hechos
 
         if en_orden and hecho:
@@ -185,7 +204,8 @@ def calcular(curso: dict, hechos: set[str], opcionales: set[str], equipados: set
         saltado_por_modulo[m["id"]] = saltado and estado == "completado"
         modulos.append({"id": m["id"], "titulo": m["titulo"], "estado": estado,
                         "saltado": saltado_por_modulo[m["id"]],
-                        "videos_completados": completos, "videos_total": len(ids)})
+                        "videos_completados": completos, "videos_total": len(ids),
+                        "reto_video_id": video_reto["id"] if video_reto else None, "reto_aprobado": reto_ok})
 
     objetos, insignia = [], False
     for r in _recompensas():
@@ -198,15 +218,29 @@ def calcular(curso: dict, hechos: set[str], opcionales: set[str], equipados: set
             insignia = True
 
     actual = next((m["id"] for m in modulos if m["estado"] == "actual"), None)
+    todos = actual is None
+    if test_final is not None:
+        insignia = insignia and test_final
     return {"curso_id": curso["id"], "modulos": modulos, "modulo_actual": actual,
-            "objetos": objetos, "insignia": insignia}
+            "objetos": objetos, "insignia": insignia,
+            "test_final": {"desbloqueado": todos, "aprobado": bool(test_final) and todos}}
 
 
 def _progreso(alumno: dict, conn: psycopg.Connection, curso: dict) -> dict:
+    from . import evaluacion
+
     return calcular(curso,
                     _videos_hechos(conn, alumno["id"]),
                     _videos_opcionales(alumno, conn, curso["id"]),
-                    _equipados_guardados(conn, alumno["id"]))
+                    _equipados_guardados(conn, alumno["id"]),
+                    retos=evaluacion.retos_aprobados(conn, alumno["id"], curso["id"]),
+                    test_final=evaluacion.test_final_aprobado(conn, alumno["id"], curso["id"]))
+
+
+def calcular_para(alumno: dict, conn: psycopg.Connection, curso: dict) -> dict:
+    """Progreso del alumno en un curso (lo usa evaluacion.py)."""
+    _asegurar_tabla()
+    return _progreso(alumno, conn, curso)
 
 
 # ---------- Endpoints ----------

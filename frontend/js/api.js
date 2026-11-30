@@ -35,5 +35,9 @@ async function irSegunEstado() {
   const r = await api("/perfil");
   if (r.status === 401) location.href = "/login.html";
   else if (r.status === 404) location.href = "/formulario.html";
-  else if (r.ok) location.href = "/cursos.html";
+  else if (r.ok) {
+    // Con un curso en marcha, la pantalla principal es su montaña.
+    const cursos = await api("/cursos");
+    location.href = cursos.ok && cursos.datos.inscritos.length ? "/montana.html" : "/cursos.html";
+  }
 }
