@@ -39,6 +39,9 @@ services:
       # true solo si todos entran por HTTPS (túnel): la cookie de sesión no viaja por HTTP
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       IA_DIR_AGENTES: /ia/agentes
+      # Certificados verificables: URL pública que va en el QR (la del túnel en la demo)
+      BASE_URL: ${BASE_URL:-http://localhost:8080}
+      CERT_CLAVE_PRIVADA_ARCHIVO: /claves/certificado_privada.pem
       IA_DIR_DATOS: /ia/datos
     volumes:
       # Los tests se ejecutan dentro del contenedor (ver AGENTS.md, comandos)
@@ -48,6 +51,8 @@ services:
       - ./datos:/ia/datos:ro
       # Scripts de la IA que trabajan con la base de datos (itinerarios, informe semanal)
       - ./scripts:/ia/scripts:ro
+      # Claves de firma de los certificados (generar con scripts/generar_claves_certificado.py)
+      - ./claves:/claves:ro
     depends_on:
       db:
         condition: service_healthy

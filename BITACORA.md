@@ -140,3 +140,28 @@
 - **La montaña solo avanza con el test previo:** hasta que esté la HU3, nada marca un vídeo como visto.
 - **Id del curso distinto:** la HU2 y la pantalla de la montaña usan `python`, y el catálogo usa `python-intro`. Hay que unificarlo antes de fusionar.
 - **La pantalla de la montaña usa datos de demo:** falta conectarla con los endpoints de la HU6.
+
+---
+
+## Lunes 30/11/2026 (Hackatón · Certificados verificables)
+
+### Quién hizo qué
+
+- **Ricardo (con Claude Code):**
+    - Certificados verificables para empresas: JWT firmado con Ed25519 (EdDSA), PDF con QR, página `/verificar` (verde o rojo), ruta corta `/verificar/{id}`, JSON en `/api/verificar` para integraciones, clave pública en `/.well-known/certificados-pubkey` y lista de revocación (columna `revocado`).
+    - Pantalla `certificados.html` con «Descargar PDF» y «Añadir a LinkedIn». Script `scripts/demo_certificado.py` para la demo.
+    - 10 tests nuevos: 234 tests pasan en Docker.
+
+### Decisiones
+
+- **Convive con `docs/CERTIFICADO.md`:** aquel es el certificado visual para compartir (PNG con el montañista); este es el que una empresa verifica con la firma. Comparten el formato del código (`XXXX-XXXX`).
+- **Criterio para emitir:** todos los vídeos del curso completados (vistos o por test previo) y el test final, si algún día existe. Se configura en `CRITERIOS`, en `backend/app/certificados.py`.
+- **Datos del certificado:** nombre, curso, horas (suma de la duración de los vídeos), nota (`null`, se muestra «Apto», porque no hay nota de curso), fechas de finalización y emisión. Sin empresa ni porcentaje visto.
+- **Privacidad:** solo emite el propio alumno, con sesión, y nunca a menores. El JWT va firmado pero no cifrado: quien tenga el QR o el enlace ve el nombre y el curso, que es justo lo que hay que verificar. Nada pasa por la IA. El PDF solo lo descarga su alumno.
+- **Claves:** `scripts/generar_claves_certificado.py` las crea en `claves/` (en `.gitignore`); docker-compose monta la carpeta en solo lectura. Cambiarlas invalida todos los certificados emitidos.
+- **Emisión automática al acabar el curso:** se deja fuera por ahora.
+
+### Problemas y ajustes
+
+- **`uv` no está instalado en este equipo:** `uv.lock` queda sin actualizar con las dependencias nuevas, y el linter no se ha pasado. Que alguien con `uv` ejecute `cd backend && uv sync` y `scripts/verificar.py`.
+- **`BASE_URL` es fija:** la URL de trycloudflare cambia en cada arranque, así que hay que actualizar `.env` y recrear el backend antes de la demo.

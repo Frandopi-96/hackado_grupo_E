@@ -37,3 +37,5 @@ datos/revision/
 .DS_Store
 
 /frontend/AGENTS.md
+# Claves de firma de los certificados (la privada nunca se sube)
+claves/

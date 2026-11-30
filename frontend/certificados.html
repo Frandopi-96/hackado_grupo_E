@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F2222">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
+  <title>Mis certificados · 480 Academy</title>
+  <style>body { font-family: "DM Sans", system-ui, sans-serif; } [x-cloak] { display: none !important; }</style>
+</head>
+<body class="bg-[#1F2222] text-white min-h-screen">
+  <main x-data="pantallaCertificados()" x-init="iniciar()" class="max-w-md mx-auto px-4 py-6 flex flex-col gap-5">
+    <header class="flex items-center justify-between">
+      <span class="font-bold tracking-wide">480 <span class="text-[#39FE90]">ACADEMY</span></span>
+      <a href="/cursos.html" class="text-sm text-[#D0D5D2] underline">← Mis cursos</a>
+    </header>
+    <h1 class="text-2xl font-bold">Mis certificados</h1>
+
+    <p x-show="cargando" role="status" class="text-[#D0D5D2]">Cargando…</p>
+    <p x-cloak x-show="error" x-text="error" role="alert" class="rounded-xl bg-[#d64545] p-3"></p>
+
+    <section x-cloak x-show="!cargando && certificados.length === 0" class="rounded-2xl bg-[#2a2e2e] p-5 flex flex-col gap-3">
+      <p class="text-[#D0D5D2]">Cuando completes todos los vídeos del curso podrás obtener tu certificado verificable.</p>
+      <button type="button" @click="emitir()" :disabled="emitiendo"
+              class="rounded-xl bg-[#39FE90] text-[#1F2222] font-bold py-3 min-h-12"
+              x-text="emitiendo ? 'Emitiendo…' : 'Obtener mi certificado'"></button>
+    </section>
+
+    <template x-for="c in certificados" :key="c.id">
+      <article class="rounded-2xl bg-[#2a2e2e] p-5 flex flex-col gap-3">
+        <p class="text-xs tracking-widest text-[#1CF9FC]">CERTIFICADO DE FINALIZACIÓN</p>
+        <h2 class="text-xl font-bold" x-text="c.curso"></h2>
+        <p class="text-sm text-[#D0D5D2]">Código: <span x-text="c.id"></span></p>
+        <p x-show="c.revocado" class="text-sm text-[#ff8a8a]">Este certificado está revocado.</p>
+        <a :href="`/api/certificados/${encodeURIComponent(c.id)}/pdf`"
+           class="rounded-xl bg-[#39FE90] text-[#1F2222] font-bold py-3 text-center min-h-12">Descargar PDF</a>
+        <a :href="c.url_linkedin" target="_blank" rel="noopener"
+           class="rounded-xl bg-[#0A66C2] text-white font-bold py-3 text-center min-h-12">Añadir a LinkedIn</a>
+        <a :href="`/verificar/${encodeURIComponent(c.id)}`" target="_blank" rel="noopener"
+           class="text-center text-sm underline text-[#D0D5D2]">Ver página de verificación</a>
+      </article>
+    </template>
+  </main>
+
+  <script>
+    function pantallaCertificados() {
+      return {
+        cargando: true, emitiendo: false, error: null, certificados: [],
+        async iniciar() {
+          const r = await api("/certificados");
+          if (r.status === 401) { location.href = "/login.html"; return; }
+          this.cargando = false;
+          if (r.ok) this.certificados = r.datos; else this.error = r.error;
+        },
+        async emitir() {
+          this.emitiendo = true; this.error = null;
+          const r = await api("/certificados/emitir", { metodo: "POST", datos: {} });
+          this.emitiendo = false;
+          if (r.ok) this.certificados = [r.datos]; else this.error = r.error;
+        },
+      };
+    }
+  </script>
+</body>
+</html>
