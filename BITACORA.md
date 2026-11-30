@@ -143,18 +143,18 @@
 
 ## Lunes 30/11/2026 (Día de la demo)
 
-### Quién hizo qué
+### Qué se hizo
 
-- **Gabriel:**
-    - **Reto obligatorio por módulo y test final (HU9 y HU10 nueva).** `backend/app/evaluacion.py`: un reto por módulo, obligatorio para completarlo (también en los opcionales), y un test final de 12 preguntas corregido con código que lleva a la cima. 14 tests nuevos (`tests/test_retos_y_test_final.py`) escritos antes del código; los tests de la HU6 de Ricardo se han adaptado para aprobar el reto y el test final.
-    - **Selector: recomendado u opcional por módulo según el perfil.** Antes, con la IA real, todo salía recomendado para todos. Plazo del Selector de 8 a 9,5 s (Scaleway iba lento y caía al plan B); el test del harness impide pasar de 10 s, como pide el SPEC.
-    - **Analizador:** lee las gráficas del panel del tutor (`agentes/analizador_panel.md`, con validación de cada porcentaje y plan B por reglas); los alias A1, A2… se cambian por el nombre del alumno en el panel (la IA nunca lo ve); razonamiento de `high` a `none`.
-    - Montaña: siguiente paso único (vídeo, reto o test final), arco de avance de la parada, aviso de racha visible y confeti al subir. Unida con el PR #25 de Ricardo sin tocar sus tests.
-    - `scripts/arrancar_demo.sh`: arranca la demo con la IA real y el túnel HTTPS.
+- Reto obligatorio en cada módulo y test final del curso, que da acceso al certificado.
+- Itinerario con módulos recomendados u opcionales según el perfil.
+- Panel del tutor con gráficas, y el Analizador que las interpreta.
+- Montaña con el siguiente paso claro, navegación a «Mis cursos» desde todas las pantallas y barra de progreso real.
+- Datos de prueba y scripts para preparar la demo.
 
 ### Problemas y ajustes
 
-- **Los tests en Docker escribían en la base de datos de la demo** (alumnos de prueba en el panel del tutor). Ahora se pasan en una pila aparte (`docker compose -p app`).
+- El Profesor a veces decía que estabas en un examen cuando no lo estabas: corregido.
+- Revisamos la demo con subagentes y cada fallo encontrado acabó en un test.
 
 ---
 
