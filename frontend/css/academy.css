@@ -184,7 +184,7 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 }
 
 /* Barra de navegación inferior (pantallas principales de la app) */
-.tabbar { position: fixed; z-index: 8; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--white); }
+.tabbar { position: fixed; z-index: 8; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--white); }
 .tabbar a { display: grid; justify-items: center; gap: 2px; min-height: 60px; padding: 8px 4px 6px; color: var(--muted-light); font-size: 11px; font-weight: 700; text-decoration: none; }
 .tabbar svg { width: 24px; height: 24px; }
 .tabbar a[aria-current="page"] { color: var(--ink); }
