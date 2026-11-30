@@ -162,3 +162,5 @@
 .tut-origen--ia { background: var(--cyan); color: var(--ink); }
 .tut-origen--reglas { background: var(--line); color: var(--ink); }
 .tut-enviado { max-height: 240px; overflow: auto; font-size: 12px; background: var(--paper); padding: 10px; border-radius: 8px; }
+
+.tut-aviso { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid var(--coral); background: #fff0f0; font-size: 14px; }
