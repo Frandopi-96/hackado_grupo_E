@@ -82,8 +82,7 @@ def test_emite_jwt_valido_con_el_payload_acordado(client, emitido):
     assert r["valido"] is True
     d = r["datos"]
     assert d["jti"] == emitido["id"] and d["nombre"] == "Ana Prueba"
-    assert {"curso", "horas", "nota", "fecha_finalizacion", "fecha_emision"} <= d.keys()
-    assert "empresa" not in d and "porcentaje_visto" not in d
+    assert set(d) == {"jti", "nombre", "curso", "fecha_emision"}  # sin caducidad ni más datos
     # Emitir otra vez devuelve el mismo certificado
     assert client.post("/api/certificados/emitir", json={}).json()["id"] == emitido["id"]
 
@@ -131,3 +130,15 @@ def test_url_linkedin(emitido):
 def test_clave_publica_expuesta(client):
     r = client.get("/.well-known/certificados-pubkey")
     assert r.status_code == 200 and "BEGIN PUBLIC KEY" in r.text
+
+
+def test_qr_del_pdf_apunta_a_la_url_corta(client, emitido, monkeypatch):
+    usada = {}
+    original = certificados.generar_pdf
+
+    def espia(datos, url_qr):
+        usada["url"] = url_qr
+        return original(datos, url_qr)
+    monkeypatch.setattr(certificados, "generar_pdf", espia)
+    assert client.get(f"/api/certificados/{emitido['id']}/pdf").status_code == 200
+    assert usada["url"] == f"{certificados.base_url()}/verificar/{emitido['id']}"

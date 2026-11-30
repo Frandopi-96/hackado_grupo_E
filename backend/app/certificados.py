@@ -108,18 +108,17 @@ def _nuevo_id() -> str:
     return f"{c[:4]}-{c[4:]}"
 
 
-def comprobar_criterios(conn: psycopg.Connection, alumno_id, curso_id: str) -> datetime:
-    """Lanza NoCumpleCriterios si el curso no está acabado. Devuelve la fecha de finalización."""
+def comprobar_criterios(conn: psycopg.Connection, alumno_id, curso_id: str) -> None:
+    """Lanza NoCumpleCriterios si el curso no está acabado."""
     curso = catalogo.curso(curso_id)
     ids = [v["id"] for v in catalogo.videos(curso_id)]
     filas = conn.execute(
-        "SELECT video_id, completado_en FROM video_completado WHERE alumno_id = %s AND video_id = ANY(%s)",
+        "SELECT video_id FROM video_completado WHERE alumno_id = %s AND video_id = ANY(%s)",
         (alumno_id, ids)).fetchall()
     if CRITERIOS["todos_los_videos"] and len(filas) < len(ids):
         raise NoCumpleCriterios(f"Faltan vídeos por completar: {len(filas)} de {len(ids)}")
     if CRITERIOS["test_final_aprobado"] and curso.get("test_final"):
         raise NoCumpleCriterios("Falta aprobar el test final del curso")  # aún no existe en el prototipo
-    return max((f["completado_en"] for f in filas), default=datetime.now(timezone.utc))
 
 
 def emitir_certificado(conn: psycopg.Connection, alumno: dict, curso_id: str) -> dict:
@@ -132,22 +131,17 @@ def emitir_certificado(conn: psycopg.Connection, alumno: dict, curso_id: str) ->
         (alumno["id"], curso_id)).fetchone()
     if existente:
         return existente
-    fin = comprobar_criterios(conn, alumno["id"], curso_id)
+    comprobar_criterios(conn, alumno["id"], curso_id)
     persona = conn.execute("SELECT nombre, apellidos FROM alumno WHERE id = %s", (alumno["id"],)).fetchone()
     curso = catalogo.curso(curso_id)
     ahora = datetime.now(timezone.utc)
     cid = _nuevo_id()
+    # Solo lo imprescindible para verificar. Sin caducidad (no hay "exp").
     payload = {
-        "iss": ACADEMIA,
         "jti": cid,
         "nombre": f"{persona['nombre']} {persona['apellidos']}",
         "curso": curso["titulo"],
-        "curso_id": curso_id,
-        "horas": round(sum(v.get("duracion_s", 0) for v in catalogo.videos(curso_id)) / 3600, 1),
-        "nota": None,  # el prototipo no tiene nota de curso: se muestra "Apto"
-        "fecha_finalizacion": fin.date().isoformat(),
         "fecha_emision": ahora.date().isoformat(),
-        "iat": int(ahora.timestamp()),
     }
     token = jwt.encode(payload, clave_privada(), algorithm="EdDSA")
     return conn.execute(
@@ -169,7 +163,7 @@ def verificar(conn: psycopg.Connection, token: str) -> dict:
     asegurar_tabla()
     try:
         datos = jwt.decode(token, clave_privada().public_key(), algorithms=["EdDSA"],
-                           options={"require": ["jti", "iat"]})
+                           options={"require": ["jti"]})
     except jwt.InvalidTokenError:
         return {"valido": False, "motivo": "Firma no válida: el certificado es falso o ha sido manipulado",
                 "datos": {}}
@@ -217,6 +211,15 @@ def _salida(fila: dict) -> dict:
 
 # ---------- PDF ----------
 
+_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+          "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _fecha_larga(iso: str) -> str:
+    f = datetime.fromisoformat(iso)
+    return f"{f.day} de {_MESES[f.month - 1]} de {f.year}"
+
+
 def _latin1(texto) -> str:
     return str(texto).encode("latin-1", "replace").decode("latin-1")
 
@@ -257,28 +260,25 @@ def generar_pdf(datos: dict, url_qr: str) -> bytes:
     pdf.set_xy(20, 102)
     pdf.cell(180, 12, _latin1(datos["curso"]))
 
-    pdf.set_text_color(255, 255, 255)
+    pdf.set_text_color(208, 213, 210)
     pdf.set_font("Helvetica", "", 12)
-    nota = "Apto" if datos.get("nota") is None else datos["nota"]
-    filas = [("Horas", f"{datos['horas']} h"), ("Nota", nota),
-             ("Finalizado", datos["fecha_finalizacion"]), ("Emitido", datos["fecha_emision"]),
-             ("Código", datos["jti"])]
-    y = 128
-    for etiqueta, valor in filas:
-        pdf.set_xy(20, y)
-        pdf.set_text_color(208, 213, 210)
-        pdf.cell(35, 8, _latin1(etiqueta))
-        pdf.set_text_color(255, 255, 255)
-        pdf.cell(100, 8, _latin1(valor))
-        y += 9
+    pdf.set_xy(20, 132)
+    pdf.cell(0, 8, _latin1("Fecha de emisión"))
+    pdf.set_text_color(255, 255, 255)
+    pdf.set_font("Helvetica", "B", 24)
+    pdf.set_xy(20, 141)
+    pdf.cell(0, 12, _latin1(_fecha_larga(datos["fecha_emision"])))
+    pdf.set_text_color(208, 213, 210)
+    pdf.set_font("Helvetica", "", 12)
+    pdf.set_xy(20, 168)
+    pdf.cell(0, 8, _latin1(f"Código: {datos['jti']}"))
 
     img = qrcode.make(url_qr, border=2).get_image()
     pdf.image(img, x=205, y=60, w=70, h=70)
     pdf.set_text_color(208, 213, 210)
     pdf.set_font("Helvetica", "", 9)
     pdf.set_xy(195, 134)
-    pdf.multi_cell(90, 5, _latin1("Escanea el código para verificar la firma digital (Ed25519) "
-                                  "de este certificado."), align="C")
+    pdf.multi_cell(90, 5, _latin1("Escanea el código para verificar este certificado"), align="C")
     return bytes(pdf.output())
 
 
@@ -289,14 +289,12 @@ def _pagina(resultado: dict) -> str:
     d = resultado["datos"]
     if resultado["valido"]:
         color, icono, titulo = "#1f9d55", "✔", "Certificado válido"
-        nota = "Apto" if d.get("nota") is None else d["nota"]
-        filas = [("Alumno", d["nombre"]), ("Curso", d["curso"]), ("Horas", f"{d['horas']} h"),
-                 ("Nota", nota), ("Finalizado", d["fecha_finalizacion"]),
-                 ("Emitido", d["fecha_emision"]), ("Código", d["jti"]), ("Emisor", d.get("iss", ""))]
+        fecha = f'<div class="fecha"><span>Fecha de emisión</span><b>{e(_fecha_larga(d["fecha_emision"]))}</b></div>'
+        filas = [("Alumno", d["nombre"]), ("Curso", d["curso"]), ("Código", d["jti"]), ("Emisor", ACADEMIA)]
         tabla = "".join(f"<tr><th>{e(str(k))}</th><td>{e(str(v))}</td></tr>" for k, v in filas)
     else:
         color, icono, titulo = "#d64545", "✖", "Certificado no válido o manipulado"
-        tabla = ""
+        fecha = tabla = ""
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -311,11 +309,13 @@ main{{max-width:480px;margin:0 auto;padding:24px 16px}}
 table{{width:100%;border-collapse:collapse;background:#2a2e2e;border-radius:12px;overflow:hidden}}
 th,td{{text-align:left;padding:12px;border-bottom:1px solid #3a3f3f;font-size:16px}}
 th{{color:#D0D5D2;font-weight:500;width:38%}}
+.fecha{{background:#2a2e2e;border-radius:12px;padding:16px;margin-bottom:12px;text-align:center}}
+.fecha span{{display:block;color:#D0D5D2;font-size:14px}} .fecha b{{font-size:26px;color:#39FE90}}
 small{{display:block;margin-top:20px;color:#D0D5D2;opacity:.7}}
 </style></head><body><main>
 <div class="marca">480 <span>ACADEMY</span></div>
 <div class="estado"><div class="i">{icono}</div><h1>{e(titulo)}</h1><p>{e(resultado["motivo"])}</p></div>
-{f"<table>{tabla}</table>" if tabla else ""}
+{fecha}{f"<table>{tabla}</table>" if tabla else ""}
 <small>Verificación con la firma digital Ed25519 de {ACADEMIA}.
 Clave pública: /.well-known/certificados-pubkey</small>
 </main></body></html>"""
@@ -366,7 +366,7 @@ def descargar_pdf(cert_id: str, alumno: dict = Depends(alumno_actual),
     if fila is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Certificado no encontrado")
     datos = jwt.decode(fila["jwt"], clave_privada().public_key(), algorithms=["EdDSA"])
-    pdf = generar_pdf(datos, urls(fila["id"], fila["jwt"])["url_verificacion"])
+    pdf = generar_pdf(datos, urls(fila["id"], fila["jwt"])["url_corta"])  # QR corto: fácil de escanear
     return Response(pdf, media_type="application/pdf", headers={
         "Content-Disposition": f'attachment; filename="certificado-{cert_id}.pdf"'})
 
