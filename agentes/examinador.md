@@ -2,8 +2,8 @@
 modelo: general        # DeepSeek V4 Flash (Scaleway)
 temperatura: 0
 max_tokens: 700
-razonamiento: low      # comprueba código, pero tiene que responder en menos de 10 s
-plazo_s: 9              # segundos, reintentos incluidos
+razonamiento: low      # comprueba código
+plazo_s: 45             # segundos, reintentos incluidos. Era 9: el 30/11 Scaleway iba lento y 7 de 8 correcciones caducaban; el reto es obligatorio. nginx espera 60 s
 ---
 # Agente Examinador de mini retos (HU9)
 

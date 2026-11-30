@@ -221,7 +221,10 @@ async def _post_con_reintentos(ruta: str, cuerpo: dict, limite: float) -> dict:
         except httpx.HTTPError as e:
             ultimo_error, resultado = repr(e), "http_error"
         await asyncio.sleep(min(0.8 * 2**intento, max(0.0, limite - time.monotonic() - MARGEN_REINTENTO_S)))
-    _anotar(False)
+    # Solo cuenta para cortar un fallo de verdad (red caída, 5xx…). Un timeout es lentitud: si
+    # contara, con Scaleway lento se cortaban TODAS las IAs un minuto (30/11).
+    if resultado != "timeout":
+        _anotar(False)
     raise _error(f"Scaleway no ha respondido: {ultimo_error}", resultado)
 
 

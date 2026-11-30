@@ -600,11 +600,31 @@ def test_lugar_por_contexto_no_tapa_palabras_corrientes():
 
 
 def test_plazo_total_segun_el_agente():
-    """Los que responden al alumno, en menos de 10 s con reintentos (HU2, HU5, HU9); el
-    Recortador necesita minutos para generar con razonamiento alto."""
-    for agente in ("selector", "profesor", "examinador"):
-        assert prompts.cargar(agente).plazo_s < 10, agente
+    """Plazos con reintentos. Ninguno se corta a los 10 s: el 30/11 Scaleway iba lento y todo caía al plan B.
+    El Selector puede tardar (decisión del 30/11: mejor esperar que un itinerario genérico del
+    plan B), pero dentro del tiempo que nginx espera en esa ruta. El Recortador necesita minutos."""
+    # Ninguna IA se corta a los 9-10 s (30/11): con Scaleway lento, mejor esperar que el plan B.
+    assert 30 <= prompts.cargar("profesor").plazo_s <= 50   # nginx espera 60 s en /api/ia/profesor
+    assert 30 <= prompts.cargar("selector").plazo_s <= NGINX_ITINERARIO_S - 10
+    # El reto es obligatorio (30/11): mejor esperar a la corrección que dejar el módulo sin completar.
+    # nginx espera 60 s por defecto en /api/cursos/{id}/modulos/{m}/reto.
+    assert 30 <= prompts.cargar("examinador").plazo_s <= 50
     assert prompts.cargar("recortador").plazo_s >= 300
+
+
+NGINX_ITINERARIO_S = 180   # proxy_read_timeout de las rutas del itinerario en nginx/nginx.conf
+
+
+def test_nginx_espera_al_selector_en_las_rutas_del_itinerario():
+    import re
+    from app.ia import config
+    ruta = config.DIR_AGENTES.parent / "nginx" / "nginx.conf"
+    if not ruta.exists():
+        pytest.skip("nginx.conf no está en el contenedor del backend; este test se pasa en local")
+    conf = ruta.read_text(encoding="utf-8")
+    bloque = re.search(r"location ~ \^/api/\(ia/itinerario\|cursos/\[\^/\]\+/itinerario\)\$ \{(.*?)\}", conf, re.S)
+    assert bloque, "falta el bloque de nginx para el itinerario"
+    assert f"proxy_read_timeout {NGINX_ITINERARIO_S}s" in bloque.group(1)
 
 
 async def test_el_recortador_simulado_da_una_salida_valida():
@@ -654,3 +674,15 @@ async def test_quien_nunca_ha_programado_no_tiene_modulos_opcionales_diga_lo_que
     base = {"intereses": ["web"], "objetivo": "empleo", "disponibilidad_min": 15, "por_empresa": False}
     plan, _ = await selector.generar(selector.PeticionItinerario(respuestas=base | {"nivel": "nunca"}))
     assert {m["estado"] for m in plan["modulos"]} == {"recomendado"}
+
+
+
+def test_nginx_pide_al_navegador_revalidar_la_app():
+    """Sin esto, el móvil seguía usando el JavaScript viejo después de un arreglo (30/11)."""
+    from app.ia import config
+    ruta = config.DIR_AGENTES.parent / "nginx" / "nginx.conf"
+    if not ruta.exists():
+        pytest.skip("nginx.conf no está en el contenedor del backend; este test se pasa en local")
+    conf = ruta.read_text(encoding="utf-8")
+    bloque = conf[conf.index("location / {"):]
+    assert 'add_header Cache-Control "no-cache"' in bloque

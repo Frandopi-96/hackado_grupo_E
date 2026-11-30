@@ -2,8 +2,8 @@
 modelo: pequeno        # DeepSeek V4 Flash (Scaleway)
 temperatura: 0.2
 max_tokens: 1200
-razonamiento: none     # tiene que responder en menos de 10 s
-plazo_s: 9.5            # segundos, reintentos incluidos. Era 8: el 30/11 Scaleway iba lento y caía al plan B. El SPEC pide < 10 s (lo comprueba un test)
+razonamiento: none     # rápido igualmente: una sola llamada al acabar el formulario
+plazo_s: 120            # segundos, reintentos incluidos. Sin prisa (30/11): mejor esperar que el plan B genérico. nginx espera 180 s en esta ruta
 ---
 # Agente Selector de cursos (HU2)
 
