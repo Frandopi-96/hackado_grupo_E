@@ -15,14 +15,22 @@
   const cima = { x: 180, y: 105 };
   const puntos = raiz.HU6Datos.modulos;
 
+  // Con los módulos hechos pero el test final sin aprobar, el montañista espera en la última
+  // parada: la cima se gana con el test final (backend/app/evaluacion.py).
+  function esperaTestFinal(progreso) {
+    return Boolean(progreso.test_final && progreso.test_final.desbloqueado && !progreso.test_final.aprobado);
+  }
+
   function posicionDe(progreso) {
     const actual = progreso.modulos.find(modulo => modulo.estado === 'actual');
-    return actual ? puntos.find(punto => punto.id === actual.id) : cima;
+    if (actual) return puntos.find(punto => punto.id === actual.id);
+    return esperaTestFinal(progreso) ? puntos[puntos.length - 1] : cima;
   }
 
   function caminoHasta(progreso, posicion) {
     const completados = progreso.modulos.filter(modulo => modulo.estado === 'completado').length;
     const visitados = [base, ...puntos.slice(0, completados)];
+    if (completados === 4 && esperaTestFinal(progreso)) return visitados.map((punto, indice) => `${indice ? 'L' : 'M'}${punto.x} ${punto.y}`).join(' ');
     if (completados === 4) visitados.push(cima);
     else visitados.push(posicion || puntos[completados]);
     return visitados.map((punto, indice) => `${indice ? 'L' : 'M'}${punto.x} ${punto.y}`).join(' ');
@@ -71,6 +79,15 @@
       servicio,
       // En modo demo, memoria vacía: ni lee ni escribe el progreso real en localStorage.
       memoria: crearMemoria(demo ? null : 'almacen' in opciones ? opciones.almacen : raiz.localStorage),
+      cursoId: CURSO,
+      catalogo: null,
+      itinerario: null,
+      actividad: null,
+      siguienteActual: null,
+      videosActual: [],
+      confeti: [],
+      videosModulo: [],
+      planModulo: { tipo: 'recomendado', motivo: '' },
       escenarios: raiz.HU6Datos.escenarios,
       escenario: 'avance',
       puntos,
@@ -128,6 +145,106 @@
         this.mostrarRecompensa(anterior, nuevo);
       },
 
+      // Extras de la pantalla real, después de iniciar() (los llama el x-init de montana.html):
+      // la racha y los XP (GET /api/actividad) y el siguiente vídeo del módulo actual para "Continuar".
+      async cargarExtras() {
+        if (this.demo || typeof raiz.api !== 'function' || this.error) return;
+        raiz.api('/actividad').then(r => { if (r?.ok) this.actividad = r.datos; }).catch(() => {});
+        if (!this.actual) return;
+        await this.cargarVideos(this.actual.id);
+        this.videosActual = this.videosModulo;
+        this.siguienteActual = this.siguienteVideo;
+      },
+
+      // ---------- Siguiente paso, avance de la parada, racha y celebración ----------
+
+      // Siguiente paso: el primer vídeo sin hacer; con los vídeos hechos, el reto obligatorio del
+      // módulo; con todos los módulos completados, el test final del curso.
+      get siguientePaso() {
+        const tf = this.progreso?.test_final;
+        if (tf?.desbloqueado) return tf.aprobado ? null : { id: 'test-final', titulo: 'Test final', tipo: 'test' };
+        const video = this.videosActual.find(v => !v.completado);
+        if (video) return { ...video, tipo: 'video' };
+        const m = this.actual;
+        if (m?.reto_video_id && m.reto_aprobado === false) {
+          return { id: m.reto_video_id, titulo: `Reto del módulo ${m.id}`, tipo: 'reto', modulo: m.id };
+        }
+        return null;
+      },
+      get textoSiguiente() {
+        const v = this.siguientePaso;
+        if (!v) return '';
+        if (v.tipo === 'test') return 'Hacer el test final';
+        if (v.tipo === 'reto') return `Hacer el reto del módulo ${v.modulo}`;
+        return `Continuar · ${v.titulo}` + (v.minutos ? ` · ${v.minutos} min` : '');
+      },
+      get urlSiguiente() {
+        const v = this.siguientePaso;
+        if (!v) return '';
+        if (v.tipo === 'test') return '/test-final.html';
+        return `/video.html?v=${encodeURIComponent(v.id)}` + (v.tipo === 'reto' ? '&reto=1' : '');
+      },
+      get progresoParada() {
+        const total = this.videosActual.length;
+        return total ? this.videosActual.filter(v => v.completado).length / total : 0;
+      },
+      get textoParada() {
+        return `${this.videosActual.filter(v => v.completado).length} de ${this.videosActual.length} vídeos`;
+      },
+      // Arco alrededor de la parada actual (circunferencia de r = 27)
+      get arcoParada() {
+        const largo = 2 * Math.PI * 27;
+        return `${(largo * this.progresoParada).toFixed(1)} ${largo.toFixed(1)}`;
+      },
+      get avisoRacha() {
+        const a = this.actividad;
+        if (!a || a.hoy) return '';
+        return a.racha ? `Estudia hoy para no perder tu racha de ${a.racha} ${a.racha === 1 ? 'día' : 'días'}` : 'Estudia hoy y empieza tu racha';
+      },
+      // Confeti de CSS (sin librerías) y una vibración corta. Nada con movimiento reducido.
+      celebrar() {
+        if (this.movimientoReducido) return false;
+        const colores = ['#39FE90', '#1CF9FC', '#FF4950', '#F7F7F7'];
+        this.confeti = Array.from({ length: 28 }, (_, i) => ({
+          id: `${Date.now()}-${i}`, x: Math.round(Math.random() * 100), retraso: Math.round(Math.random() * 300),
+          giro: Math.round(Math.random() * 360), color: colores[i % colores.length],
+        }));
+        raiz.navigator?.vibrate?.(40);
+        raiz.setTimeout?.(() => { this.confeti = []; }, 1800);
+        return true;
+      },
+
+      // Vídeos del módulo con su estado, para ir directamente a estudiar.
+      async cargarVideos(moduloId) {
+        this.videosModulo = [];
+        if (this.demo || typeof raiz.api !== 'function') return;
+        if (!this.catalogo) {
+          const r = await raiz.api('/catalogo');
+          if (!r?.ok) return;
+          this.catalogo = r.datos;
+        }
+        if (!this.itinerario) {
+          const r = await raiz.api(`/cursos/${encodeURIComponent(this.cursoId)}/itinerario`);
+          this.itinerario = r?.ok ? r.datos : { sesiones: [] };
+        }
+        const modulo = this.catalogo.modulos.find(m => m.id === moduloId);
+        if (!modulo) return;
+        // Lo que dice el itinerario del alumno (HU2): si el módulo o sus vídeos son opcionales y por qué.
+        const plan = (this.itinerario.sesiones || []).flatMap(s => s.modulos).find(m => m.id === moduloId) || {};
+        const planVideo = id => (plan.videos || []).find(v => v.id === id) || {};
+        this.planModulo = { tipo: plan.tipo || 'recomendado', motivo: plan.motivo || '' };
+        const estados = await Promise.all(modulo.videos.map(v => raiz.api(`/videos/${encodeURIComponent(v.id)}`)));
+        this.videosModulo = modulo.videos.map((v, i) => ({
+          id: v.id, titulo: v.titulo, minutos: Math.round((v.duracion_s || 0) / 60),
+          tipo: planVideo(v.id).tipo || 'recomendado', motivo: planVideo(v.id).motivo || '',
+          completado: Boolean(estados[i]?.ok && estados[i].datos.completado),
+        }));
+      },
+
+      get siguienteVideo() {
+        return this.videosModulo.find(v => !v.completado) || null;
+      },
+
       aplicarProgreso(progreso) {
         this.progreso = progreso;
         const destino = posicionDe(progreso);
@@ -154,6 +271,7 @@
         if (ultimo) {
           const punto = puntos.find(p => p.objeto === ultimo.id);
           this.hoja = { id: ultimo.id, nombre: ultimo.nombre || punto?.nombreObjeto, insignia: llegaCima && ultimo.id === 'mochila' };
+          this.celebrar();
           this.$nextTick?.(() => raiz.requestAnimationFrame?.(() => this.$refs?.tituloHoja?.focus()));
         }
         if (llegaCima && !this.hoja?.insignia) this.aviso = 'Has llegado a la cima. Insignia del curso conseguida.';
@@ -192,6 +310,7 @@
         this.detalle = null;
         if (cambio.recompensa) {
           this.hoja = cambio.recompensa;
+          this.celebrar();
           this.$nextTick?.(() => raiz.requestAnimationFrame?.(() => this.$refs?.tituloHoja?.focus()));
         } else {
           this.aviso = 'Módulo opcional saltado. Avanzas sin desbloquear su objeto.';
@@ -218,18 +337,16 @@
       nombreEstado(modulo) {
         if (modulo.estado === 'actual') return 'En curso';
         if (modulo.saltado) return 'Completado sin recompensa';
-        return modulo.estado === 'completado' ? 'Completado' : 'Bloqueado';
+        return modulo.estado === 'completado' ? 'Completado' : 'Más adelante';
       },
 
-      seleccionarParada(id) {
+      async seleccionarParada(id) {
         const modulo = this.modulo(id);
         if (!modulo || this.moviendo) return;
-        if (modulo.estado === 'bloqueado') {
-          this.aviso = 'Completa el módulo anterior para desbloquearlo';
-          return;
-        }
+        // Como en el itinerario, se puede adelantar: la parada solo cuenta al completarla.
         this.aviso = '';
         this.detalle = modulo;
+        await this.cargarVideos(id);
       },
 
       animarSubida(anterior, origen, destino) {
