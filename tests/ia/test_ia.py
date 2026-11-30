@@ -686,3 +686,8 @@ def test_nginx_pide_al_navegador_revalidar_la_app():
     conf = ruta.read_text(encoding="utf-8")
     bloque = conf[conf.index("location / {"):]
     assert 'add_header Cache-Control "no-cache"' in bloque
+
+
+def test_la_lectura_del_panel_no_razona():
+    """Con razonamiento «low» gastaba los 2.700 tokens pensando y el JSON salía cortado (30/11)."""
+    assert prompts.cargar("analizador_panel").razonamiento == "none"

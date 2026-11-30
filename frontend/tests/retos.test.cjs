@@ -165,3 +165,21 @@ test('al aprobar el test final se ofrece obtener el certificado', () => {
   assert.match(html, /<a x-show="resultado\.aprobado" href="\/certificados\.html" class="hu2-button">Obtener mi certificado<\/a>/);
   assert.match(fs.readFileSync(path.join(frontend, 'certificados.html'), 'utf8'), /Cuando apruebes el test final del curso/);
 });
+
+test('en un módulo opcional, el botón principal se salta los vídeos opcionales y va al reto', () => {
+  const contexto = cargar(['js/hu6/datos-demo.js', 'js/hu6/servicio.js', 'js/hu6/montana.js'], { matchMedia: () => ({ matches: true }) });
+  const p = contexto.pantallaMontana({ demo: true });
+  p.progreso = { modulos: [{ id: 1, estado: 'actual', reto_video_id: 'v03', reto_aprobado: false }], objetos: [], insignia: false,
+                 test_final: { desbloqueado: false, aprobado: false } };
+  p.videosActual = [{ id: 'v01', titulo: 'Intro', tipo: 'opcional', completado: false },
+                    { id: 'v03', titulo: 'Tipos', tipo: 'opcional', completado: false }];
+  assert.equal(p.textoSiguiente, 'Hacer el reto del módulo 1');
+  assert.equal(p.urlSiguiente, '/video.html?v=v03&reto=1');
+  p.videosActual = [{ id: 'v04', titulo: 'Condicionales', tipo: 'recomendado', completado: false, minutos: 23 }];
+  assert.match(p.textoSiguiente, /^Continuar · Condicionales/);
+});
+
+test('el perfil concuerda «1 día» y «2 días» esta semana', () => {
+  const html = fs.readFileSync(path.join(frontend, 'cuenta.html'), 'utf8');
+  assert.match(html, /=== 1 \? 'día esta semana' : 'días esta semana'/);
+});
