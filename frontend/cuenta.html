@@ -3,51 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F2222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    /* Colores y tipografía de docs/DESIGN.md */
-    @theme {
-      --color-marca-oscuro: #1F2222;
-      --color-marca-verde: #39FE90;
-      --color-marca-cian: #1CF9FC;
-      --color-marca-rojo: #FF4950;
-      --color-gris-claro: #D0D5D2;
-      --color-superficie: #2A2E2E;
-      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-  </style>
+  <link rel="stylesheet" href="/css/academy.css">
+  <link rel="stylesheet" href="/css/cuenta.css">
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
   <script src="/js/api.js"></script>
-  <title>Mi cuenta · 480 Academy</title>
+  <title>Mi perfil · 480 Academy</title>
 </head>
-<body class="bg-marca-oscuro text-white font-sans min-h-dvh">
-  <main class="max-w-md mx-auto min-h-dvh flex flex-col px-6 py-8" x-data="cuenta()">
-    <a href="/itinerario.html" class="text-marca-cian py-2 self-start">← Volver</a>
-    <h1 class="text-[28px] font-bold leading-tight mt-4">Mi cuenta</h1>
+<body class="con-tabbar">
+  <div x-data="cuenta()" x-init="cargar()">
+    <header class="hu2-site-header">
+      <div class="hu2-shell hu2-site-header__inner">
+        <a class="hu2-brand" href="/montana.html">480 <span>ACADEMY</span></a>
+        <button type="button" class="hu2-signout" @click="salir()">Cerrar sesión</button>
+      </div>
+    </header>
+    <main>
+      <section class="hu2-hero">
+        <div class="hu2-shell hu2-hero__inner">
+          <p class="hu2-kicker">Tu perfil</p>
+          <h1 x-text="perfil ? `Hola, ${perfil.nombre}` : 'Mi perfil'"></h1>
+          <div class="pf-stats" x-show="actividad">
+            <div><strong x-text="actividad?.racha"></strong><span>días de racha</span></div>
+            <div><strong x-text="actividad?.xp"></strong><span>XP</span></div>
+            <div><strong x-text="cupo ? cupo.profesor.limite - cupo.profesor.usados : '—'"></strong><span>dudas este mes</span></div>
+          </div>
+        </div>
+      </section>
 
-    <section class="mt-8 rounded border border-marca-rojo/50 p-5 flex flex-col gap-4">
-      <h2 class="text-lg font-bold">Borrar mi cuenta</h2>
-      <p class="text-gris-claro">Se borrarán tu cuenta, tu perfil, tus dudas, tus intentos y tu progreso. No se puede deshacer.</p>
+      <div class="hu2-shell hu2-content pf-content">
+        <section class="pf-card">
+          <h2>Tu plan</h2>
+          <p class="pf-text">Tus respuestas del formulario inicial deciden tu itinerario. Si algo ha cambiado (tu tiempo, tu objetivo), vuelve a hacerlo y el plan se recalcula.</p>
+          <div class="pf-actions">
+            <a href="/itinerario.html" class="hu2-button hu2-button--secondary">Ver mi itinerario</a>
+            <a href="/formulario.html" class="hu2-button hu2-button--secondary">Repetir el formulario</a>
+          </div>
+        </section>
 
-      <button type="button" x-show="!confirmando" @click="confirmando = true"
-              class="h-14 rounded border border-marca-rojo text-marca-rojo font-bold">Borrar mi cuenta</button>
+        <!-- Privacidad (RGPD): acceso y supresión de lo que guarda la IA -->
+        <section class="pf-card">
+          <h2>Lo que la IA guarda de ti</h2>
+          <p class="pf-text">Tus dudas al profesor (sin datos personales), tus intentos de mini reto y tu actividad, durante 90 días como máximo. La IA nunca ve tu nombre ni tu email.</p>
+          <div class="pf-actions">
+            <button type="button" class="hu2-button hu2-button--secondary" @click="verDatos()" x-text="datosIa ? 'Ocultar' : 'Ver mis datos'"></button>
+            <button type="button" class="hu2-button hu2-button--secondary" @click="borrarDatosIa()" :disabled="borrandoIa" x-text="borrandoIa ? 'Borrando…' : 'Borrar mis datos de la IA'"></button>
+          </div>
+          <p x-show="avisoIa" class="pf-ok" role="status" x-text="avisoIa"></p>
+          <template x-if="datosIa">
+            <ul class="pf-datos">
+              <template x-for="(filas, tabla) in datosIa" :key="tabla">
+                <li><strong x-text="nombres[tabla] || tabla"></strong><span x-text="`${filas.length} registros`"></span></li>
+              </template>
+            </ul>
+          </template>
+        </section>
 
-      <form x-show="confirmando" class="flex flex-col gap-4" @submit.prevent="borrar">
-        <label class="flex flex-col gap-1 text-sm font-medium text-gris-claro">Escribe tu contraseña para confirmar
-          <input x-model="password" type="password" required autocomplete="current-password"
-                 class="h-12 px-4 rounded bg-superficie text-white text-base border border-gris-claro/30 focus:outline-2 focus:outline-marca-cian">
-        </label>
-        <p x-show="error" x-text="error" role="alert" class="text-marca-rojo"></p>
-        <button type="submit" :disabled="enviando"
-                class="h-14 rounded bg-marca-rojo text-white font-bold disabled:opacity-60"
-                x-text="enviando ? 'Borrando…' : 'Sí, borrar definitivamente'"></button>
-        <button type="button" @click="confirmando = false; password = ''; error = ''"
-                class="text-gris-claro py-2">Cancelar</button>
-      </form>
-    </section>
-  </main>
+        <section class="pf-card pf-card--peligro">
+          <h2>Borrar mi cuenta</h2>
+          <p class="pf-text">Se borrarán tu cuenta, tu perfil, tus dudas, tus intentos y tu progreso. No se puede deshacer.</p>
+
+          <button type="button" x-show="!confirmando" @click="confirmando = true" class="hu2-button pf-borrar">Borrar mi cuenta</button>
+
+          <form x-show="confirmando" class="academy-form" @submit.prevent="borrar">
+            <label class="academy-field">Escribe tu contraseña para confirmar
+              <input x-model="password" type="password" required autocomplete="current-password" class="academy-input">
+            </label>
+            <p x-show="error" x-text="error" role="alert" class="academy-inline-error"></p>
+            <button type="submit" :disabled="enviando" class="hu2-button pf-borrar"
+                    x-text="enviando ? 'Borrando…' : 'Sí, borrar definitivamente'"></button>
+            <button type="button" @click="confirmando = false; password = ''; error = ''" class="hu2-text-action">Cancelar</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
   <script>
     function cuenta() {
       return {
@@ -55,6 +87,32 @@
         password: "",
         error: "",
         enviando: false,
+        perfil: null, actividad: null, cupo: null, datosIa: null, avisoIa: "", borrandoIa: false,
+        nombres: { ia_consulta: "Dudas al profesor", ia_intento: "Intentos de mini reto", ia_evento: "Actividad (preguntas, tarjetas…)",
+                   ia_alerta: "Avisos al tutor", ia_cupo: "Uso del cupo", ia_evaluacion: "Evaluaciones abiertas" },
+        async cargar() {
+          const [p, a, c] = await Promise.all([api("/auth/yo"), api("/actividad"), api("/ia/cupos")]);
+          if (a.status === 401) { location.href = "/login.html"; return; }
+          if (p.ok) this.perfil = p.datos;
+          if (a.ok) this.actividad = a.datos;
+          if (c.ok) this.cupo = c.datos;
+        },
+        async verDatos() {
+          if (this.datosIa) { this.datosIa = null; return; }
+          const r = await api("/ia/mis-datos");
+          if (r.ok) this.datosIa = r.datos;
+        },
+        async borrarDatosIa() {
+          this.borrandoIa = true;
+          const r = await api("/ia/mis-datos", { metodo: "DELETE" });
+          this.borrandoIa = false;
+          this.avisoIa = r.ok ? "Hecho: se han borrado tus datos de la IA." : r.error;
+          this.datosIa = null;
+        },
+        async salir() {
+          await api("/auth/logout", { metodo: "POST" });
+          location.href = "/login.html";
+        },
         async borrar() {
           this.error = "";
           this.enviando = true;
@@ -67,5 +125,11 @@
       };
     }
   </script>
+  <nav class="tabbar" aria-label="Navegación principal">
+    <a href="/montana.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L10 7 L14 13 L16 10 L21 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Montaña</a>
+    <a href="/itinerario.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plan</a>
+    <a href="/repaso.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Repaso</a>
+    <a href="/cuenta.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Perfil</a>
+  </nav>
 </body>
 </html>

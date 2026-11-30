@@ -3,157 +3,422 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F2222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    /* Colores y tipografía de docs/DESIGN.md */
-    @theme {
-      --color-marca-oscuro: #1F2222;
-      --color-marca-verde: #39FE90;
-      --color-marca-cian: #1CF9FC;
-      --color-marca-rojo: #FF4950;
-      --color-gris-claro: #D0D5D2;
-      --color-superficie: #2A2E2E;
-      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/academy.css">
+  <link rel="stylesheet" href="/css/video.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
   <script src="/js/api.js"></script>
-  <title>Vídeo · 480 Academy</title>
+  <script src="/js/video.js"></script>
+  <title>Lección · 480 Academy</title>
 </head>
-<body class="bg-marca-oscuro text-white font-sans min-h-dvh">
-  <!-- HU4: resumen del vídeo y test previo para saltarlo. El reproductor es provisional hasta la HU3. -->
-  <main class="max-w-md mx-auto min-h-dvh flex flex-col px-6 py-8" x-data="video()" x-init="cargar()">
-    <a href="/itinerario.html" class="text-marca-cian py-2 self-start">← Volver</a>
-    <p x-show="error" x-text="error" role="alert" class="text-marca-rojo mt-4"></p>
-
-    <template x-if="v">
-      <div class="flex flex-col flex-1">
-        <h1 class="text-[28px] font-bold leading-tight mt-4" x-text="v.titulo"></h1>
-        <p x-show="v.completado" class="mt-2 inline-flex self-start rounded bg-marca-verde/15 text-marca-verde px-3 py-1 text-sm font-medium">✓ Vídeo completado</p>
-
-        <!-- Resumen previo -->
-        <section x-show="fase === 'resumen'" class="flex flex-col flex-1 mt-6">
-          <h2 class="text-sm font-medium text-marca-cian">De qué trata</h2>
-          <p class="text-gris-claro mt-2 leading-relaxed" x-text="v.resumen"></p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <template x-for="c in v.conceptos" :key="c">
-              <span class="rounded bg-superficie px-3 py-1 text-sm" x-text="c"></span>
-            </template>
-          </div>
-          <div class="mt-auto flex flex-col gap-3 pt-8">
-            <button type="button" x-show="v.tiene_test && !v.completado" @click="empezarTest"
-                    class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg">Ya lo sé: hacer el test</button>
-            <button type="button" @click="fase = 'video'"
-                    class="h-14 rounded border border-gris-claro/30">Ver el vídeo</button>
-          </div>
-        </section>
-
-        <!-- Test previo: una pregunta por pantalla -->
-        <section x-show="fase === 'test'" class="flex flex-col flex-1 mt-6">
-          <p class="text-sm font-medium text-marca-cian" x-text="`Pregunta ${paso + 1} de ${preguntas.length}`"></p>
-          <template x-for="(p, i) in preguntas" :key="i">
-            <div x-show="paso === i" class="mt-4">
-              <h2 class="text-[22px] font-bold leading-snug" x-text="p.enunciado"></h2>
-              <div class="flex flex-col gap-3 mt-6">
-                <template x-for="(o, j) in p.opciones" :key="j">
-                  <button type="button" @click="respuestas[i] = j"
-                          class="min-h-14 px-4 rounded text-left text-base border transition-colors"
-                          :class="respuestas[i] === j ? 'bg-marca-verde text-marca-oscuro border-marca-verde font-medium' : 'bg-superficie border-gris-claro/30'"
-                          :aria-pressed="respuestas[i] === j" x-text="o"></button>
-                </template>
-              </div>
-            </div>
-          </template>
-          <div class="flex gap-3 pt-6 mt-auto">
-            <button type="button" x-show="paso > 0" @click="paso--"
-                    class="h-14 px-5 rounded border border-gris-claro/30 text-gris-claro">Atrás</button>
-            <button type="button" @click="siguiente" :disabled="respuestas[paso] === null || enviando"
-                    class="h-14 flex-1 rounded bg-marca-verde text-marca-oscuro font-bold text-lg disabled:opacity-40"
-                    x-text="paso < preguntas.length - 1 ? 'Siguiente' : (enviando ? 'Corrigiendo…' : 'Corregir')"></button>
-          </div>
-        </section>
-
-        <!-- Resultado -->
-        <section x-show="fase === 'resultado'" class="flex flex-col flex-1 mt-6">
-          <template x-if="resultado">
-            <div class="flex flex-col flex-1">
-              <h2 class="text-[22px] font-bold" :class="resultado.aprobado ? 'text-marca-verde' : 'text-marca-rojo'"
-                  x-text="resultado.aprobado ? '¡Aprobado! Vídeo completado' : 'Todavía no'"></h2>
-              <p class="text-gris-claro mt-2" x-text="`Has acertado ${resultado.aciertos} de ${resultado.total}. Necesitas ${resultado.aciertos_para_aprobar}.`"></p>
-              <ol class="flex flex-col gap-3 mt-6">
-                <template x-for="(p, i) in preguntas" :key="i">
-                  <li class="rounded bg-superficie p-4">
-                    <p class="font-medium"><span x-text="resultado.acertadas[i] ? '✓' : '✗'" :class="resultado.acertadas[i] ? 'text-marca-verde' : 'text-marca-rojo'"></span> <span x-text="p.enunciado"></span></p>
-                    <p x-show="resultado.explicaciones" class="text-gris-claro text-sm mt-2" x-text="resultado.explicaciones && resultado.explicaciones[i]"></p>
-                  </li>
-                </template>
-              </ol>
-              <p x-show="!resultado.aprobado" class="text-gris-claro mt-4">Mira el vídeo y vuelve a intentarlo cuando quieras.</p>
-              <div class="mt-auto flex flex-col gap-3 pt-8">
-                <button type="button" x-show="!resultado.aprobado" @click="fase = 'video'"
-                        class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg">Ver el vídeo</button>
-                <button type="button" x-show="!resultado.aprobado" @click="empezarTest"
-                        class="h-14 rounded border border-gris-claro/30">Volver a intentarlo</button>
-                <a x-show="resultado.aprobado" href="/itinerario.html"
-                   class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg flex items-center justify-center">Continuar</a>
-              </div>
-            </div>
-          </template>
-        </section>
-
-        <!-- Reproductor provisional (lo sustituye la pantalla de la HU3) -->
-        <section x-show="fase === 'video'" class="flex flex-col flex-1 mt-6">
-          <div class="aspect-video w-full rounded overflow-hidden bg-black">
-            <template x-if="fase === 'video' && v.youtube_id">
-              <iframe class="w-full h-full" :src="`https://www.youtube-nocookie.com/embed/${v.youtube_id}`"
-                      title="Vídeo del curso" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            </template>
-          </div>
-          <div class="mt-auto flex flex-col gap-3 pt-8">
-            <button type="button" x-show="v.tiene_test && !v.completado" @click="empezarTest"
-                    class="h-14 rounded bg-marca-verde text-marca-oscuro font-bold text-lg">Hacer el test</button>
-            <button type="button" @click="fase = 'resumen'" class="h-14 rounded border border-gris-claro/30">Volver al resumen</button>
-          </div>
-        </section>
+<body>
+  <div x-data="pantallaVideo()" x-init="cargar()" @keydown.window="teclado($event)" @pagehide.window="alSalir()">
+    <header class="hu2-site-header">
+      <div class="hu2-shell hu2-site-header__inner">
+        <a href="/montana.html" class="hu2-back"><span class="hu2-back__arrow" aria-hidden="true">←</span> Mi montaña</a>
+        <span class="hu2-brand">480 <span>ACADEMY</span></span>
       </div>
-    </template>
-  </main>
-  <script>
-    function video() {
-      const id = new URLSearchParams(location.search).get("v") || "";
-      return {
-        v: null, fase: "resumen", preguntas: [], respuestas: [], paso: 0,
-        resultado: null, error: "", enviando: false,
-        async cargar() {
-          const r = await api("/videos/" + encodeURIComponent(id));
-          if (r.status === 401) { location.href = "/login.html"; return; }
-          if (r.ok) this.v = r.datos; else this.error = r.error;
-        },
-        async empezarTest() {
-          this.error = "";
-          const r = await api("/videos/" + encodeURIComponent(id) + "/test");
-          if (!r.ok) { this.error = r.error; return; }
-          this.preguntas = r.datos.preguntas;
-          this.respuestas = this.preguntas.map(() => null);
-          this.paso = 0;
-          this.resultado = null;
-          this.fase = "test";
-        },
-        async siguiente() {
-          if (this.paso < this.preguntas.length - 1) { this.paso++; return; }
-          this.enviando = true;
-          const r = await api("/videos/" + encodeURIComponent(id) + "/test",
-                              { metodo: "POST", datos: { respuestas: this.respuestas } });
-          this.enviando = false;
-          if (!r.ok) { this.error = r.error; return; }
-          this.resultado = r.datos;
-          if (r.datos.aprobado) { this.v.completado = true; this.v.completado_via = "test"; }
-          this.fase = "resultado";
-        },
-      };
-    }
-  </script>
+    </header>
+
+    <main>
+      <div x-show="cargando" class="hu2-shell hu2-content"><div class="hu2-state" role="status"><p class="hu2-loading">Cargando lección…</p></div></div>
+      <div x-cloak x-show="error && !v" class="hu2-shell hu2-content"><div class="hu2-state hu2-state--error" role="alert"><p x-text="error"></p></div></div>
+
+      <template x-if="v">
+      <div>
+        <!-- Escenario oscuro: título, secciones y reproductor -->
+        <section class="vid-stage">
+          <div class="hu2-shell vid-stage__inner">
+            <p class="vid-eyebrow" x-text="`MÓDULO ${v.modulo_id} · ${v.modulo_titulo}`"></p>
+            <h1 class="vid-title" x-text="v.titulo"></h1>
+            <p x-show="v.completado && fase !== 'leccion'" class="vid-done">✓ Lección completada</p>
+
+            <template x-if="fase === 'leccion'">
+              <div class="sec">
+                <ol class="sec-bar" aria-label="Secciones de la lección">
+                  <template x-for="(f, i) in fragmentos" :key="f.id">
+                    <li>
+                      <button type="button" class="sec-bar__item" :class="`sec-bar__item--${estadoSeccion(i)}`" @click="irASeccion(i)"
+                              :disabled="estadoSeccion(i) === 'pendiente'" :aria-label="`Sección ${i + 1}: ${f.titulo}`" :aria-current="actual?.i === i ? 'step' : null">
+                        <span :style="`width: ${rellenoSeccion(i)}%`"></span>
+                      </button>
+                    </li>
+                  </template>
+                </ol>
+                <p class="sec-label">
+                  <span x-text="`SECCIÓN ${(actual?.i ?? 0) + 1}/${fragmentos.length}`"></span>
+                  <span x-text="frag?.titulo"></span>
+                </p>
+              </div>
+            </template>
+
+            <!-- Reproductor propio (vídeo servido por nuestro backend) -->
+            <div x-show="fase === 'leccion' && actual?.tipo === 'video' && local" class="ply" x-ref="cajaVideo" :class="reproduciendo && 'ply--on'">
+              <video x-ref="reproductor" :src="local ? v.url_video : null" preload="metadata" playsinline
+                     @timeupdate="alAvanzar()" @play="reproduciendo = true" @pause="reproduciendo = false" @click="alternar()"></video>
+              <button type="button" x-show="!reproduciendo && !seccionTerminada" class="ply-big" @click="alternar()" aria-label="Reproducir">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h2v2h2v2h2v2h2v4h-2v2h-2v2H9v2H7z" fill="currentColor"/></svg>
+              </button>
+              <div x-cloak x-show="seccionTerminada" class="ply-end">
+                <p class="ply-end__title">✓ Sección terminada</p>
+                <div class="ply-end__actions">
+                  <button type="button" class="hu2-button" @click="siguiente()" x-text="pasos[paso + 1]?.tipo === 'pregunta' ? 'Responder la pregunta' : 'Continuar'"></button>
+                  <button type="button" class="ply-link" @click="seccionTerminada = false; $refs.reproductor.currentTime = frag.inicio_s; $refs.reproductor.play()">Ver otra vez</button>
+                </div>
+              </div>
+              <div class="ply-bar" x-show="!seccionTerminada">
+                <button type="button" class="ply-btn" @click="alternar()" :aria-label="reproduciendo ? 'Pausar' : 'Reproducir'">
+                  <svg x-show="!reproduciendo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h2v2h2v2h2v2h2v4h-2v2h-2v2H9v2H7z" fill="currentColor"/></svg>
+                  <svg x-show="reproduciendo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+                </button>
+                <button type="button" class="ply-btn ply-btn--txt" @click="saltar(-10)" aria-label="Retroceder 10 segundos">−10</button>
+                <div class="ply-track" @click="buscar($event)" role="slider" aria-label="Posición en la sección" :aria-valuenow="Math.round(tiempoSeccion)" aria-valuemin="0" :aria-valuemax="Math.round(duracionSeccion)">
+                  <span class="ply-fill" :style="`width: ${duracionSeccion ? tiempoSeccion / duracionSeccion * 100 : 0}%`"></span>
+                </div>
+                <span class="ply-time" x-text="`${minuto(tiempoSeccion)} / ${minuto(duracionSeccion)}`"></span>
+                <button type="button" class="ply-btn ply-btn--txt" @click="cambiarVelocidad()" :aria-label="`Velocidad ${velocidad}x`" x-text="`${velocidad}×`"></button>
+                <button type="button" class="ply-btn" @click="pantallaCompleta()" aria-label="Pantalla completa">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z" fill="currentColor"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sin el vídeo en el servidor: YouTube recortado a la sección -->
+            <template x-if="fase === 'leccion' && actual?.tipo === 'video' && !local">
+              <div>
+                <div class="ply"><iframe :src="srcYoutube" title="Vídeo de la sección" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+                <button type="button" class="hu2-button ply-yt-next" @click="siguiente()">He terminado esta sección</button>
+              </div>
+            </template>
+            <p x-show="fase === 'leccion' && actual?.tipo === 'video'" class="ply-foot">
+              <span x-text="frag?.resumen"></span>
+              <button type="button" class="ply-link" @click="saltarSeccion()">Saltar sección</button>
+            </p>
+          </div>
+        </section>
+
+        <div class="hu2-shell vid-body">
+          <p x-cloak x-show="error" x-text="error" role="alert" class="academy-inline-error"></p>
+
+          <!-- Antes de empezar (HU4) -->
+          <section x-show="fase === 'inicio'" class="vid-section">
+            <h2 class="vid-h2">De qué trata</h2>
+            <p class="vid-text" x-text="v.resumen"></p>
+            <div class="vid-chips">
+              <template x-for="c in v.conceptos" :key="c"><span class="vid-chip" x-text="c"></span></template>
+            </div>
+            <ol class="vid-outline">
+              <template x-for="(f, i) in fragmentos" :key="f.id">
+                <li><span class="vid-outline__n" x-text="i + 1"></span><span x-text="f.titulo"></span><span class="vid-outline__t" x-text="`${Math.max(1, Math.round((f.fin_s - f.inicio_s) / 60))} min`"></span></li>
+              </template>
+            </ol>
+            <div class="vid-actions">
+              <button type="button" x-show="guardado" class="hu2-button" @click="empezar(true)" x-text="`Continuar en la sección ${(pasos[guardado?.paso]?.i ?? 0) + 1} de ${fragmentos.length}`"></button>
+              <button type="button" class="hu2-button" :class="guardado && 'hu2-button--secondary'" @click="empezar()" x-text="guardado ? 'Empezar desde el principio' : `Empezar la lección · ${fragmentos.length} secciones`"></button>
+              <button type="button" x-show="v.tiene_test && !v.completado" class="hu2-button hu2-button--secondary" @click="empezarTest()">Ya lo sé: hacer el test</button>
+              <button type="button" x-show="v.mini_reto" class="hu2-button hu2-button--secondary" @click="abrirReto()" x-text="`Ir al reto del módulo ${v.modulo_id}`"></button>
+            </div>
+          </section>
+
+          <!-- Lección: lo que va entre las secciones de vídeo -->
+          <template x-if="fase === 'leccion' && actual && actual.tipo !== 'video'">
+            <section class="vid-section step">
+              <!-- Pregunta de la sección -->
+              <template x-if="actual.tipo === 'pregunta'">
+                <div class="card card--quiz">
+                  <p class="card__kicker">PREGUNTA</p>
+                  <h2 class="card__title" x-text="preguntaActual.enunciado"></h2>
+                  <div class="card__options">
+                    <template x-for="(o, j) in preguntaActual.opciones" :key="j">
+                      <button type="button" class="opt" @click="responder(j)" :disabled="elegida !== null"
+                              :class="elegida !== null && (j === preguntaActual.correcta ? 'opt--ok' : j === elegida ? 'opt--ko' : 'opt--off')">
+                        <span class="opt__letra" x-text="'ABCD'[j]"></span><span x-text="o"></span>
+                      </button>
+                    </template>
+                  </div>
+                  <div x-show="elegida !== null" class="card__feedback" :class="respondidas[actual.i] ? 'card__feedback--ok' : 'card__feedback--ko'" role="status">
+                    <strong x-text="respondidas[actual.i] ? '¡Correcto!' : 'No exactamente'"></strong>
+                    <p x-text="preguntaActual.explicacion"></p>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Diapositivas y gráficos -->
+              <template x-if="actual.tipo === 'diapositiva'">
+                <div class="card">
+                  <p class="card__kicker" x-text="{ idea: 'IDEA CLAVE', codigo: 'CÓDIGO', flujo: 'ESQUEMA', tabla: 'TABLA', variables: 'EN MEMORIA', lista: 'LISTA' }[actual.d.tipo]"></p>
+                  <h2 class="card__title" x-text="actual.d.titulo"></h2>
+
+                  <template x-if="actual.d.tipo === 'idea'">
+                    <div>
+                      <p class="card__lead" x-text="actual.d.texto"></p>
+                      <ul class="card__points"><template x-for="p in (actual.d.puntos || [])" :key="p"><li x-text="p"></li></template></ul>
+                    </div>
+                  </template>
+
+                  <template x-if="actual.d.tipo === 'codigo'">
+                    <div>
+                      <pre class="code"><template x-for="(l, n) in lineasCodigo(actual.d)" :key="n"><span class="code__line" :class="{ 'code__line--nota': notaDeLinea(actual.d, n + 1), 'code__line--activa': notaActiva === n + 1 }" @click="notaActiva = notaDeLinea(actual.d, n + 1) ? n + 1 : null"><span class="code__n" x-text="n + 1"></span><code x-text="l || ' '"></code></span></template></pre>
+                      <ul class="code__notes">
+                        <template x-for="nota in (actual.d.notas || [])" :key="nota.linea">
+                          <li :class="notaActiva === nota.linea && 'code__note--activa'" @mouseenter="notaActiva = nota.linea" @click="notaActiva = nota.linea">
+                            <span class="code__badge" x-text="nota.linea"></span><span x-text="nota.texto"></span>
+                          </li>
+                        </template>
+                      </ul>
+                    </div>
+                  </template>
+
+                  <template x-if="actual.d.tipo === 'flujo'">
+                    <svg class="flow" viewBox="0 0 340 330" role="img" :aria-label="`Si ${actual.d.condicion}: ${actual.d.si}. Si no: ${actual.d.no || 'se lo salta'}`">
+                      <defs><marker id="flecha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#1F2222"/></marker></defs>
+                      <line x1="170" y1="0" x2="170" y2="26" class="flow__line" marker-end="url(#flecha)"/>
+                      <polygon points="170,30 300,78 170,126 40,78" class="flow__diamond"/>
+                      <text x="170" y="74" class="flow__q">¿</text>
+                      <text x="170" y="86" class="flow__code" x-text="`${actual.d.condicion}?`"></text>
+                      <path d="M40 78 H20 V160" class="flow__line" marker-end="url(#flecha)"/>
+                      <text x="26" y="70" class="flow__tag flow__tag--si">SÍ</text>
+                      <rect x="6" y="164" width="158" height="54" class="flow__box flow__box--si"/>
+                      <text x="85" y="196" class="flow__code" x-text="actual.d.si"></text>
+                      <path d="M300 78 H320 V160" class="flow__line" marker-end="url(#flecha)"/>
+                      <text x="314" y="70" class="flow__tag flow__tag--no">NO</text>
+                      <rect x="176" y="164" width="158" height="54" class="flow__box" :class="actual.d.no ? 'flow__box--no' : 'flow__box--vacio'"/>
+                      <text x="255" y="196" class="flow__code" :class="!actual.d.no && 'flow__muted'" x-text="actual.d.no || '(se lo salta)'"></text>
+                      <path d="M85 218 V250 H170 V272" class="flow__line" marker-end="url(#flecha)"/>
+                      <path d="M255 218 V250 H170" class="flow__line"/>
+                      <rect x="80" y="276" width="180" height="44" class="flow__box flow__box--fin"/>
+                      <text x="170" y="303" class="flow__txt">Sigue el programa</text>
+                    </svg>
+                  </template>
+
+                  <template x-if="actual.d.tipo === 'tabla'">
+                    <div class="tbl-wrap">
+                      <table class="tbl">
+                        <thead><tr><template x-for="c in actual.d.columnas" :key="c"><th x-text="c"></th></template></tr></thead>
+                        <tbody><template x-for="(f, k) in actual.d.filas" :key="k"><tr><template x-for="(celda, j) in f" :key="j"><td :class="j === 0 && 'tbl__key'" x-text="celda"></td></template></tr></template></tbody>
+                      </table>
+                    </div>
+                  </template>
+
+                  <template x-if="actual.d.tipo === 'variables'">
+                    <div class="mem">
+                      <template x-for="x in actual.d.variables" :key="x.nombre">
+                        <div class="mem__var">
+                          <span class="mem__name" x-text="x.nombre"></span>
+                          <span class="mem__box" x-text="x.valor"></span>
+                          <span x-show="x.tipo" class="mem__type" x-text="x.tipo"></span>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+
+                  <template x-if="actual.d.tipo === 'lista'">
+                    <div class="lst">
+                      <p class="lst__name"><code x-text="`${actual.d.nombre} =`"></code></p>
+                      <div class="lst__row">
+                        <template x-for="(val, k) in actual.d.valores" :key="k">
+                          <div class="lst__cell"><span class="lst__val" x-text="val"></span><span class="lst__idx" x-text="k"></span></div>
+                        </template>
+                      </div>
+                      <p class="vid-small"><code x-text="`len(${actual.d.nombre})`"></code> → <strong x-text="actual.d.valores.length"></strong> · los índices empiezan en 0</p>
+                    </div>
+                  </template>
+                </div>
+              </template>
+
+              <!-- Repaso con las tarjetas del Modo 4G -->
+              <template x-if="actual.tipo === 'repaso'">
+                <div>
+                  <p class="card__kicker">REPASO · TOCA PARA GIRAR</p>
+                  <h2 class="vid-h2">Lo que te llevas</h2>
+                  <div class="flip-grid">
+                    <template x-for="(t, k) in tarjetas" :key="k">
+                      <button type="button" class="flip" :class="girada[k] && 'flip--on'" @click="girada[k] = !girada[k]" :aria-pressed="Boolean(girada[k])">
+                        <span class="flip__front"><strong x-text="t.concepto"></strong><span x-text="t.pregunta"></span></span>
+                        <span class="flip__back"><strong x-text="t.respuesta"></strong><span x-text="t.explicacion"></span></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Final -->
+              <template x-if="actual.tipo === 'fin'">
+                <div class="card card--fin">
+                  <div class="confeti" aria-hidden="true"><template x-for="n in 28" :key="n"><i :style="`--x:${(n * 37) % 100}%; --d:${(n % 7) * .12}s; --c:${['#39FE90', '#1CF9FC', '#FF4950', '#1F2222'][n % 4]}; --r:${(n * 47) % 360}deg`"></i></template></div>
+                  <p class="card__kicker">LECCIÓN COMPLETADA</p>
+                  <h2 class="card__title">¡Bien hecho!</h2>
+                  <p class="card__lead" x-text="`Has acertado ${aciertos} de ${fragmentos.filter(f => f.pregunta).length} preguntas.`"></p>
+                  <div class="fin-stats">
+                    <div class="fin-stat fin-stat--xp"><strong x-text="`+${xpGanado}`"></strong><span>XP</span></div>
+                    <div class="fin-stat fin-stat--racha" x-show="actividad"><strong x-text="actividad?.racha"></strong><span x-text="actividad?.racha === 1 ? 'día de racha' : 'días de racha'"></span></div>
+                  </div>
+                  <div class="vid-actions">
+                    <button type="button" x-show="v.mini_reto" class="hu2-button" @click="abrirReto()" x-text="`Hacer el reto del módulo ${v.modulo_id}`"></button>
+                    <p x-show="v.mini_reto" class="vid-small">Es obligatorio: el módulo se completa al aprobarlo.</p>
+                    <a href="/montana.html" class="hu2-button hu2-button--secondary">Volver a la montaña</a>
+                  </div>
+                </div>
+              </template>
+
+              <nav class="step-nav" x-show="actual.tipo !== 'fin'" aria-label="Navegación de la lección">
+                <button type="button" class="hu2-button hu2-button--secondary" @click="anterior()" :disabled="paso === 0">Atrás</button>
+                <button type="button" class="step-nav__duda" x-show="actual.tipo !== 'pregunta'" @click="abrirDuda()" aria-label="Tengo una duda">?</button>
+                <button type="button" class="hu2-button" @click="siguiente()" :disabled="actual.tipo === 'pregunta' && elegida === null"
+                        x-text="pasos[paso + 1]?.tipo === 'video' ? 'Siguiente sección' : 'Continuar'"></button>
+              </nav>
+            </section>
+          </template>
+
+          <!-- Test previo: una pregunta por pantalla (HU4) -->
+          <section x-show="fase === 'test'" class="vid-section">
+            <p class="academy-quiz__step" x-text="`Pregunta ${pasoTest + 1} de ${preguntas.length}`"></p>
+            <div class="academy-quiz__progress"><div class="academy-quiz__progress-fill" :style="`width: ${(pasoTest + 1) / Math.max(preguntas.length, 1) * 100}%`"></div></div>
+            <template x-for="(p, i) in preguntas" :key="i">
+              <div x-show="pasoTest === i" class="academy-quiz__question">
+                <h2 class="vid-h2" x-text="p.enunciado"></h2>
+                <div class="academy-quiz__choices">
+                  <template x-for="(o, j) in p.opciones" :key="j">
+                    <button type="button" class="academy-choice" @click="respuestas[i] = j" :aria-pressed="respuestas[i] === j" x-text="o"></button>
+                  </template>
+                </div>
+              </div>
+            </template>
+            <div class="vid-actions vid-actions--row">
+              <button type="button" x-show="pasoTest > 0" @click="pasoTest--" class="hu2-button hu2-button--secondary">Atrás</button>
+              <button type="button" @click="siguienteTest()" :disabled="respuestas[pasoTest] === null || enviando" class="hu2-button"
+                      x-text="pasoTest < preguntas.length - 1 ? 'Siguiente' : (enviando ? 'Corrigiendo…' : 'Corregir')"></button>
+            </div>
+          </section>
+
+          <section x-show="fase === 'resultado'" class="vid-section">
+            <template x-if="resultado">
+              <div>
+                <h2 class="vid-h2" x-text="resultado.aprobado ? '¡Aprobado! Lección completada' : 'Todavía no'"></h2>
+                <p class="vid-text" x-text="`Has acertado ${resultado.aciertos} de ${resultado.total}. Necesitas ${resultado.aciertos_para_aprobar}.`"></p>
+                <ol class="vid-results">
+                  <template x-for="(p, i) in preguntas" :key="i">
+                    <li :class="resultado.acertadas[i] ? 'vid-ok' : 'vid-ko'">
+                      <p><strong x-text="resultado.acertadas[i] ? '✓' : '✗'"></strong> <span x-text="p.enunciado"></span></p>
+                      <p x-show="resultado.explicaciones" class="vid-small" x-text="resultado.explicaciones && resultado.explicaciones[i]"></p>
+                    </li>
+                  </template>
+                </ol>
+                <div class="vid-actions">
+                  <button type="button" x-show="!resultado.aprobado" @click="empezar()" class="hu2-button">Hacer la lección</button>
+                  <button type="button" x-show="!resultado.aprobado" @click="empezarTest()" class="hu2-button hu2-button--secondary">Volver a intentarlo</button>
+                  <a x-show="resultado.aprobado" href="/montana.html" class="hu2-button">Volver a la montaña</a>
+                </div>
+              </div>
+            </template>
+          </section>
+
+          <!-- Mini reto corregido por el Examinador (HU9) -->
+          <section x-show="fase === 'reto'" class="vid-section">
+            <template x-if="reto">
+              <div>
+                <p class="card__kicker" x-text="`RETO DEL MÓDULO ${v.modulo_id} · OBLIGATORIO`"></p>
+                <h2 class="vid-h2" x-text="reto.enunciado"></h2>
+                <p class="vid-small">Se valorará:</p>
+                <ul class="vid-criteria">
+                  <template x-for="c in reto.criterios" :key="c"><li x-text="c"></li></template>
+                </ul>
+                <label class="academy-field" for="vid-respuesta">Tu respuesta
+                  <textarea id="vid-respuesta" class="academy-input vid-code" rows="8" x-model="respuestaReto" spellcheck="false" autocapitalize="off" autocomplete="off" @keydown.tab.prevent="tabular($event)"
+                            placeholder="Escribe aquí tu código o tu explicación"></textarea>
+                </label>
+                <p class="vid-small">Para completar el módulo hay que aprobarlo (nota 5 o más). Puedes intentarlo las veces que quieras. El profesor IA no está disponible mientras haces el reto.</p>
+                <div class="vid-actions">
+                  <button type="button" class="hu2-button" @click="corregirReto()" :disabled="!respuestaReto.trim() || corrigiendo"
+                          x-text="corrigiendo ? 'Corrigiendo…' : 'Corregir'"></button>
+                  <button type="button" class="hu2-button hu2-button--secondary" @click="salirReto()" x-text="correccion?.modulo_completado ? 'Volver' : 'Hacerlo más tarde'"></button>
+                </div>
+
+                <div x-show="correccion" class="vid-grade" role="status">
+                  <template x-if="correccion">
+                    <div>
+                      <div class="vid-grade__head" :class="correccion.aprobado ? 'vid-grade--ok' : 'vid-grade--ko'">
+                        <span class="vid-grade__nota"><span x-text="correccion.nota ?? '—'"></span><small>/10</small></span>
+                        <span x-text="correccion.ok ? (correccion.aprobado ? 'Aprobado' : 'Sigue practicando') : 'Sin corregir'"></span>
+                      </div>
+                      <p x-show="correccion.error_sintaxis" class="academy-inline-error" x-text="`Error de sintaxis: ${correccion.error_sintaxis}`"></p>
+                      <ul class="vid-results">
+                        <template x-for="c in correccion.criterios" :key="c.criterio">
+                          <li :class="c.cumplido ? 'vid-ok' : 'vid-ko'">
+                            <p><strong x-text="c.cumplido ? '✓' : '✗'"></strong> <span x-text="c.criterio"></span></p>
+                            <p x-show="c.evidencia" class="vid-small">En tu respuesta: <code x-text="c.evidencia"></code></p>
+                            <p x-show="!c.evidencia" class="vid-small" x-text="c.comentario"></p>
+                          </li>
+                        </template>
+                      </ul>
+                      <p class="vid-text" x-text="correccion.feedback"></p>
+                      <p x-show="correccion.pista" class="vid-hint" x-text="`Pista: ${correccion.pista}`"></p>
+                      <div x-show="correccion.modulo_completado" class="vid-actions">
+                        <p class="vid-text"><strong x-text="`¡Módulo ${v.modulo_id} completado!`"></strong> Tu montañista sube a la siguiente parada.</p>
+                        <a href="/montana.html" class="hu2-button">Ver mi montaña</a>
+                      </div>
+                      <p x-show="correccion.aprobado && !correccion.modulo_completado" class="vid-small">Reto aprobado. El módulo se completará cuando termines sus vídeos (o los superes con el test previo).</p>
+                      <p x-show="correccion.ok && !correccion.aprobado" class="vid-small">Aún no: revisa los criterios en rojo y vuelve a intentarlo.</p>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </section>
+        </div>
+
+        <!-- Profesor IA (HU5) -->
+        <button type="button" x-show="fase === 'inicio' || (fase === 'leccion' && actual?.tipo === 'video')" class="vid-fab" @click="abrirDuda()" aria-haspopup="dialog">
+          <span aria-hidden="true">?</span> Tengo una duda
+        </button>
+        <div x-cloak x-show="chat" class="vid-sheet-backdrop" @click.self="chat = false" @keydown.escape="chat = false">
+          <section class="vid-sheet" role="dialog" aria-modal="true" aria-labelledby="vid-chat-titulo">
+            <div class="vid-sheet__head">
+              <div>
+                <p class="card__kicker">PROFESOR IA</p>
+                <h2 id="vid-chat-titulo" class="vid-sheet__title" x-text="fase === 'leccion' && frag ? `Sobre: ${frag.titulo}` : v.titulo"></h2>
+              </div>
+              <button type="button" class="vid-close" @click="chat = false" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="vid-chat" x-ref="chatLista">
+              <div x-show="!mensajes.length">
+                <p class="vid-small">Pregunta lo que no te haya quedado claro de esta sección. El profesor te guiará con preguntas para que llegues tú a la respuesta. No escribas datos personales: se quitan antes de llegar a la IA.</p>
+                <template x-if="frag?.faq?.length">
+                  <div class="faq">
+                    <p class="card__kicker">PREGUNTAS FRECUENTES DE ESTA SECCIÓN</p>
+                    <template x-for="q in frag.faq" :key="q.pregunta">
+                      <details><summary x-text="q.pregunta"></summary><p x-text="q.respuesta"></p></details>
+                    </template>
+                  </div>
+                </template>
+              </div>
+              <template x-for="(m, i) in mensajes" :key="i">
+                <div :class="m.de === 'alumno' ? 'vid-msg vid-msg--yo' : 'vid-msg vid-msg--ia'">
+                  <div x-show="m.de === 'alumno'" x-text="m.texto"></div>
+                  <div x-show="m.de === 'ia'" class="vid-md" x-html="m.html"></div>
+                  <p x-show="m.nota" class="vid-msg__nota" x-text="m.nota"></p>
+                </div>
+              </template>
+              <p x-show="pensando" class="vid-msg vid-msg--ia hu2-loading">Pensando…</p>
+            </div>
+            <div class="chips" x-show="!pensando">
+              <template x-for="s in sugerencias" :key="s"><button type="button" class="chip" @click="preguntarSugerencia(s)" x-text="s"></button></template>
+            </div>
+            <form class="vid-chat__form" @submit.prevent="enviarDuda()">
+              <label class="vid-sr-only" for="vid-duda">Tu duda</label>
+              <input id="vid-duda" class="academy-input" x-model="duda" maxlength="1000" autocomplete="off" placeholder="Escribe tu duda…" :disabled="pensando">
+              <button type="submit" class="hu2-button vid-send" :disabled="duda.trim().length < 2 || pensando">Enviar</button>
+            </form>
+            <p x-show="cupo !== null" class="vid-small vid-cupo" x-text="`Te quedan ${cupo} dudas este mes`"></p>
+          </section>
+        </div>
+      </div>
+      </template>
+    </main>
+  </div>
 </body>
 </html>
