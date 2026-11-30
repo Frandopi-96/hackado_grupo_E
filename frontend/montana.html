@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="/css/montana.css">
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <script src="/js/api.js"></script>
   <script src="/js/hu6/datos-demo.js"></script>
   <script src="/js/hu6/servicio.js"></script>
   <script src="/js/hu6/montana.js"></script>
@@ -187,6 +188,7 @@
             <div class="hu6-actions">
               <button type="button" class="hu6-button" x-ref="botonEquipo" @click="abrirEquipo()">Mi montañista <span aria-hidden="true">↗</span></button>
             </div>
+            <template x-if="demo">
             <section class="hu6-demo" aria-labelledby="hu6-demo-title">
               <div class="hu6-demo__head"><span class="hu6-demo__rule" aria-hidden="true"></span><h2 id="hu6-demo-title">Modo demostración</h2></div>
               <p>Prueba estados de progreso. Los cambios se reinician al recargar.</p>
@@ -197,6 +199,7 @@
               <button type="button" class="hu6-button hu6-button--secondary" x-ref="botonDemoCompletar" x-show="actual" :disabled="moviendo" @click="simularCompletar()" x-text="moviendo ? 'Subiendo…' : 'Simular módulo completado'"></button>
               <button type="button" class="hu6-text-button" x-show="actual?.tipo === 'opcional'" :disabled="moviendo" @click="simularCompletar(true)">Simular salto de módulo opcional</button>
             </section>
+            </template>
           </div>
         </section>
 
