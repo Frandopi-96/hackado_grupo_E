@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>480 Academy · Presentación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1F2222;
+  --header: #3F4242;
+  --paper: #F7F7F7;
+  --white: #FCFCFA;
+  --muted-dark: #D0D5D2;
+  --muted-light: #4D4D4D;
+  --coral: #FF4950;
+  --cyan: #1CF9FC;
+  --green: #39FE90;
+}
+body { font-family: 'DM Sans', Arial, sans-serif; }
+section { padding: 128px; box-sizing: border-box; display: flex; flex-direction: column; }
+.oscura { background: var(--ink); color: var(--white); }
+.clara { background: var(--paper); color: var(--ink); }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--cyan); margin: 0 0 20px 0; }
+.clara .eyebrow { color: var(--muted-light); }
+.titulo { font-size: 72px; font-weight: 700; letter-spacing: -2px; line-height: 1.05; margin: 0 0 48px 0; }
+.lead { font-size: 32px; line-height: 1.35; margin: 0; }
+.oscura .lead { color: var(--muted-dark); }
+.clara .lead { color: var(--muted-light); }
+
+/* Diapositiva 1 */
+.equipo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.persona { padding: 28px; border: 2px solid var(--header); border-radius: 16px; }
+.persona h3 { font-size: 36px; font-weight: 700; margin: 0 0 8px 0; color: var(--white); }
+.persona .rol { font-size: 24px; line-height: 1.35; margin: 0; color: var(--muted-dark); }
+.metodo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.bloque { padding: 28px; border-radius: 16px; background: var(--header); }
+.bloque h3 { font-size: 32px; font-weight: 700; margin: 0 0 10px 0; color: var(--cyan); }
+.bloque p { font-size: 26px; line-height: 1.4; margin: 0; color: var(--white); }
+.cifras { display: flex; gap: 48px; margin-top: auto; padding-top: 28px; border-top: 2px solid var(--header); }
+.cifra { display: flex; flex-direction: column; }
+.cifra .num { font-size: 56px; font-weight: 700; letter-spacing: -1px; color: var(--green); margin: 0; }
+.cifra .txt { font-size: 24px; color: var(--muted-dark); margin: 0; }
+
+.titulo--corto { margin-bottom: 12px; }
+.lead--harness { margin-bottom: 36px; }
+.harness { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.pieza { padding: 28px; border-radius: 16px; background: var(--header); }
+.pieza__n { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--cyan); margin: 0 0 12px 0; }
+.pieza h3 { font-size: 32px; font-weight: 700; line-height: 1.15; margin: 0 0 12px 0; color: var(--white); }
+.pieza__t { font-size: 24px; line-height: 1.4; margin: 0; color: var(--muted-dark); }
+.pieza--clave { background: var(--green); }
+.pieza--clave .pieza__n { color: var(--ink); }
+.pieza--clave h3 { color: var(--ink); }
+.pieza--clave .pieza__t { color: var(--ink); }
+.equipo-linea { font-size: 24px; line-height: 1.4; margin: 20px 0 0 0; color: var(--muted-dark); }
+.equipo-linea b { color: var(--white); }
+
+/* Diapositiva 2 */
+.flujo { display: flex; align-items: center; gap: 0; }
+.caja { padding: 28px 32px; border: 3px solid var(--ink); border-radius: 16px; background: var(--white); }
+.caja h3 { font-size: 34px; font-weight: 700; margin: 0 0 6px 0; }
+.caja p { font-size: 24px; line-height: 1.35; margin: 0; color: var(--muted-light); }
+.caja--cian { background: var(--cyan); }
+.caja--cian p { color: var(--ink); }
+.caja--oscura { background: var(--ink); color: var(--white); }
+.caja--oscura p { color: var(--muted-dark); }
+.flecha { width: 64px; color: var(--ink); border-width: 3px; }
+.rama { display: flex; align-items: center; margin-top: 36px; margin-left: 820px; gap: 0; }
+.notas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: auto; }
+.nota { padding: 24px 28px; border-left: 6px solid var(--coral); background: var(--white); }
+.nota p { font-size: 26px; line-height: 1.4; margin: 0; }
+
+/* Diapositiva 3 */
+.dos { display: grid; grid-template-columns: 1.55fr 1fr; gap: 56px; flex: 1; }
+.agentes { width: 100%; font-size: 26px; color: var(--ink); }
+.agentes th { text-align: left; }
+.claves { display: flex; flex-direction: column; gap: 20px; }
+.clave { padding: 24px 28px; border-radius: 16px; background: var(--white); border: 2px solid var(--muted-dark); }
+.clave .num { font-size: 56px; font-weight: 700; letter-spacing: -1px; margin: 0; color: var(--ink); }
+.clave .txt { font-size: 24px; line-height: 1.35; margin: 4px 0 0 0; color: var(--muted-light); }
+.frase { margin-top: 28px; padding: 24px 32px; border-radius: 16px; background: var(--ink); }
+.frase p { font-size: 32px; line-height: 1.35; margin: 0; color: var(--white); }
+.frase b { color: var(--green); }
+
+.entra { animation: entra .5s ease both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes entra { from { opacity: 0; transform: translateY(16px); } }
+
+/* ---- Visor local ---- */
+html, body { margin: 0; height: 100%; background: #111414; overflow: hidden; }
+#escena { position: absolute; top: 50%; left: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+#escena > section { position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+#escena > section.activa { opacity: 1; pointer-events: auto; }
+#escena > section:not(.activa) .entra { animation: none; }
+section aside { display: none; }
+.flecha-h { position: relative; display: inline-block; width: 64px; height: 4px; background: var(--ink); flex: none; }
+.flecha-h::after { content: ""; position: absolute; right: -2px; top: -8px; border: 10px solid transparent; border-left: 14px solid var(--ink); border-right: 0; }
+.flecha-v { position: relative; display: block; width: 4px; height: 40px; margin-left: 14px; background: var(--ink); }
+.flecha-v::after { content: ""; position: absolute; bottom: -12px; left: -10px; border: 12px solid transparent; border-top: 14px solid var(--ink); border-bottom: 0; }
+.agentes td, .agentes th { padding: 10px 8px; border-bottom: 1px solid var(--muted-dark); vertical-align: top; }
+#barra { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 16px; align-items: center; justify-content: center; padding: 8px; font: 14px 'DM Sans', sans-serif; color: #D0D5D2; background: rgba(17,20,20,.85); opacity: 0; transition: opacity .2s; }
+body:hover #barra { opacity: 1; }
+#barra button { font: inherit; color: #1F2222; background: #1CF9FC; border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+#notas { position: fixed; right: 16px; bottom: 56px; width: min(560px, 90vw); max-height: 45vh; overflow: auto; padding: 18px 20px; border-radius: 12px; background: #F7F7F7; color: #1F2222; font: 17px/1.5 'DM Sans', sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,.4); display: none; }
+#notas.visible { display: block; }
+@media print {
+  html, body { overflow: visible; background: #fff; }
+  #barra, #notas { display: none !important; }
+  #escena { position: static; transform: none !important; width: auto; height: auto; }
+  #escena > section { position: relative; opacity: 1; page-break-after: always; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+</style>
+</head>
+<body>
+<div id="escena">
+<section id="trabajo" class="oscura" >
+<p class="eyebrow">480 ACADEMY · GRUPO E · CÓMO HEMOS TRABAJADO</p>
+<h1 class="titulo titulo--corto">Nuestro harness</h1>
+<p class="lead lead--harness">Dos asistentes, <b>Claude Code</b> y <b>Codex</b>, y alrededor lo que los controla: todo está en el repositorio.</p>
+<div class="harness">
+<div class="pieza entra" style="--i:0"><p class="pieza__n">1 · GUÍAS</p><h3>Unas reglas, dos asistentes</h3><p class="pieza__t">AGENTS.md, el estándar abierto que leen Codex y Claude Code: el mismo contexto y el mismo flujo de 7 pasos para los dos.</p></div>
+<div class="pieza entra" style="--i:1"><p class="pieza__n">2 · SENSORES</p><h3>Comprueba cada cambio</h3><p class="pieza__t">verificar.py: linter, secretos y tests tras cada cambio. Y subagentes que revisan y prueban el flujo de la demo de punta a punta.</p></div>
+<div class="pieza entra" style="--i:2"><p class="pieza__n">3 · LÍMITES</p><h3>Reglas que no son un prompt</h3><p class="pieza__t">Un ID «canario» prueba que ningún dato del alumno llega a la IA. Los tests van siempre sin IA real: 0 € por error.</p></div>
+<div class="pieza pieza--clave entra" style="--i:3"><p class="pieza__n">4 · APRENDER</p><h3>Cada fallo, un test</h3><p class="pieza__t">Registro del harness: los errores de los asistentes se convierten en un test o una regla para que no se repitan.</p></div>
+</div>
+<div class="cifras">
+<div class="cifra"><p class="num">17</p><p class="txt">fallos de los asistentes → test o regla</p></div>
+<div class="cifra"><p class="num">317</p><p class="txt">tests automáticos (API y app)</p></div>
+<div class="cifra"><p class="num">28/28</p><p class="txt">última evaluación con la IA real</p></div>
+<div class="cifra"><p class="num">12</p><p class="txt">pull requests revisadas y fusionadas</p></div>
+</div>
+<p class="equipo-linea"><b>Paco</b> backend e infraestructura · <b>David</b> frontend y diseño · <b>Ricardo</b> datos y progreso · <b>Gabriel</b> IA. Codex y Claude Code según la persona, las mismas reglas para todos y siempre revisión de otra persona.</p>
+<aside>En el equipo hemos programado con dos asistentes: David con Codex y el resto con Claude Code. Eso nos obligó a algo que al final fue la clave: que las reglas no dependieran de la herramienta. Por eso están en AGENTS.md, el formato abierto que leen tanto Codex como Claude Code: el mismo contexto, el mismo stack y el mismo flujo obligatorio de siete pasos, de explorar y planificar a verificar y entregar. Alrededor de los dos asistentes está nuestro harness. Sensores: verificar.py pasa el linter, busca secretos y lanza los tests después de cada cambio, y si algo falla el error vuelve al asistente para que lo corrija. Y para lo que un test unitario no ve, lanzamos subagentes: varios revisores en paralelo que leen el código de cada tramo de la demo, y otro que recorre el flujo entero, del registro al test final, en modo simulado y sin gastar. Encontraron fallos reales, como que el Profesor se quedaba bloqueado si salías de un test sin terminarlo, y cada uno acabó en un test. Límites que no dependen de un prompt: un test con un identificador canario comprueba que ningún dato del alumno llega a la IA, y los tests nunca usan la IA real, así que no hay gasto por accidente. Y aprender de los fallos: cada vez que un asistente se equivocaba, lo convertíamos en un test o una regla; llevamos diecisiete. Hoy hay 317 tests automáticos, la última evaluación con la IA real pasó 28 de 28 comprobaciones y hemos fusionado doce pull requests, siempre revisadas por otra persona.</aside>
+</section>
+
+<section id="arquitectura" class="clara" >
+<p class="eyebrow">ARQUITECTURA Y TECNOLOGÍAS</p>
+<h2 class="titulo">Una PWA ligera, todo en Docker</h2>
+<div class="flujo">
+<div class="caja caja--cian entra" style="--i:0;width:368px;box-sizing:border-box"><h3>Móvil</h3><p>PWA instalable: HTML, CSS y Alpine.js</p></div>
+<span class="flecha-h" aria-hidden="true"></span>
+<div class="caja entra" style="--i:1;width:368px;box-sizing:border-box"><h3>nginx</h3><p>Sirve la app y los vídeos, y enruta la API</p></div>
+<span class="flecha-h" aria-hidden="true"></span>
+<div class="caja caja--oscura entra" style="--i:2;width:368px;box-sizing:border-box"><h3>FastAPI</h3><p>Python y Pydantic: sesión, progreso y API</p></div>
+<span class="flecha-h" aria-hidden="true"></span>
+<div class="caja entra" style="--i:3;width:368px;box-sizing:border-box"><h3>PostgreSQL</h3><p>Alumnos, progreso y memoria de la IA</p></div>
+</div>
+<div style="display:flex;margin-left:1031px;margin-top:20px;margin-bottom:20px">
+<span class="flecha-v" aria-hidden="true"></span>
+</div>
+<div class="flujo" style="margin-left:864px">
+<div class="caja entra" style="--i:4;width:368px;box-sizing:border-box"><h3>Privacidad</h3><p>Reglas y spaCy, en local: quita los datos personales</p></div>
+<span class="flecha-h" aria-hidden="true"></span>
+<div class="caja caja--cian entra" style="--i:5;width:368px;box-sizing:border-box"><h3>Scaleway, París</h3><p>DeepSeek V4 Flash y Whisper, sin salir de la UE</p></div>
+</div>
+<div class="notas">
+<div class="nota entra" style="--i:6"><p>Arranca entera con <b>docker compose up</b></p></div>
+<div class="nota entra" style="--i:7"><p>Contenido en <b>catalogo.json</b> y vídeos en nuestro reproductor</p></div>
+<div class="nota entra" style="--i:8"><p>Sin IA sigue funcionando: <b>plan B</b> y modo simulado</p></div>
+</div>
+<aside>La app es una PWA: se instala en el móvil sin tienda de aplicaciones y está hecha con HTML, CSS y Alpine.js, sin compilación, para que pese poco en 4G. nginx sirve la app y los vídeos y pasa las peticiones a la API, que es FastAPI con Python. PostgreSQL guarda los alumnos, su progreso y la memoria de los agentes de IA. Cuando algo necesita IA, pasa primero por un filtro de privacidad que corre en nuestro servidor y quita nombres, emails o teléfonos; solo después llega a Scaleway, en París, donde usamos DeepSeek V4 Flash y Whisper. Todo arranca con un docker compose up, y si la IA no está disponible la app sigue funcionando.</aside>
+</section>
+
+<section id="ia" class="clara">
+<p class="eyebrow">INTELIGENCIA ARTIFICIAL</p>
+<h2 class="titulo">La IA, solo donde aporta</h2>
+<div class="dos">
+<table class="agentes">
+<tr><th style="width:26%">Momento</th><th style="width:27%">Agente</th><th style="width:47%">Qué hace</th></tr>
+<tr><td>Al subir un vídeo</td><td>Transcriptor y Recortador</td><td>Lo transcribe y lo corta en secciones con su resumen</td></tr>
+<tr><td>Al registrarse</td><td>Selector</td><td>Arma tu plan y marca lo que ya sabes</td></tr>
+<tr><td>«Tengo una duda»</td><td>Profesor</td><td>Te guía sobre la sección que estás viendo</td></tr>
+<tr><td>Reto del módulo</td><td>Examinador</td><td>Corrige el reto obligatorio de cada módulo y cita tu código</td></tr>
+<tr><td>Cada semana</td><td>Analizador</td><td>Fichas para el tutor, qué secciones cuestan y qué dicen las gráficas</td></tr>
+</table>
+<div class="claves">
+<div class="clave entra" style="--i:0"><p class="num">0</p><p class="txt">datos personales llegan a la IA</p></div>
+<div class="clave entra" style="--i:1"><p class="num">0,05 €</p><p class="txt">por alumno y mes, medido</p></div>
+<div class="clave entra" style="--i:2"><p class="num">&lt; 3 s</p><p class="txt">en responder al alumno</p></div>
+</div>
+</div>
+<div class="frase entra" style="--i:3"><p>La IA <b>redacta y valora</b>; el código <b>decide</b>: notas, alertas, progreso y analítica.</p></div>
+<aside>La IA actúa en cinco momentos concretos, no es un chatbot más. Al subir un vídeo, lo transcribe y lo corta en secciones; las preguntas y las diapositivas las escribe el creador del curso. Al registrarse, el Selector arma el plan y marca como opcional lo que ya sabes. El Profesor responde sobre la sección que estás viendo, guiándote en vez de darte la solución. El Examinador corrige el reto obligatorio de cada módulo, criterio a criterio, y tiene que citar tu código; el test final, en cambio, lo corrige el código, sin IA. Y cada semana el Analizador prepara fichas para el tutor y dice qué partes del curso cuestan más, incluido quién se salta el vídeo y luego falla; y en el panel, si el tutor lo pide, explica qué dicen las gráficas del grupo, con cada porcentaje comprobado por el código. Tres cifras: ningún dato personal llega a la IA, cuesta unos cinco céntimos por alumno al mes y responde en menos de tres segundos. Y una regla: la IA redacta y valora, pero las notas, las alertas y el progreso los calcula el código.</aside>
+</section>
+
+</div>
+<div id="notas" aria-live="polite"></div>
+<div id="barra">
+  <button type="button" id="ant">← Anterior</button>
+  <span id="contador"></span>
+  <button type="button" id="sig">Siguiente →</button>
+  <button type="button" id="ver-notas">Notas (N)</button>
+  <button type="button" id="pantalla">Pantalla completa (F)</button>
+</div>
+<script>
+(function () {
+  const slides = [...document.querySelectorAll('#escena > section')];
+  const escena = document.getElementById('escena');
+  const notas = document.getElementById('notas');
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || '1', 10) - 1 || 0));
+  function ajustar() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    escena.style.transform = `translate(-50%, -50%) scale(${k})`;
+  }
+  function mostrar(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, j) => s.classList.toggle('activa', j === i));
+    document.getElementById('contador').textContent = `${i + 1} / ${slides.length}`;
+    notas.textContent = slides[i].querySelector('aside')?.textContent || '';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', ajustar);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); mostrar(i + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); mostrar(i - 1); }
+    if (e.key === 'n' || e.key === 'N') notas.classList.toggle('visible');
+    if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.getElementById('ant').onclick = () => mostrar(i - 1);
+  document.getElementById('sig').onclick = () => mostrar(i + 1);
+  document.getElementById('ver-notas').onclick = () => notas.classList.toggle('visible');
+  document.getElementById('pantalla').onclick = () => document.documentElement.requestFullscreen();
+  ajustar(); mostrar(i);
+})();
+</script>
+</body>
+</html>
